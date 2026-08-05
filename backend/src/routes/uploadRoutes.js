@@ -1,17 +1,28 @@
-import express from "express"
-import multer from "multer"
-import path from "path"
-import { uploadProject } from "../controllers/uploadController.js"
-const appRoute = express.Router()
+import express from "express";
+import multer from "multer";
+import path from "path";
 
+import { uploadProject } from "../controllers/uploadController.js";
+import { getProject } from "../controllers/projectController.js";
+import { review } from "../controllers/reviewController.js";
+import { downloadProject } from "../controllers/downloadController.js";
 
-const uploads = path.join(process.cwd(), "uploads");
+const router = express.Router();
 
 const upload = multer({
-    dest: uploads
-
+    dest: path.join(process.cwd(), "uploads")
 });
 
-appRoute.post("/upload",upload.single("project"),uploadProject)
 
-export default appRoute;
+router.get("/health", (req, res) => {res.status(200).json({success: true,message: "Dendra Backend Running"});
+});
+
+router.post("/upload",upload.single("project"),uploadProject);
+
+router.get("/project/:projectId",getProject);
+
+router.post("/review-function",review);
+
+router.get("/download/:projectId",downloadProject);
+
+export default router;
