@@ -1,6 +1,7 @@
 import traverseModule from "@babel/traverse";
 
 const traverse = traverseModule.default;
+let functionId = 1;
 
 export const extractFunctions = (parsedFiles) => {
 
@@ -13,7 +14,7 @@ export const extractFunctions = (parsedFiles) => {
             FunctionDeclaration(path) {
 
                 functions.push({
-
+                    id: functionId++,
                     name:
                         path.node.id?.name ||
                         "anonymous",
@@ -52,7 +53,7 @@ export const extractFunctions = (parsedFiles) => {
             ArrowFunctionExpression(path){
 
                 functions.push({
-
+                    id: functionId++,
                     name:
                         path.parent.id?.name ||
                         "anonymous",
@@ -90,7 +91,7 @@ export const extractFunctions = (parsedFiles) => {
             FunctionExpression(path){
 
                 functions.push({
-
+                    id: functionId++,
                     name:
                         path.parent.id?.name ||
                         "anonymous",
@@ -129,7 +130,7 @@ export const extractFunctions = (parsedFiles) => {
             ClassMethod(path){
 
                 functions.push({
-
+                    id: functionId++,
                     name:
                         path.node.key.name,
 
@@ -167,7 +168,7 @@ export const extractFunctions = (parsedFiles) => {
             ObjectMethod(path){
 
                 functions.push({
-
+                    id: functionId++,
                     name:
                         path.node.key.name,
 

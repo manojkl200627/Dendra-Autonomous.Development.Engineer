@@ -96,6 +96,6 @@ export const analyzeProject = async (projectPath) => {
         projectPath,
         project
     );
-
+console.log(project.functions[0])
     return project;
 };

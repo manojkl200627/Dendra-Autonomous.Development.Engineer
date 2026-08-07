@@ -5,12 +5,8 @@ export const reviewFunction = async (func) => {
 
     const prompt = buildPrompt(func);
 
-    const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt
-    });
 
-    let text = response.text;
+    let text = await askGemini(prompt);
 
     text = text
         .replace(/```json/g, "")

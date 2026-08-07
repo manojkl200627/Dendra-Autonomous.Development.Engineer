@@ -1,7 +1,8 @@
 import path from "path";
 import { analyzeProject } from "../services/analyzeProjectService.js";
-import { reviewFunction } from "../ai/reviewFunction.js";
-import ai from "../ai/gemini.js";
+import { analyzeFunctions } from "../ai/analyzeFunctions.js";
+import { analyzeProjectInBatches } from "../ai/analyzeProjectInBatches.js";
+import { saveAnalysis } from "../services/cacheAnalysisService.js";
 
 export const review = async (req, res) => {
 
@@ -16,46 +17,38 @@ export const review = async (req, res) => {
         );
 
         const project = await analyzeProject(projectPath);
-        const reviews = [];
 
-        for (const func of project.functions) {
-            try {
-                const review = await reviewFunction(
-                    func,
-                    ai
-                );
-             reviews.push({
+        const analysis = await analyzeProjectInBatches(
+    project.functions
+);
 
-                    functionName: func.name,
+        project.reviews = analysis;
 
-                    file: func.file,
+await saveAnalysis(
+    projectPath,
+    project
+);
 
-                    review
-                });
-            } catch (err) {
-                reviews.push({
-
-                    functionName: func.name,
-
-                    file: func.file,
-
-                    review: {
-
-                        error: err.message
-                    }
-                });
-            }
-        }
-        project.reviews = reviews;
         return res.json({
+
             success: true,
-            totalFunctions: reviews.length,
-            reviews
+
+            totalFunctions: project.functions.length,
+
+            analysis
+
         });
+
     } catch (err) {
+
         return res.status(500).json({
+
             success: false,
+
             message: err.message
+
         });
+
     }
+
 };

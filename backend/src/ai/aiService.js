@@ -1,10 +1,38 @@
-const reviews=[];
+import {getAI,switchApiKey} from "./gemini.js";
 
-for(const func of project.functions){
+export const askGemini = async (prompt) => {
+let numberOfTry = 0;
+const maxTry = 100;
+while(numberOfTry<maxTry){
 
-    const review=
-        await reviewFunction(func,ai);
+    try {
+             const response = await getAI().models.generateContent({
+        model: "gemini-3.6-flash",
+        contents: prompt
+    });
 
-    reviews.push(review);
+    return response.text;
+
+
+        } catch (error) {
+
+            const status = error.status;
+
+            if (status === 429 || status === 503 || status === 401) {
+                numberOfTry++;
+                console.log("Current API unavailable. Switching...");
+
+                switchApiKey();
+
+                continue;
+            }
+
+            throw error;
+            
+        }
+
 
 }
+        
+   
+};

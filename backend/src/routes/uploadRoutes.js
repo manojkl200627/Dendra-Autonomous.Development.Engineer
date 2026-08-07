@@ -6,6 +6,9 @@ import { uploadProject } from "../controllers/uploadController.js";
 import { getProject } from "../controllers/projectController.js";
 import { review } from "../controllers/reviewController.js";
 import { downloadProject } from "../controllers/downloadController.js";
+import { improve } from "../controllers/improveController.js";
+import { getMessages } from "../controllers/messageController.js";
+
 
 const router = express.Router();
 
@@ -24,5 +27,12 @@ router.get("/project/:projectId",getProject);
 router.post("/review-function",review);
 
 router.get("/download/:projectId",downloadProject);
+
+router.post("/improve-function",improve);
+
+router.get(
+    "/messages/:projectId",
+    getMessages
+);
 
 export default router;
