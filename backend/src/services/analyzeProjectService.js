@@ -22,6 +22,21 @@ import { calculateHealth } from "../analysis/projectHealth.js";
 
 import { saveAnalysis } from "./cacheAnalysisService.js";
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 export const analyzeProject = async (projectPath) => {
 
     const project = await scanProject(projectPath);
@@ -97,5 +112,10 @@ export const analyzeProject = async (projectPath) => {
         project
     );
 console.log(project.functions[0])
+
+
+
+
+
     return project;
 };

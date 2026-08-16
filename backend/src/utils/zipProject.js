@@ -1,28 +1,83 @@
-import * as archiver from "archiver";
-import fs from "fs";
+import fs from "fs-extra";
+import path from "path";
+import { ZipArchive } from "archiver";
 
 export const zipProject = (
-    source,
-    output
-)=>{
+    projectPath,
+    zipPath
+) => {
 
-    return new Promise((resolve,reject)=>{
+    return new Promise(
+        async (resolve, reject) => {
 
-        const archive = archiver("zip");
+            try {
 
-        const stream =
-            fs.createWriteStream(output);
+                if (
+                    !(await fs.pathExists(
+                        projectPath
+                    ))
+                ) {
 
-        archive.directory(source,false);
+                    return reject(
+                        new Error(
+                            "Project folder does not exist."
+                        )
+                    );
 
-        archive.pipe(stream);
+                }
 
-        archive.finalize();
+           
+                const output =
+                    fs.createWriteStream(
+                        zipPath
+                    );
 
-        stream.on("close",resolve);
+                const archive =
+                    new ZipArchive({
+                        zlib: {
+                            level: 9
+                        }
+                    });
 
-        archive.on("error",reject);
+                output.on(
+                    "close",
+                    () => {
 
-    });
+                        console.log(
+                            `ZIP created successfully: ${archive.pointer()} bytes`
+                        );
 
+                        resolve();
+
+                    }
+                );
+
+                output.on(
+                    "error",
+                    reject
+                );
+
+                archive.on(
+                    "error",
+                    reject
+                );
+
+                archive.pipe(output);
+
+                archive.directory(
+                    projectPath,
+                    path.basename(
+                        projectPath
+                    )
+                );
+                await archive.finalize();
+
+            } catch (error) {
+
+                reject(error);
+
+            }
+
+        }
+    );
 };

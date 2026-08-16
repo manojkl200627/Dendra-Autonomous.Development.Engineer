@@ -1,11 +1,9 @@
 import path from "path";
 import { analyzeProject } from "../services/analyzeProjectService.js";
-import { analyzeFunctions } from "../ai/analyzeFunctions.js";
 import { analyzeProjectInBatches } from "../ai/analyzeProjectInBatches.js";
 import { saveAnalysis } from "../services/cacheAnalysisService.js";
 
 export const review = async (req, res) => {
-
     try {
 
         const { projectId } = req.body;
@@ -19,36 +17,34 @@ export const review = async (req, res) => {
         const project = await analyzeProject(projectPath);
 
         const analysis = await analyzeProjectInBatches(
-    project.functions
-);
+            project.functions
+        );
 
-        project.reviews = analysis;
+        // Connect review IDs with the real function IDs
+        const reviewAnalysis = analysis.map((item, index) => ({
+            ...item,
+            functionId: project.functions[index].id
+        }));
 
-await saveAnalysis(
-    projectPath,
-    project
-);
+        project.reviews = reviewAnalysis;
+
+        await saveAnalysis(
+            projectPath,
+            project
+        );
 
         return res.json({
-
             success: true,
-
             totalFunctions: project.functions.length,
-
-            analysis
-
+            analysis: reviewAnalysis
         });
 
     } catch (err) {
 
         return res.status(500).json({
-
             success: false,
-
             message: err.message
-
         });
 
     }
-
 };

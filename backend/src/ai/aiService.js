@@ -33,6 +33,5 @@ while(numberOfTry<maxTry){
 
 
 }
-        
-   
+         
 };

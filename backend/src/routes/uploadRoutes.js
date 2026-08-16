@@ -8,6 +8,7 @@ import { review } from "../controllers/reviewController.js";
 import { downloadProject } from "../controllers/downloadController.js";
 import { improve } from "../controllers/improveController.js";
 import { getMessages } from "../controllers/messageController.js";
+import { orgg } from "../controllers/organizeController.js";
 
 
 const router = express.Router();
@@ -30,9 +31,8 @@ router.get("/download/:projectId",downloadProject);
 
 router.post("/improve-function",improve);
 
-router.get(
-    "/messages/:projectId",
-    getMessages
-);
+router.get("/messages/:projectId",getMessages);
+
+router.post("/alighn",orgg);
 
 export default router;

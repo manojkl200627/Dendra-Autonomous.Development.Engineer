@@ -8,6 +8,13 @@ export const downloadProject = async (req, res) => {
 
         const { projectId } = req.params;
 
+        if (!projectId) {
+            return res.status(400).json({
+                success: false,
+                message: "projectId is required"
+            });
+        }
+
         const projectPath = path.join(
             process.cwd(),
             "workspace",
@@ -26,21 +33,60 @@ export const downloadProject = async (req, res) => {
         const zipPath = path.join(
             process.cwd(),
             "workspace",
-            `${projectId}.zip`
+            `${projectId}-organized.zip`
         );
+
+        if (await fs.pathExists(zipPath)) {
+            await fs.remove(zipPath);
+        }
 
         await zipProject(
             projectPath,
             zipPath
         );
 
-        return res.download(zipPath);
+        if (!(await fs.pathExists(zipPath))) {
+
+            return res.status(500).json({
+                success: false,
+                message: "Failed to create project ZIP."
+            });
+
+        }
+
+        return res.download(
+            zipPath,
+            `${projectId}-organized.zip`,
+            async (err) => {
+
+                if (await fs.pathExists(zipPath)) {
+                    await fs.remove(zipPath);
+                }
+
+                if (err) {
+                    console.error(
+                        "DOWNLOAD ERROR:",
+                        err
+                    );
+                }
+
+            }
+        );
 
     } catch (err) {
 
+        console.error(
+            "DOWNLOAD PROJECT ERROR:",
+            err
+        );
+
         return res.status(500).json({
+
             success: false,
-            message: err.message
+
+            message:
+                err.message
+
         });
 
     }
