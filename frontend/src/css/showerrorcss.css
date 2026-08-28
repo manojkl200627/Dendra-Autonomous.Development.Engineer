@@ -1,0 +1,11 @@
+.mainboxyofShowerror{
+    display: flex;justify-content: center;align-items: center;
+    overflow: hidden;
+    height: 20rem;
+    width: 40rem;
+    background-color: #fff;
+    position: fixed;
+    top: 10rem;
+    left: 26rem;
+    box-shadow: 0 0 50px 3px #0000008a;
+}

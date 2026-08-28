@@ -10,7 +10,7 @@ export const getProject = async (req, res) => {
             "workspace",
             req.params.projectId
         );
-
+        console.log("stated extraction tree")
         const project = await analyzeProject(
             projectPath
         );

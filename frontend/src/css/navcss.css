@@ -1,0 +1,123 @@
+.mainboxdiv{
+    display: flex;
+    position: fixed;
+    bottom: 7px;
+    left: 30rem;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 8vh;
+    width: 35vw;
+    background-color: #fff;  
+    color:#fff;
+    /* box-shadow: 0 0 50px 3px #0000008a; */
+    /* border: 2px solid black; */
+}
+.navdiv1{
+    text-align: center;
+    margin: 20px;
+    text-decoration: none;
+    font-style: normal;
+    color: black;
+    padding: 13px;
+    border-radius: 20px;
+    width: 8rem;
+     transition: all .2s ease-in-out;
+}
+/* .navdiv1:hover,
+.navdiv12:hover{
+    transition: all .2s ease-in-out;
+    background-color: #a13cf4;
+    scale: 1.1;
+    border: 2px solid black;
+    border-radius: 20px;
+} */
+/* .navdiv1.active{
+    
+    background-color: #a13cf4;
+    scale: 1.1;
+    border: 2px solid black;
+} */
+.navdiv12{
+   
+    text-align: center;
+    margin: 20px;
+    text-decoration: none;
+    font-style: normal;
+    color: black;
+    padding: 13px;
+    border-radius: 20px;
+    width: 8rem;
+     transition: all .2s ease-in-out;
+     background-color: #26ef70;
+     border: 2px solid black;
+}
+
+.navdiv12:hover{
+    
+    transition: all .3s ease-in-out;
+    scale: 1.1;
+    
+}
+.boxxy6667{
+    position: absolute;
+    height: 20px;
+    width: 130px;
+    padding: 25px;
+    /* z-index: -1; */
+    background-color: #000000;
+    left: 5px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(0, 0, 0, 0);
+    border-radius: 30px;
+}
+
+.boxxy6667.left{
+    
+    transform: translateX(30px);
+}
+
+.boxxy6667.right{
+    
+    transform: translateX(23rem);
+}
+
+.navdiv1,
+.navdiv12{
+    position: relative;
+    z-index: 1;
+}
+a{
+    text-decoration: none;
+}
+
+.navdiv1.active{
+
+    color: #fff;
+    
+}
+
+
+
+
+
+.tooltip-note{
+    color: white;
+    background-color: rgb(32, 32, 32);
+    display: flex;
+    justify-content: center;align-items: center;
+    position: fixed;
+    bottom: 3.5rem;
+    visibility: hidden;
+    font-size: 8px;
+    opacity: 0;
+    border-radius: 40px;
+    transition: opacity 0.8s ease-in-out, visibility 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+.navdiv12:hover .tooltip-note{
+    opacity: 1;
+    visibility: visible;
+}

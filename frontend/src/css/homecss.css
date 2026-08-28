@@ -1,0 +1,25 @@
+
+
+
+
+.baryyy001{
+  display: flex;
+  align-items: center;justify-content: center;
+  flex-direction: row;
+  gap: 30px;
+  margin: 10px;
+  padding: 10px;
+  /* background-color: #fff; */
+}
+
+
+.mainhomebox {
+  height: 100vh;
+  background-color: #4b4b71;
+  overflow: hidden;
+}
+
+
+.startAnalysisOfProject{
+  padding: 30px;
+}

@@ -1,0 +1,121 @@
+.mainuploadbox1 {
+    position: absolute;
+    top: 13rem;
+    left: 30rem;
+    width: 500px;
+    min-height: 300px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #777;
+    border-radius: 20px;
+box-shadow: 0 0 50px 3px #0000008a;
+    transition: 0.3s ease;
+}
+
+.mainuploadbox1.dragging {
+    border-color: #136d0a;
+    background: rgba(75, 244, 60, 0.08);
+    transform: scale(1.02);
+}
+
+.nameupload {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.uploadarea {
+    width: 80%;
+    height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    cursor: pointer;
+
+    border: 2px solid #555;
+    border-radius: 15px;
+
+    transition: 0.2s ease;
+}
+
+.uploadarea:hover {
+    border-color: #4bf43c;
+}
+
+.uploadarea span {
+    display: block;
+    margin-top: 10px;
+    color: #999;
+}
+
+.fileinfo {
+    text-align: center;
+}
+
+.uploadbtn {
+    margin-top: 20px;
+    padding: 10px 30px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #4bf43c;
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+.uploadbtn:hover {
+    transform: scale(1.05);
+}
+
+.loader {
+    width: 35px;
+    height: 35px;
+
+    border: 4px solid #444;
+    border-top: 4px solid #4bf43c;
+
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.uploadloading {
+    text-align: center;
+}
+
+.closebut{
+    margin: 20px;
+    background-color: #d84dff;
+    cursor: pointer;
+    border: none;
+    padding:15px;
+    width: 6rem;
+    font-size: 16px;
+    border-radius: 20px;
+    transition: all .2s ease-in-out;
+    border: 2px solid black;
+}
+
+.closebut:hover{
+    transition: all .2s ease-in-out;
+    scale: 1.1;
+}
+
+.nameupload{
+    margin: 10px;
+}
