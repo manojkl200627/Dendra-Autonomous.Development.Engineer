@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+
 import router from "./routes/uploadRoutes.js";
 import router2 from "./routes/abcdefg.js";
 import connectDB from "./config/dbconnect.js";
@@ -13,6 +14,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 connectDB()
+
+
+
 app.use("/new", router);
 app.use("/change",router2)
 app.use("/user",router3)
