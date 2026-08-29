@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import "../css/historycss.css"
 import ShowError from './ShowError'
 // import NavBar from './NavBar'
-
+import NotAnalyzed from './NotAnalyzed'
 
 
 const history = () => {
@@ -14,7 +14,7 @@ const handleCloseOfErrorShow1 = ()=>{
 }
   return (
     <div className='mainhistorbox1'>
-      {Showkfh && <ShowError messageToShow={mes}   handleCloseOfErrorShow={handleCloseOfErrorShow1} />}
+      <NotAnalyzed selected={"61fa59a8-ff55-4b6c-9ac9-73b4eee74faf"}/>
     </div>
   )
 }
