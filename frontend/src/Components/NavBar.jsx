@@ -1,22 +1,33 @@
 import React, { useState } from 'react'
 import {NavLink} from 'react-router-dom'
 import "../css/navcss.css"
-
+import { useContext } from 'react'
+import { AppContext } from '../assets/AppContexts'
+import { useEffect } from 'react'
 const NavBar = ({onAddClick}) => {
 
 const [active, setActive] = useState("home");
- 
+ const [classNameOfMain,setclassNameOfMain] = useState("mainboxdiv2")
 
 const [boxPosition,setboxPosition] = useState("left")
+const { Analyzing } = useContext(AppContext);
+useEffect(()=>{
+  if(Analyzing===true){
+    setclassNameOfMain("mainboxdiv")
+  }else{
+    setclassNameOfMain("mainboxdiv2")
+  }
+},[Analyzing])
 
 
   return (
     
-    <div className="mainboxdiv">
-      <NavLink to="/home"><div className={`navdiv1 ${active === "home" ? "active" : ""}`} onClick={()=>{
+    <div className={classNameOfMain}>
+      <NavLink to="/home"><div className={`navdiv1 ${active === "home" ? "active" : ""}`} onClick={(e)=>{
           
           setboxPosition("left")
           setActive("home")
+          
         }}>DashBoard</div>
         </NavLink>
         <div className="navdiv12 tooltip-container" onClick={onAddClick}>Add <span className="tooltip-note">Click to add a new Project</span></div>

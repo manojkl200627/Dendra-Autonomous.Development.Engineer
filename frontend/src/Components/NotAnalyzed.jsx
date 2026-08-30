@@ -96,6 +96,12 @@ const HandleTheButOfAnalysisClose = ()=>{
 
 
 
+
+
+
+
+
+
   return (
     <div className='NotAnaMainBoxxyy'>  
         <div className="submarr">

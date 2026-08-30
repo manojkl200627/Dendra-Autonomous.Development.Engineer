@@ -6,6 +6,7 @@ import HOme from './Components/HOme.jsx'
 import History from './Components/history.jsx'
 import UploadBox from './Components/UploadFile.jsx'
 import Dash from './Components/Dash.jsx'
+
 const App = () => {
 
 const loc = useLocation()
@@ -25,7 +26,8 @@ const [uploadClicked, setUploadClicked] = useState(false)
         <Route path='/dash' element={<Dash/>}/>
       </Routes>
       {!pathNameA  && <NavBar onAddClick={() => setUploadClicked(true)}/>}
-      {uploadClicked &&  <UploadBox onCloseClick={() => setUploadClicked(false)}/> }
+      {uploadClicked &&  <UploadBox onCloseClick={(e) => {e.preventDefault() 
+        setUploadClicked(false)}}/> }
     </div>
   )
 }
