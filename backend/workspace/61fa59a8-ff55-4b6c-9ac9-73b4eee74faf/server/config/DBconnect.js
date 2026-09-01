@@ -1,15 +1,24 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
-const connectDB = async ()=>{
-   try {
-    
-    await mongoose.connect(process.env.mongoURI)
-    console.log("DB CONNECTED SUCCESSFULLY")
+const connectDB = async () => {
+  if (mongoose.connection.readyState >= 1) {
+    return;
+  }
 
+  const mongoURI = process.env.mongoURI;
 
-   } catch (error) {
-    console.log(error)
-   }
-}
+  if (!mongoURI) {
+    console.error("MongoDB connection error: process.env.mongoURI is not defined.");
+    return;
+  }
 
-export default connectDB
+  try {
+    await mongoose.connect(mongoURI);
+    console.log("DB CONNECTED SUCCESSFULLY");
+  } catch (error) {
+    console.error("Database connection error:", error);
+  }
+};
+
+export default connectDB;
+

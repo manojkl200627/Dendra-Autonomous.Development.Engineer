@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import {NavLink} from 'react-router-dom'
+import {NavLink, useLocation} from 'react-router-dom'
 import "../css/navcss.css"
 import { useContext } from 'react'
 import { AppContext } from '../assets/AppContexts'
@@ -19,6 +19,19 @@ useEffect(()=>{
   }
 },[Analyzing])
 
+const loc = useLocation()
+const HomePath = loc.pathname ==="/home" 
+const ProfilePath = loc.pathname ==="/profile"
+useEffect(()=>{
+  if(HomePath){
+    setboxPosition("left")
+    setActive("home")
+
+  }else if(ProfilePath){
+    setboxPosition("right")
+    setActive("profile")
+  }
+})
 
   return (
     

@@ -5,6 +5,6 @@ import { GetFileinfos } from '../controllers/GetStuffsReady.js'
 const router4 = express.Router()
 
 router4.post("/getSuccess",getAnalysis)
-router4.get("/GetInfoAll",GetFileinfos)
+router4.post("/GetInfoAll",GetFileinfos)
 
 export default router4

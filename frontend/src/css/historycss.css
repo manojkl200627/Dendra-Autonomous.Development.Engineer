@@ -4,3 +4,91 @@
     overflow: hidden;
     background-color: #4b4b71;
 }
+
+
+
+
+
+/* .mainSquare{
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+     
+}
+.squareOfHover{
+    height: 4rem;
+    width: 4rem;
+    z-index: 1;
+    
+}
+.squareOfSlide{
+    height: 4rem;
+    width: 0rem;
+    
+   
+    transition: width 3s ease-out;
+        
+}
+
+.squareOfHover:hover .squareOfSlide{
+        width: 4rem;
+        transition:width 0.001s ease-in,
+        
+    } */
+
+
+    .mainSquare {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.squareOfHover {
+    height: 4rem;
+    width: 4rem;
+    z-index: 1;
+    border: 0 solid white;
+     transition:border 3s ease-out;
+     border-radius: 5%;
+     overflow: hidden;
+}
+
+.squareOfSlide {
+
+    height: 4rem;
+    width: 0rem;
+    border-radius: 5%;
+    /* Mouse OUT → 3 seconds */
+    transition: width 3s ease-out;
+    overflow: hidden;
+}
+
+.squareOfHover:hover .squareOfSlide {
+    width: 4rem;
+
+    /* Mouse IN → very fast */
+    transition: width 0.001s ease-in;
+}
+.showchoose{
+
+    display: flex;
+    top: 50%;
+    position: absolute;
+    background-color: #ffffff3b;
+    font-family:'Arial Narrow Bold', sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 30px;
+    overflow: hidden;
+    width: 200px;
+    color: aliceblue;
+    
+
+}
+.squareOfHover:hover {
+    border: 3px solid white;
+
+    /* Mouse IN */
+    transition:
+        border 0.001s ease-in;
+}

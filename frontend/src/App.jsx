@@ -26,7 +26,7 @@ const [uploadClicked, setUploadClicked] = useState(false)
         <Route path='/dash' element={<Dash/>}/>
       </Routes>
       {!pathNameA  && <NavBar onAddClick={() => setUploadClicked(true)}/>}
-      {uploadClicked &&  <UploadBox onCloseClick={(e) => {e.preventDefault() 
+      {uploadClicked &&  <UploadBox onCloseClick={() => { 
         setUploadClicked(false)}}/> }
     </div>
   )

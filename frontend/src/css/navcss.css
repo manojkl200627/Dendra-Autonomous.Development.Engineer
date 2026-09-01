@@ -14,6 +14,7 @@
     /* box-shadow: 0 0 50px 3px #0000008a; */
     /* border: 2px solid black; */
     transition: all .3s ease-in-out;
+    z-index: 3;
 }
 
 .mainboxdiv2{
@@ -32,6 +33,7 @@
     /* box-shadow: 0 0 50px 3px #0000008a; */
     /* border: 2px solid black; */
     transition: all .3s ease-in-out;
+    z-index: 3;
 }
 
 .mainboxdiv:hover{
@@ -47,6 +49,7 @@
     border-radius: 20px;
     width: 8rem;
      transition: all .2s ease-in-out;
+     z-index: 3;
 }
 /* .navdiv1:hover,
 .navdiv12:hover{
@@ -75,6 +78,7 @@
      transition: all .2s ease-in-out;
      background-color: #26ef70;
      border: 2px solid black;
+     z-index: 3;
 }
 
 .navdiv12:hover{
@@ -94,6 +98,7 @@
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     border: 2px solid rgba(0, 0, 0, 0);
     border-radius: 30px;
+    z-index: 3;
 }
 
 .boxxy6667.left{
@@ -109,7 +114,8 @@
 .navdiv1,
 .navdiv12{
     position: relative;
-    z-index: 1;
+    
+    z-index: 4;
 }
 a{
     text-decoration: none;
@@ -138,9 +144,11 @@ a{
     border-radius: 40px;
     transition: opacity 0.8s ease-in-out, visibility 0.3s ease-in-out;
   pointer-events: none;
+  z-index: 3;
 }
 
 .navdiv12:hover .tooltip-note{
     opacity: 1;
     visibility: visible;
+    z-index: 3;
 }

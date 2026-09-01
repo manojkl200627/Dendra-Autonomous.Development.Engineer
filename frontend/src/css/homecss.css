@@ -10,9 +10,9 @@
 
 .mainhomebox {
   height: 100vh;
-  background-color: #212132;
+  background-color: #2b2a48;
   overflow: hidden;
-  color: white;
+  color: rgb(255, 255, 255);
 }
 
 
@@ -21,23 +21,23 @@
 }
 
 .mainboxhomeShowInfo{
-  border: 2px solid white;
+  /* border: 2px solid white; */
   margin: 10px;
   height: 90vh;
   border-radius: 20px;
   display: flex;justify-content: center;align-items: center;
   flex-direction: row;
-  background-color: rgba(246, 249, 255, 0.207);
+  /* background-color: rgba(246, 249, 255, 0.207); */
 }
 
 .leftinfoBoxOfhome,
 .rightinfoBoxOfhome{
   /* position: absolute; */
   height: 88vh;
-  width: 50px;
-  background-color: #0000005c;
+  /* width: 50px; */
+  /* background-color: #0000005c; */
   margin: 5px;
-  border: 2px solid white;
+  /* border: 2px solid white; */
   border-radius: 20px;
   display: flex;
 }
@@ -47,17 +47,19 @@
 }
 .rightinfoBoxOfhome{
  width: 30rem;
+ background-color: #1c1c1c5c;
+border: 1px solid rgba(255, 255, 255, 0.279);
 }
 
 .ShowBoXInfo{
   height: 88vh;
-  background-color: rgba(47, 48, 47, 0.473);
+  /* background-color: rgba(47, 48, 47, 0.473); */
   display: flex;
   justify-content: flex-end;align-items: center;
   flex-direction: column;
   flex-wrap: end;
   width: 12rem;
-  border-right: 3px solid white;
+  /* border-right: 3px solid white; */
 }
 .donnono{
   position: absolute;
@@ -66,7 +68,7 @@
 }
 .storeInfoBoxy{
   height: 5rem;
-  border: 1px solid white;
+  /* border: 1px solid white; */
   width: 10rem;
   margin: 5px;
   /* background-color: #f3fbf354; */
@@ -74,6 +76,7 @@
   border-radius: 20px;
   display: flex;justify-content: center;align-items: center;
   /* cursor: pointer; */
+  border: 1px solid rgba(255, 255, 255, 0.668);
   transition: all .2s ease-in-out;
 }
 .storeInfoBoxy:hover{
@@ -84,10 +87,10 @@
   background-color: red;
   width: 20px;
   margin: 2px;
-  border: 2px solid white;
+  /* border: 2px solid white; */
 }
 .kjhd876{
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   height: 4rem;
   width: 10rem;
   /* background-color: #fff; */
@@ -130,3 +133,251 @@
   border-radius: 60%;
 }
 
+.InfoMainBopxyy098{
+  /* background-color: #fff; */
+  height: 100%;
+  width: 100%;
+}
+
+.issueBoxShowInfo{
+  margin-left: 10px;
+  border-radius: 20px;
+  /* background-color: #680505; */
+  height: 87%;
+  width: 98%;
+  /* border: 1px solid white; */
+  transition: all 1s ease-in-out;
+}
+.issueBoxShowInfo2{
+  margin-left: 10px;
+  border-radius: 20px;
+  background-color: #f52d2da6;
+  height: 10%;
+  width: 98%;
+  transition: all 1s ease-in-out;
+   /* border: 1px solid white; */
+}
+.organaizeBoxShow{
+  margin-left: 10px;
+  margin-right: 30px;
+  border-radius: 20px;
+  background-color: #05934e;
+  height: 10%;
+  width: 98%;
+  margin-top: 10px;
+  transition: all 1s ease-in-out;
+   /* border: 1px solid white; */
+}
+.organaizeBoxShow2{
+  margin-left: 10px;
+  border-radius: 20px;
+  /* background-color: #056838; */
+  height: 87%;
+  width: 98%;
+  margin-top: 10px;
+  transition: all 1s ease-in-out;
+   /* border: 1px solid white; */
+}
+.butcloseonorganize{
+  height: 100%;
+  width: 100%;
+  background: none;
+  border-radius: 20px;
+  border: none;
+}
+
+.showListOfIsuueFunc{
+  /* background-color: rgb(196, 124, 17); */
+  height: 100%;
+  width: 100%;
+}
+
+.barOfIssueFuc{
+  /* background-color: aqua; */
+  height: 10%;
+}
+.listOftheFuctionReviewed{
+  /* background-color: coral; */
+  width: 100%;
+  height: 88%;
+  overflow: scroll;
+  scrollbar-width: none;
+  margin-top: 10px;
+  scroll-behavior: smooth;
+}
+.squareListPro{
+  height: 5rem;
+  width: 98%;
+  background-color: rgba(255, 255, 255, 0.33);
+  margin: 10px;
+  display: flex;
+  justify-content: center;align-items: center;
+  flex-direction: row;
+  /* gap:10px;   */
+  position: relative;
+  transition: transform 0.3s ease;
+  border-radius: 20px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.684);
+}
+.scrollDownBut{
+  position: absolute;
+  bottom: 7rem;
+  left: 37rem;
+  background-color: aliceblue;
+  width: 30px;
+  height: 30px;
+  display: flex;justify-content: center;align-items: center;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 40%;
+  font-size: 12px;
+  box-shadow: 0 0 20px 3px rgba(0, 0, 0, 0.578);
+}
+
+.onTThover{
+  display: flex;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+
+.squareListPro:hover{
+  background-color: #ffffffbb;
+  color: black;
+  border: 2px solid rgb(0, 0, 0);
+  transform: scale(1.01);
+}
+
+.rightinfoBoxOfhome{
+  display: flex;
+  justify-content: start;
+  align-items: start;
+  flex-direction: column;
+}
+
+.IsseurHead{
+  color: white;
+  font-size: 12px;
+  margin: 10px;
+  display: flex;
+  flex-direction: row;
+}
+.HIGH{
+  background-color: rgba(255, 0, 0, 0.444);
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid rgb(255, 255, 255);
+}
+.issueDetailedCase{
+  background-color: rgba(196, 11, 190, 0.412);
+  padding: 10px;
+  margin: 5px;
+  border: 1px solid rgb(255, 255, 255);
+}
+.idofthefunction{
+  padding: 4px;
+  background-color: #27cb3d65;
+  color: rgb(255, 255, 255);
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+  margin-left: 15rem;
+}
+.levelscoco{
+  display: flex;
+  flex-direction: row;
+  font-size: 10px;
+  width: 100%;
+ justify-content: start;
+ margin-left: 15px;
+}
+.namesFUngh6{
+  display: flex;
+  flex-direction: row;
+  font-size: 12px;
+  margin: 10px;
+  justify-content: center;
+  width: 96%;
+  /* border-radius: 20px; */
+  gap: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.505);
+}
+.resontDetailed{
+  width: 95%;
+  height: 35px;
+  /* background-color: #0d4b5746; */
+  /* overflow: scroll; */
+  overflow: hidden;
+  /* background-color: #05934e; */
+  margin: 5px;
+  font-size: 9px;
+}
+.ggggg1{
+  display: flex;justify-content: center;align-items: center;
+  font-size: 11px
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.squareListPro {
+    position: relative;
+}
+
+.ggggg1 {
+    position: relative;
+}
+
+/* overlay is hidden */
+.onTThover {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(215, 209, 209, 0.326);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.2s ease;
+    border-radius: 20px;
+}
+
+/* button hidden initially */
+.onTThover .buttoimprovee {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: 0.2s ease;
+}
+
+/* hovered card */
+.squareListPro:hover .onTThover {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* show ONLY button of hovered card */
+.squareListPro:hover .onTThover .buttoimprovee {
+    opacity: 1;
+    transform: scale(1);
+}
