@@ -3,16 +3,18 @@ import "../css/homecss.css"
 import NotAnalyzed from './NotAnalyzed'
 import axios from 'axios'
 import { useContext } from 'react'
-import { AppContext } from '../assets/AppContexts'
+import { AppContext, AppProvider } from '../assets/AppContexts'
 import DashboardDonut from './dashhhhhhh'
 import Styleyy from './Styleyyjsdh'
+import LoadBigScreen from './LoadBigScreen'
+import socket from './SocketConn'
 
 
 
 const back_uri1 = import.meta.env.VITE_BACK_URI
 const HOme = () => {
   const { setAnalyzing , sethighdata , setlowData , setNormalData } = useContext(AppContext);
-
+ const {highdata,lowData} = useContext(AppContext)
 
   const aa = {
       "id": 9,
@@ -54,19 +56,31 @@ const HOme = () => {
   const [goDown,goUp]=useState(false)
   const [onSelect,setOnselect] = useState(false)
 
-  const [selectedIdFunction,setselectedIdFunction]= useState(12)
-  const [selectedFunction,setSelectedFunction] = useState(false)
-  const [levelIssueDetails,setlevelIssueDetails] = useState("HIGH")
-  const [selectedIssueDetails,setselectedIssueDetails] = useState("SECURITYHJ")
-  const [selectedFunctionName,setselectedFunctionName] = useState("LOGIN")
-  const [selectedFunctionFileName,setselectedFunctionFileName] = useState("controler.js")
-  const [selectedFunctionReason,setselectedFunctionReason] = useState("atabase connection errors are caught and logged without terminating the process or rethrowing, which allows the application to continue running a broken state without a database connection.Handling")
+  const [selectedIdFunction,setselectedIdFunction]= useState(0)
+  const [selectedFunctionToImprove,setSelectedFunctionToImprove] = useState(false)
+  const [levelIssueDetails,setlevelIssueDetails] = useState("")
+  const [selectedIssueDetails,setselectedIssueDetails] = useState("")
+  const [selectedFunctionName,setselectedFunctionName] = useState("")
+  const [selectedFunctionFileName,setselectedFunctionFileName] = useState("")
+  const [selectedFunctionReason,setselectedFunctionReason] = useState("")
   const [oldCodeChange,setoldCodeChange] = useState("")
-  const [newChangesIn,setNewCgangeIn] = useState("")
+  const [newChangesIn,setNewCgangeIn] = useState("loading....")
   const [sourceOfSelectedFunctionFile,setsourceOfSelectedFunctionFile] = useState("")
+  
+  const [startedAnalyzingToFix,setstartedAnalyzingToFix]=useState(false)
 
-
+    const [loadSet,setLoadSet] = useState(0)
   useEffect(()=>{
+    setLoadSet(0)
+    setselectedIssueDetails("")
+    setselectedFunctionFileName("")
+    setsourceOfSelectedFunctionFile("")
+    setstartedAnalyzingToFix(false)
+    setselectedFunctionReason("")
+    setselectedFunctionName("")
+    setselectedIdFunction(0)
+    setSelectedFunctionToImprove(false)
+    setlevelIssueDetails("")
   setshowNoElements(false)
   setNoOfIssue(0)
   setNoOfFile(0)
@@ -213,8 +227,39 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
 }
 
 
+const handleImproveButClick = async(e) =>{
+  setSelectedFunctionToImprove(true)
+  const ide = Number(e.currentTarget.value);
+  console.log(ide)
+  const fid = issueDataFromBack.find(item => item.id === ide);
+  setselectedIdFunction(fid.functionId)
+  setlevelIssueDetails(fid.severity)
+  setselectedIssueDetails(fid.category)
+  setselectedFunctionName(fid.name)
+  setselectedFunctionReason(fid.reason)
 
 
+  const functionSource = functionsDataFromBack.find(
+    item => Number(item.id) === Number(fid.functionId)
+  );
+  setselectedFunctionFileName(functionSource?.file)
+  setsourceOfSelectedFunctionFile(functionSource?.source)
+
+
+}
+
+const handleAnalyseButtonClick=async ()=>{
+  setstartedAnalyzingToFix(true)
+  socket.connect()
+  socket.on("load-imp-func",(data)=>{
+    setLoadSet(data.value)
+
+  })
+  const resAnalyzeert567 = await axios.post(`${back_uri1}/new/improve-function`,{projectId:selected,functionId:selectedIdFunction})
+  console.log(resAnalyzeert567)
+  socket.disconnect()
+  setstartedAnalyzingToFix(false)
+}
 
   return (
     <div className='mainhomebox'>
@@ -244,7 +289,7 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
       :
       
       <div className="bodyMainBoxyy567">
-
+{startedAnalyzingToFix && <LoadBigScreen setLoadSet={loadSet}/>}
           {startAna && <div className='mainboxhomeShowInfo'>
             <div className="leftinfoBoxOfhome">
               
@@ -261,7 +306,7 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
               <div className={showNoElements ? "infoDonut" : "infoDonut SkeletonLoad" }><pre>3.PERFECT: <span className='colorBoxyy' style={{backgroundColor:"#4efe8cad"}}>    </span></pre></div>
               </div>
               
-                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(215, 83, 83, 0.72)"}}>NO. ISSUE {noOfIssue}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(215, 83, 83, 0.72)"}}>NO. ISSUE {highdata + lowData}</div>
                 <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 215, 98, 0.66)"}}>NO. FILE{noOfFile}</div>
                 <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 206, 215, 0.64)"}}>NO. FOLDER{noOfFolder}</div>
                 <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(238, 113, 240, 0.57)"}}>NO. FUNCTIONS{noOfFunctions}</div>
@@ -277,9 +322,9 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
                           <div id="refffup"></div>
                           {issueDataFromBack.map((rev)=>(
                             <div className="squareListPro" >
-                                <div className="ggggg1"><div className="classdisply" key={rev.id}>{rev.id}</div> <div className="conditionOfissue">{rev.severity}</div><div className="nameOffunction">{rev.name}</div><div className="reasonOfFunctionImprove">{rev.reason}</div> <div className="categoryOfissueToSolve">{rev.category}</div><div className="onTThover"></div></div>
+                                <div className="ggggg1" key={rev.id}><div className="classdisply" >{rev.id}</div> <div className="conditionOfissue">{rev.severity}</div><div className="nameOffunction">{rev.name}</div><div className="reasonOfFunctionImprove">{rev.reason}</div> <div className="categoryOfissueToSolve">{rev.category}</div><div className="onTThover"></div></div>
                                 <div className="onTThover">
-                    <button className='buttoimprovee'>Improve</button>
+                    <button className='buttoimprovee' onClick={handleImproveButClick} value={rev.id}>Improve</button>
                 </div>
                               </div>
                           ))}
@@ -297,18 +342,36 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
             </div>
             </div>
             <div className="rightinfoBoxOfhome">
+              {selectedFunctionToImprove && <div className="trutoShowThecontent">
                           <p className="IsseurHead">ISSUE DETAILS : <p className='idofthefunction'>ID : {selectedIdFunction}</p> </p>
                           <div className="levelscoco"><p className={levelIssueDetails}>{levelIssueDetails}</p> <p className="issueDetailedCase">{selectedIssueDetails}</p> </div>
                           <div className="namesFUngh6"><p className="functionNameshg78">function Name : {selectedFunctionName}</p><p className="finlenamerty765">File Name : {selectedFunctionFileName}</p></div>
                           <div className="didReasos" style={{"font-size":"9px","margin-left":"10px"}}>Reason : <p className="resontDetailed">{selectedFunctionReason}</p></div>
-                          <p className="suggestedFix" style={{"font-size":"12px","margin-left":"10px"}}>Suggested Fix :</p>
+                          <p className="suggestedFix" style={{"font-size":"12px","margin-left":"10px"}}>Code Fix :</p>
+                          <p className="sourseOdselectedCode">{sourceOfSelectedFunctionFile}</p>
+                          <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick}>Click TO Change To Best</button>
+                          {startedAnalyzingToFix && <div className="startingtofixchanges">{newChangesIn}</div>}
+                          </div>}
+                {!selectedFunctionToImprove && showNoElements && <div className="shownOTsELECTEDiMPROVE">
+                  <p>select the function to improve</p>
+                </div>}
+                
+
+
+                          {!showNoElements && <div className="ToShowSkeletonLoadRDV">
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload2" : "showload2 SkeletonLoad" }></div>
+                          </div>}
             </div>
             
             
             </div>}
           {showPopUpToAnal && <NotAnalyzed selected={selected}/>}
         </div>}
-
+                            
     </div>
   )
 }

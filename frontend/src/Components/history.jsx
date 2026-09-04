@@ -6,6 +6,7 @@ import NotAnalyzed from './NotAnalyzed'
 import DashboardDonut from './dashhhhhhh'
 import gifyyy404 from "../assets/gifyyy404.gif"
 import Styleyy from './Styleyyjsdh'
+import LoadBigScreen from './LoadBigScreen'
 
 
 const history = () => {
@@ -14,7 +15,7 @@ const history = () => {
   return (
     <div className='mainhistorbox1'>
       
-     <Styleyy/>
+     <LoadBigScreen/>
       
     </div>
   )

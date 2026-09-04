@@ -92,3 +92,30 @@
     transition:
         border 0.001s ease-in;
 }
+
+
+
+.LoadBigScreen{
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000bd;
+    
+    display: flex;justify-content: center;align-items: start;
+    flex-direction: column;
+    color: rgb(255, 248, 248);
+    position: fixed;
+    z-index: 2;
+}
+
+.logoofthepage23{
+    width: 30vw;
+    z-index: 2;
+    /* align-content: center; */
+    position: relative;
+    left: 30rem;
+}
+.lksdjdskgvhsdvbhj{
+    width: 100vw;
+    text-align: center;
+    background-color: #da3a3a;
+}

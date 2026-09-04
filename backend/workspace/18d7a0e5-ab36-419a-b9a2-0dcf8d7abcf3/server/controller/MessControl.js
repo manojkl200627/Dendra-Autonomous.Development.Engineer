@@ -1,39 +1,23 @@
-import MessModel from "../model/MessModel.js";
-
 export const getMessages = async (req, res, next) => {
   try {
     const { from, to } = req.body;
 
     const messages = await MessModel.find({
-      users: {
-        $all: [from, to],
-      },
-    }).sort({ updatedAt: 1 });
+      users: { $all: [from, to] },
+    })
+      .select("sender message.text")
+      .sort({ updatedAt: 1 })
+      .lean();
 
-    const projectedMessages = messages.map((msg) => {
-      return {
-        fromSelf: msg.sender.toString() === from,
-        message: msg.message.text,
-      };
-    });
-    res.json(projectedMessages);
-  } catch (ex) {
-    next(ex);
-  }
-};
+    const senderId = String(from);
 
-export const addMessage = async (req, res, next) => {
-  try {
-    const { from, to, message } = req.body;
-    const data = await MessModel.create({
-      message: { text: message },
-      users: [from, to],
-      sender: from,
-    });
+    const projectedMessages = messages.map(({ sender, message }) => ({
+      fromSelf: sender?.toString() === senderId,
+      message: message?.text,
+    }));
 
-    if (data) return res.json({ msg: "Message added successfully." });
-    else return res.json({ msg: "Failed to add message to the database" });
-  } catch (ex) {
-    next(ex);
+    return res.json(projectedMessages);
+  } catch (error) {
+    return next(error);
   }
 };

@@ -1,16 +1,21 @@
 import {getAI,switchApiKey} from "./gemini.js";
-
+import { getIO } from "../utils/SocketConnect.js";
 export const askGemini = async (prompt) => {
+    const ioo = getIO()
 let numberOfTry = 0;
 const maxTry = 100;
 while(numberOfTry<maxTry){
-
+ioo.emit("load-imp-func",{
+            value:50
+        })
     try {
              const response = await getAI().models.generateContent({
         model: "gemini-3.6-flash",
         contents: prompt
     });
-
+ioo.emit("load-imp-func",{
+            value:53
+        })
     return response.text;
 
 
