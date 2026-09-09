@@ -77,6 +77,18 @@ setstartButProcess(false)
         setdoneWithStep2(true)
         setValueToBe(0)
         socket.disconnect()
+        const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
 
     } catch (error) {
         console.log(error)

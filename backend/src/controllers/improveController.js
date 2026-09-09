@@ -25,6 +25,7 @@ export const improve = async (req, res) => {
             value:8
         })
         const project = await loadAnalysis(projectPath);
+
         ioo.emit("load-imp-func",{
             value:25
         })
@@ -40,6 +41,11 @@ export const improve = async (req, res) => {
         const func = project.functions.find(
             f => f.id === Number(functionId)
         );
+
+        const funckk = project.reviews.find(
+            f => f.functionId === Number(functionId)
+        );
+
 ioo.emit("load-imp-func",{
             value:40
         })
@@ -59,6 +65,11 @@ ioo.emit("load-imp-func",{
         if (!func.history) {
             func.history = [];
         }
+
+        if (!funckk.history) {
+            funckk.history = [];
+        }
+
 ioo.emit("load-imp-func",{
             value:60
         })
@@ -72,7 +83,11 @@ ioo.emit("load-imp-func",{
 ioo.emit("load-imp-func",{
             value:70
         })
+
+
         func.history.push(history);
+        funckk.history.push(history);
+
 ioo.emit("load-imp-func",{
             value:75
         })
@@ -89,6 +104,7 @@ ioo.emit("load-imp-func",{
             value:90
         })
         await saveAnalysis(projectPath, project);
+
 ioo.emit("load-imp-func",{
             value:100
         })

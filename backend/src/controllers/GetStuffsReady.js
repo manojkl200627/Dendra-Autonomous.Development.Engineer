@@ -1,6 +1,8 @@
 import path from 'path'
 import fs from "fs"
+import { getIO } from '../utils/SocketConnect.js'
 export const GetFileinfos = async (req,res) =>{
+    const iio = getIO()
     const {ProjectId} = req.body
     const Projectpath = path.join(process.cwd(),"workspace",ProjectId,"analysis","analysis.json")
     const rawData = fs.readFileSync(Projectpath, 'utf-8');
@@ -9,6 +11,12 @@ export const GetFileinfos = async (req,res) =>{
     const FileSource = analysis.sourceFiles
     const functionSource = analysis.functions
     const functionReviewsIssue = analysis.reviews
+ 
+    iio.emit("issue-re-Listed",{
+        value : functionReviewsIssue
+    })
+
+    
     res.json({success:true,noOfFileAndFolder:noOfFileAndFolder,FileSource:FileSource,functionSource:functionSource,functionReviewsIssue:functionReviewsIssue})
 
 }

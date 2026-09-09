@@ -152,11 +152,11 @@ export default function DashboardDonut() {
   const {
     highdata,
     lowData,
-    NormalData
+    NormalData,
+    totalContextttt
   } = useContext(AppContext);
 
-  const total =
-    highdata + lowData + NormalData;
+  const total = totalContextttt + 0;
 
   const data = [
     { name: "No Issue", value: NormalData },
