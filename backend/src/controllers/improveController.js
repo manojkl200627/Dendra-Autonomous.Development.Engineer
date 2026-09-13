@@ -49,12 +49,25 @@ export const improve = async (req, res) => {
 ioo.emit("load-imp-func",{
             value:40
         })
+        if (!func.history) {
+            func.history = [];
+        }
+
+        if (!funckk.history) {
+            funckk.history = [];
+        }
         if (!func) {
             return res.status(404).json({
                 success: false,
                 message: "Function not found."
             });
         }
+        if (!funckk) {
+    return res.status(404).json({
+        success: false,
+        message: "Review not found."
+    });
+}
 ioo.emit("load-imp-func",{
             value:45
         })
@@ -118,10 +131,19 @@ ioo.emit("load-imp-func",{
 
     } catch (err) {
 
-        return res.status(500).json({
-            success: false,
-            message: err.message
-        });
+
+        console.error("=================================");
+    console.error("IMPROVE FUNCTION FAILED");
+    console.error("ERROR:", err);
+    console.error("MESSAGE:", err?.message);
+    console.error("STACK:", err?.stack);
+    console.error("=================================");
+
+    return res.status(500).json({
+        success: false,
+        message: err?.message || "Unknown server error"
+    });
+
 
     }
 

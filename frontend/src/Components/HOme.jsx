@@ -8,7 +8,8 @@ import DashboardDonut from './dashhhhhhh'
 import Styleyy from './Styleyyjsdh'
 import LoadBigScreen from './LoadBigScreen'
 import socket from './SocketConn'
-
+import showNotAna from "../assets/anazlyerNot.png"
+import Loadinggg from './Loadinggg'
 
 
 const back_uri1 = import.meta.env.VITE_BACK_URI
@@ -75,8 +76,15 @@ const Updatetedtime = localStorage.getItem("timeUpAdd")
   const [startedAnalyzingToFix,setstartedAnalyzingToFix]=useState(false)
   const [listedIssue,setListedIssue] = useState([])
   const [orglistedIssue,setOrgListedIssue] = useState([])
-  // const [startAnotherGet234,setstartAnotherGet234] = (0)
+  const [viewChangesAna,setviewchangesAna] = useState(false)
   const [loadSet,setLoadSet] = useState(0)
+
+
+  const [showIssuessWithoutOrg,setshowIssuessWithoutOrg] = useState(true)
+  const [organizeIstrue,setorganizeIstrue] = useState(false)
+  const [startOrgLoad,setstartOrgLoad] = useState(false)
+  const [OrganizeListIssues,setOrganizeListIssues] = useState([])
+
   useEffect(()=>{
     setLoadSet(0)
     setselectedIssueDetails("")
@@ -159,14 +167,18 @@ console.log("===a"+ JSON.stringify(aaa))
     }else if(i.severity==="MEDIUM" && !i.history){
       
       mediamSercure++;
-    }else if(i.severity==="LOW" || i.severity=== "NONE" || i.history){
+    }else{
       lowSercure++;
       
     }
   });
-//   const highIssues = aaa.filter(i => i.severity === "HIGH");
+
+
+// const highIssues = aaa.filter(i => i.severity === "HIGH");
 // const mediumIssues = aaa.filter(i => i.severity === "MEDIUM");
 // const lowIssues = aaa.filter(i => i.severity === "LOW");
+
+
 const highIssues = aaa.filter(
   i => i.severity === "HIGH" && !i.history
 );
@@ -178,8 +190,11 @@ const mediumIssues = aaa.filter(
 const lowIssues = aaa.filter(
   i => i.severity === "LOW" && !i.history
 );
+
+
 const organizedList = aaa.filter(i => i.history)
 setOrgListedIssue([...organizedList])
+
 const newListedIssue = [...highIssues, ...mediumIssues];
 setListedIssue([...highIssues, ...mediumIssues]);
 setOrgListedIssue([...organizedList])
@@ -187,8 +202,11 @@ setNoOfIssue(newListedIssue.length)
 
 
   sethighdata(highSercure)
+  console.log(highSercure)
    setlowData(mediamSercure) 
+   console.log(mediamSercure)
    setNormalData(lowSercure)
+   console.log(lowSercure)
    settotalContextttt(aaa.length)
    console.log("ks,jdfghdskjaghakjdhgklahglkjahergjkebhgkj"+(highSercure+mediamSercure+lowSercure))
   setshowDonutChat(true)
@@ -243,6 +261,10 @@ useEffect(()=>{
         setstartFetchDet(true)
         setTimeStampp(timeAddd)
         setUpdatedTimeStamp(updatedTimeStamp)
+          if(resAnalyze.data.analysis2===true){
+            setorganizeIstrue(true)
+          }
+
         
       }else{
         setshowPopUpToAnal(true);
@@ -251,7 +273,7 @@ useEffect(()=>{
   } catch (error) {
     console.log(error)
   }finally{
-  
+    
     setanalizedTheThingGo(false)
   }
   } 
@@ -267,6 +289,7 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
 
 
 const handleImproveButClick = async(e) =>{
+  setviewchangesAna(false)
   setSelectedFunctionToImprove(true)
   const ide = Number(e.target.value);
   console.log(ide)
@@ -299,6 +322,9 @@ const setIssueUpdatedData = ()=>{
 const handleAnalyseButtonClick=async (e)=>{
   // console.log(selectedIdFunction)
   setstartedAnalyzingToFix(true)
+
+
+
   socket.connect()
   socket.on("load-imp-func",(data)=>{
     setLoadSet(data.value)
@@ -308,6 +334,9 @@ const handleAnalyseButtonClick=async (e)=>{
   console.log(resAnalyzeert567)
   socket.disconnect()
   
+
+
+
 // setIssueUpdatedData()
 const timestamp = new Date().toISOString();
 localStorage.setItem("timeUpAdd",timestamp)
@@ -350,18 +379,69 @@ else if(levelIssueDetails === "MEDIUM"){
 setstartedAnalyzingToFix(false)
 }
 
+const handleimprovershowclick = async (e)=>{
+  setSelectedFunctionToImprove(false)
+  setviewchangesAna(true)
+ const resFetchData = await axios.post(`${back_uri1}/get/GetInfoAll`,{ProjectId:selected})
+ console.log(resFetchData)
+ const acbn = resFetchData.data.functionReviewsIssue
+ const selected_data = acbn.find(i => i.functionId === Number(e.target.value))
+ console.log(selected_data)
+ setselectedIdFunction(selected_data.id)
+ setlevelIssueDetails(selected_data.severity)
+ setselectedIssueDetails(selected_data.category)
+ setselectedFunctionName(selected_data.name)
+ setselectedFunctionFileName
+ setselectedFunctionReason(selected_data.reason)
+ setoldCodeChange(selected_data.history[0].oldCode) 
+ setNewCgangeIn(selected_data.history[0].newCode)
+}
+
+
+
+const handleFetchDataOrg = async()=>{
+  console.log("fetchinggggg");
+  const responseDataQuery = await axios.post(`${back_uri1}/get/getorgINFO`,{ProjectId:selected})
+  console.log(responseDataQuery);
+  if(responseDataQuery.data.success===true){
+    const dataTrueyy = responseDataQuery.data.datata
+    console.log(dataTrueyy);
+    const datuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true)
+    setOrganizeListIssues(datuyuyuy)
+
+  }
+  
+}
+
+const handleStartOrgAnalyze = async ()=>{
+setstartOrgLoad(true)
+
+if(!organizeIstrue){
+  const responseOfOrg = await axios.post(`${back_uri1}/new/alighn`,{projectId:selected})
+  console.log(responseOfOrg);
+  if(responseOfOrg.success===true){
+    setorganizeIstrue(true)
+    await handleFetchDataOrg()
+  }
+}
+
+
+  
+setstartOrgLoad(false)
+}
+
+
+
+
+
   return (
     <div className='mainhomebox'>
       
       <div className="baryyy001">
-        <select
-        value={selected}
-        onChange={(e) => setSelected(e.target.value)}
-      >
+        <select value={selected} onChange={(e) => setSelected(e.target.value)}>
         <option value="">Choose an Project</option>
 
-        {listOfProject.map((item, index) => (
-          <option key={index} value={item}>
+        {listOfProject.map((item, index) => (<option key={index} value={item}>
             {item}
           </option>
         ))}
@@ -369,22 +449,10 @@ setstartedAnalyzingToFix(false)
 
       <p>You selected : {selected}</p>
       <p>Project Date : {timeStampp}</p>
-      <p>Last Updated : {updatedTimeStamp} <button onClick={()=>{
-        const date = new Date();
-        const ddd = date.toLocaleString("en-IN", {
-  timeZone: "Asia/Kolkata",
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false
-});
-localStorage.setItem("timeUpAdd",ddd)
-setUpdatedTimeStamp(ddd)
-      }}>ooooo</button> </p>
+      <p>Last Updated : {updatedTimeStamp} </p>
       </div>
+
+
 
 
     {analizedTheThingGo ? <div className="bodymaoyy65738"><Styleyy/></div>
@@ -392,12 +460,15 @@ setUpdatedTimeStamp(ddd)
       :
       
       <div className="bodyMainBoxyy567">
+
           {startedAnalyzingToFix && <LoadBigScreen setLoadSet={loadSet}/>}
+          
+
+          
           {startAna && <div className='mainboxhomeShowInfo'>
             <div className="leftinfoBoxOfhome">
-              
-              
-              
+
+
             <div className="ShowBoXInfo">
               <div className={showNoElements ? "donnono" : "donnono SkeletonLoad" }>
                 {showDonutChat && <DashboardDonut/>}
@@ -414,14 +485,24 @@ setUpdatedTimeStamp(ddd)
                 <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 206, 215, 0.64)"}}>NO. FOLDER{noOfFolder}</div>
                 <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(238, 113, 240, 0.57)"}}>NO. FUNCTIONS{noOfFunctions}</div>
             </div>
+
+
+
             <div className="InfoMainBopxyy098">
                   <div className={showNoElements ? (issueBoxShowInfoActive ? "issueBoxShowInfo2" : "issueBoxShowInfo") : "issueBoxShowInfo SkeletonLoad"}>
+
                       {issueBoxShowInfoActive && <button className='butcloseonorganize' onClick={HandleClickOFExpandorgAndClos}>click to Solve Issue Fuction</button>}
+
                       {!issueBoxShowInfoActive && <div className="showListOfIsuueFunc">
                         
-                        <div className="barOfIssueFuc">Reviewed __ __ __ __ __ __ __ __ __ __ Functions:<div className="filterIssuesFuc">filter</div></div>
+                        <div className="barOfIssueFuc"> <div className="chooseBarcont"><div className={`issueSolveButMar ${showIssuessWithoutOrg && "actyy"} choosyyy`} onClick={()=>{
+                          setshowIssuessWithoutOrg(true)
+                        }}>Solve Issues</div> <div className={`orgnaizeIssueFilesCode ${!showIssuessWithoutOrg && "actyy"} choosyyy`} onClick={()=>{
+                          setshowIssuessWithoutOrg(false)
+                          
+                        }}>Organize Files</div></div> </div>
                         
-                        <div className="listOftheFuctionReviewed">
+                        {showIssuessWithoutOrg && <div className="listOftheFuctionReviewed">
                           <div id="refffup"></div>
                           {listedIssue.length === 0 ? (
   <p>No issues found</p>
@@ -434,21 +515,62 @@ setUpdatedTimeStamp(ddd)
                               </div>
                           )))}
                         <div id='reffer'></div>
-                        </div>
+                        </div>}
+                        {!showIssuessWithoutOrg && <div> {organizeIstrue && <div className="orgnaaat1">
+                           <button onClick={handleFetchDataOrg}>skdjfhdskj</button> 
+                          
+                          {OrganizeListIssues.map((iii)=>{
+
+                            return (
+                            <div className="lkjhkjdgf" key={Math.random()}>
+                              {iii.result.changes[0].action}========="--"
+                            </div>
+                          )})}</div>} 
+                        {!organizeIstrue && <div className="orgnaaat12">
+                          
+                                  {!startOrgLoad && <button className="StartOrgAnalyze" onClick={handleStartOrgAnalyze}>start analyzing the files organization</button>}
+                                  {!startOrgLoad && <img className='notanalyzedorgImg' src={showNotAna} alt="img" />}
+                                  {startOrgLoad && <Loadinggg/>}
+
+                          </div>}
+                        
+                        
+                        
+                         </div>}
+
+
+
+
+
+
+
+
                         {/* <a href={goDown ? "#reffer" : "#refffup"} className='scrollDownBut' onClick={()=>{
                               goUp(!goDown)
                         }}>Go {!goDown ? "Down" : "Up"}</a> */}
+
                         </div>} 
                   </div>
+
+
+
                   <div className={showNoElements ? (organaizeBoxShowActive ? "organaizeBoxShow2" : "organaizeBoxShow") : "organaizeBoxShow SkeletonLoad"}>
                         {!organaizeBoxShowActive && <button className='butcloseonorganize' onClick={HandleClickOFExpandorgAndClos}>click to Track Changes</button>}
-                        {organaizeBoxShowActive && <div className="jf">UPDATING SOON 
+                        {organaizeBoxShowActive && <div className="jfORgnameChangde">
                           {orglistedIssue.map((ig)=>(
-                            <div className="hgjfuj" key={ig.functionId}>{ig.name}</div>
+                            <div className="hgjfuj" key={ig.functionId}> <p className="na">{ig.name}</p>  <p className="problemSolved">{ig.severity}</p>  <p className="problemSolvedC">{ig.category}</p> <p className="AnalyzeTheChange"> <button className="analyzeingth" onClick={handleimprovershowclick} value={ig.functionId}>view change</button> </p> </div>
                           ))}
                         </div> }
                   </div>
+                  
+                  
             </div>
+
+
+
+            
+
+
             </div>
             <div className="rightinfoBoxOfhome">
               {selectedFunctionToImprove && <div className="trutoShowThecontent">
@@ -461,7 +583,17 @@ setUpdatedTimeStamp(ddd)
                           <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick} value={selectedIdFunction}>Click TO Change To Best</button>
                           {startedAnalyzingToFix && <div className="startingtofixchanges">{newChangesIn}</div>}
                           </div>}
-                {!selectedFunctionToImprove && showNoElements && <div className="shownOTsELECTEDiMPROVE">
+                          {viewChangesAna && <div className="trutoShowThecontent">
+                          <p className="IsseurHead">ISSUE DETAILS : <p className='idofthefunction'>ID : {selectedIdFunction}</p> </p>
+                          <div className="levelscoco"><p className={levelIssueDetails}>{levelIssueDetails}</p> <p className="issueDetailedCase">{selectedIssueDetails}</p> </div>
+                          <div className="namesFUngh6"><p className="functionNameshg78">function Name : {selectedFunctionName}</p><p className="finlenamerty765">File Name : {selectedFunctionFileName}</p></div>
+                          <div className="didReasos" style={{"font-size":"9px","margin-left":"10px"}}>Reason : <p className="resontDetailed">{selectedFunctionReason}</p></div>
+                          <p className="suggestedFix" style={{"font-size":"12px","margin-left":"10px"}}>Code Fixed :</p>
+                          <p className="sourseOdselectedCode">{oldCodeChange}</p>
+            
+                          <div className="startingtofixchanges">{newChangesIn}</div>
+                          </div>}
+                {!selectedFunctionToImprove && showNoElements && !viewChangesAna && <div className="shownOTsELECTEDiMPROVE">
                   <p>select the function to improve</p>
                 </div>}
                 

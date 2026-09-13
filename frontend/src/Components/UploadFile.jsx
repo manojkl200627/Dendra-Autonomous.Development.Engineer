@@ -59,7 +59,7 @@ const UploadBox = ({onCloseClick}) => {
           
           localStorage.setItem("projectId",res.data.projectId)
             console.log(res)
-            const date = new Date().toISOString();
+            const date = new Date();
             const ddd = date.toLocaleString("en-IN", {
   timeZone: "Asia/Kolkata",
   day: "2-digit",

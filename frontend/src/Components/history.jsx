@@ -7,6 +7,9 @@ import DashboardDonut from './dashhhhhhh'
 import gifyyy404 from "../assets/gifyyy404.gif"
 import Styleyy from './Styleyyjsdh'
 import LoadBigScreen from './LoadBigScreen'
+import Loadinggg from './Loadinggg'
+import ProjectGraph from './ProjectGraph'
+
 
 
 const history = () => {
@@ -15,7 +18,9 @@ const history = () => {
   return (
     <div className='mainhistorbox1'>
       
-     <LoadBigScreen/>
+     {/* <LoadBigScreen/> */}
+     {/* <Loadinggg/> */}
+     <ProjectGraph/>
       
     </div>
   )

@@ -10,15 +10,21 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@xyflow/react": "^12.11.6",
     "axios": "^1.19.0",
+    "d3": "^7.9.0",
+    "dagre": "^0.8.5",
     "dotenv": "^17.4.2",
     "lucide-react": "^1.28.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-force-graph-2d": "^1.29.1",
     "react-hot-toast": "^2.6.0",
     "react-router-dom": "^7.18.2",
+    "reactflow": "^11.11.4",
     "recharts": "^3.10.1",
-    "socket.io-client": "^4.8.3"
+    "socket.io-client": "^4.8.3",
+    "styled-components": "^6.5.3"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",

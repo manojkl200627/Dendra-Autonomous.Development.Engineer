@@ -186,15 +186,58 @@ border: 1px solid rgba(255, 255, 255, 0.279);
   border: none;
 }
 
-.showListOfIsuueFunc{
+.showListOfIsuueFunc,
+.orgnaaat12,
+.orgnaaat1{
   /* background-color: rgb(196, 124, 17); */
   height: 100%;
   width: 100%;
 }
 
+.orgnaaat12{
+  display: flex;justify-content: center;align-items: center;
+  flex-direction: column
+}
+
+.notanalyzedorgImg{
+  width: 20rem;
+  margin: 30px;
+}
+
+.StartOrgAnalyze{
+  padding: 20px;
+  margin: 20px;
+}
+
 .barOfIssueFuc{
   /* background-color: aqua; */
   height: 10%;
+  display: flex;justify-content: center;align-items: center;
+}
+.chooseBarcont{
+  height: 10%;
+  display: flex;justify-content: center;align-items: center;
+}
+.choosyyy{
+  margin: 20px;
+  font-size: 13px;
+  border: 1px solid white;
+  padding: 7px;
+  border-radius: 20px;
+  transition: all .3s ease-in-out;
+}
+.choosyyy:hover{
+  scale: 1.05;
+  background-color: #fff;
+  color: black;
+}
+.orgnaizeIssueFilesCode.actyy{
+  background-color: #fff;
+  color: black;
+}
+.issueSolveButMar.actyy{
+  background-color: #fff;
+  color: black;
 }
 .listOftheFuctionReviewed{
   /* background-color: coral; */
@@ -463,4 +506,25 @@ border: 1px solid rgba(255, 255, 255, 0.279);
   white-space: pre-wrap;
   font-family: "Fira Code", "Consolas", monospace;
   
+}
+
+.jfORgnameChangde{
+  display: flex;
+  justify-content: center;align-items: center;
+  flex-direction: column;
+}
+.hgjfuj{
+  display: flex;
+  justify-content: center;align-items: center;
+  flex-direction: row;
+  height: 5rem;
+  background-color: #0fbf3e55;
+  width: 95%;
+  border: 1px solid rgba(255, 255, 255, 0.504);
+  border-radius: 20px;
+  transition: all .3s ease-in-out;
+}
+.hgjfuj:hover{
+  transform: scale(1.01);
+  background-color: #ffffff43;
 }

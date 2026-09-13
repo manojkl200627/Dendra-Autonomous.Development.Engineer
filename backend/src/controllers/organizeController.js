@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { organizeFun } from '../services/accessTheCodeOfTheFile.js';
+import { adfgh } from '../ai/gemini.js';
 
 
 export const orgg = async (req , res)=>{
@@ -67,6 +68,7 @@ export const orgg = async (req , res)=>{
         );
 
         console.log(aiResults)
+        adfgh()
         return res.json({
             success: true,
             message: "AI analysis completed",
