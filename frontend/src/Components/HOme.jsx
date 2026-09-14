@@ -14,7 +14,7 @@ import Loadinggg from './Loadinggg'
 
 const back_uri1 = import.meta.env.VITE_BACK_URI
 const HOme = () => {
-  const { setAnalyzing , sethighdata , setlowData , setNormalData } = useContext(AppContext);
+  const { setAnalyzing , sethighdata , setlowData , setNormalData ,setSelectedId } = useContext(AppContext);
                 
  const {highdata,lowData, NormalData ,settotalContextttt} = useContext(AppContext)
 
@@ -29,14 +29,14 @@ const HOme = () => {
     }
 
   const proID = localStorage.getItem("projectId")
-    const timeAddd = localStorage.getItem("timeAdd")
+  const timeAddd = localStorage.getItem("timeAdd")
 
 const Updatetedtime = localStorage.getItem("timeUpAdd")
 
   const [selected, setSelected] = useState("");
   const [listOfProject,setListOfProject] = useState([])
   const [timeStampp,setTimeStampp] = useState("")
-  const [updatedTimeStamp,setUpdatedTimeStamp]=useState("")
+  const [updatedTimeStamp,setUpdatedTimeStamp]=useState(false)
 
   const [startAna,setStartAna] = useState(false)
   const [analizedTheThingGo,setanalizedTheThingGo] = useState(true)
@@ -84,6 +84,14 @@ const Updatetedtime = localStorage.getItem("timeUpAdd")
   const [organizeIstrue,setorganizeIstrue] = useState(false)
   const [startOrgLoad,setstartOrgLoad] = useState(false)
   const [OrganizeListIssues,setOrganizeListIssues] = useState([])
+  const [viewInfoOfOrg,setviewInfoOfOrg] = useState(false)
+const [action, setAction] = useState("");
+const [directory, setDirectory] = useState("");
+const [fileName, setFileName] = useState("");
+const [indexxxy, setindexxxy] = useState("");
+const [sourceFile, setSourceFile] = useState("");
+const [OriginalCodeDir, setOriginalCodeDir] = useState("");
+const [CompleteDSetOrg,setCompleteDSetOrg] = useState([])
 
   useEffect(()=>{
     setLoadSet(0)
@@ -129,7 +137,8 @@ useEffect(()=>{
   const executeItToLoad = async () =>{
     const resFetchData = await axios.post(`${back_uri1}/get/GetInfoAll`,{ProjectId:selected})
     console.log(resFetchData)
-    // await new Promise(resolve => setTimeout(resolve, 10000));
+
+  // await new Promise(resolve => setTimeout(resolve, 10000));
 
   
     
@@ -211,6 +220,9 @@ setNoOfIssue(newListedIssue.length)
    console.log("ks,jdfghdskjaghakjdhgklahglkjahergjkebhgkj"+(highSercure+mediamSercure+lowSercure))
   setshowDonutChat(true)
   console.log(listedIssue)
+  if(organizeIstrue){
+    handleFetchDataOrg()
+  }
   }
 executeItToLoad()
 
@@ -260,7 +272,7 @@ useEffect(()=>{
         setAnalyzing(true)
         setstartFetchDet(true)
         setTimeStampp(timeAddd)
-        setUpdatedTimeStamp(updatedTimeStamp)
+        setUpdatedTimeStamp(true)
           if(resAnalyze.data.analysis2===true){
             setorganizeIstrue(true)
           }
@@ -289,6 +301,7 @@ setissueBoxShowInfoActive(!issueBoxShowInfoActive)
 
 
 const handleImproveButClick = async(e) =>{
+  setviewInfoOfOrg(false)
   setviewchangesAna(false)
   setSelectedFunctionToImprove(true)
   const ide = Number(e.target.value);
@@ -307,7 +320,18 @@ const handleImproveButClick = async(e) =>{
   );
   setselectedFunctionFileName(functionSource?.file)
   setsourceOfSelectedFunctionFile(functionSource?.source)
-
+const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
 
 }
 
@@ -338,9 +362,19 @@ const handleAnalyseButtonClick=async (e)=>{
 
 
 // setIssueUpdatedData()
-const timestamp = new Date().toISOString();
-localStorage.setItem("timeUpAdd",timestamp)
-setUpdatedTimeStamp(timestamp)
+const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
+
 console.log("SELECTED ID:", selectedIdFunction);
 
   console.log("CURRENT LIST:", listedIssue);
@@ -395,6 +429,18 @@ const handleimprovershowclick = async (e)=>{
  setselectedFunctionReason(selected_data.reason)
  setoldCodeChange(selected_data.history[0].oldCode) 
  setNewCgangeIn(selected_data.history[0].newCode)
+ const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
 }
 
 
@@ -406,11 +452,23 @@ const handleFetchDataOrg = async()=>{
   if(responseDataQuery.data.success===true){
     const dataTrueyy = responseDataQuery.data.datata
     console.log(dataTrueyy);
-    const datuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true)
+    const datuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true & !ii.applied===true)
+    const datadatuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true & ii.applied===true)
     setOrganizeListIssues(datuyuyuy)
-
+    setCompleteDSetOrg(datadatuyuyuy)
   }
-  
+  const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
 }
 
 const handleStartOrgAnalyze = async ()=>{
@@ -423,22 +481,93 @@ if(!organizeIstrue){
     setorganizeIstrue(true)
     await handleFetchDataOrg()
   }
+
 }
 
 
   
 setstartOrgLoad(false)
+const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
 }
 
 
+const handleGetinfoOfOrgInfo = (e)=>{
 
+  // console.log(OrganizeListIssues);
+  setSelectedFunctionToImprove(false)
+setviewInfoOfOrg(true)
+  const gotIndexNoValues = OrganizeListIssues.find(i => i.index===Number(e.target.value))
+  console.log(gotIndexNoValues.index);
+  setindexxxy(gotIndexNoValues.index)
+  setAction(gotIndexNoValues.result.changes[0].action)
+  setDirectory(gotIndexNoValues.result.changes[0].directory)
+  setFileName(gotIndexNoValues.result.changes[0].fileName)
+  setSourceFile(gotIndexNoValues.sourceFile.name)
+  setOriginalCodeDir(gotIndexNoValues.sourceFile.path)
+  const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
+}
 
+const HandleTakeActionOrg = async()=>{
+  setstartedAnalyzingToFix(true)
+console.log(selected);
+console.log(indexxxy);
+try {
+  const resOrg = await axios.post(`${back_uri1}/change/orgg/apply`,{projectId:selected,index:Number(indexxxy)})
+  
+} catch (error) {
+  console.log(error);
+}
+  const gotIndexNoValues = OrganizeListIssues.filter(i => i.index !== Number(indexxxy))
+  const getCompleted = OrganizeListIssues.find(i => i.index===Number(indexxxy))
+  setOrganizeListIssues(gotIndexNoValues)
+  setCompleteDSetOrg(prev =>[...prev,getCompleted])
+  setviewInfoOfOrg(false)
+  const timestamp = new Date();
+        const ddd = timestamp.toLocaleString("en-IN", {
+  timeZone: "Asia/Kolkata",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false
+});
+        localStorage.setItem("timeUpAdd",ddd)
+
+        setstartedAnalyzingToFix(false)
+  
+}
 
   return (
     <div className='mainhomebox'>
       
       <div className="baryyy001">
-        <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+        <select value={selected} onChange={(e) =>{ setSelected(e.target.value)
+          setSelectedId(e.target.value)
+        }}>
         <option value="">Choose an Project</option>
 
         {listOfProject.map((item, index) => (<option key={index} value={item}>
@@ -449,7 +578,7 @@ setstartOrgLoad(false)
 
       <p>You selected : {selected}</p>
       <p>Project Date : {timeStampp}</p>
-      <p>Last Updated : {updatedTimeStamp} </p>
+      <p>Last Updated : {updatedTimeStamp && Updatetedtime} </p>
       </div>
 
 
@@ -516,16 +645,25 @@ setstartOrgLoad(false)
                           )))}
                         <div id='reffer'></div>
                         </div>}
-                        {!showIssuessWithoutOrg && <div> {organizeIstrue && <div className="orgnaaat1">
-                           <button onClick={handleFetchDataOrg}>skdjfhdskj</button> 
+                        {!showIssuessWithoutOrg && <div className='orgnaaat1List0'> {organizeIstrue && <div className="orgnaaat1List">
+                           {/* <button onClick={handleFetchDataOrg}>skdjfhdskj</button>  */}
                           
-                          {OrganizeListIssues.map((iii)=>{
+                          {OrganizeListIssues.length===0 ? 
+                          
+                          (<p>no Issues In org</p>) : 
+                          
+                          (OrganizeListIssues.map((iii)=>{
 
                             return (
-                            <div className="lkjhkjdgf" key={Math.random()}>
-                              {iii.result.changes[0].action}========="--"
+                            <div className="ListOfSetOtgOrg" key={Math.random()}>
+                              {/* {iii.result.changes[0].action}========= */}
+                              {iii.result.changes[0].action === "create" && <div> {iii.sourceFile.name} Action Need "Create & Move"  </div>}
+                              {iii.result.changes[0].action === "move" && <div>{iii.sourceFile.name} Action Need "Move"</div>}
+                              <button className="ShowMoreInfoToChangeOrg" value={iii.index} onClick={handleGetinfoOfOrgInfo}>Show Info</button>
                             </div>
-                          )})}</div>} 
+                          )}))}
+                          
+                          </div>} 
                         {!organizeIstrue && <div className="orgnaaat12">
                           
                                   {!startOrgLoad && <button className="StartOrgAnalyze" onClick={handleStartOrgAnalyze}>start analyzing the files organization</button>}
@@ -593,9 +731,29 @@ setstartOrgLoad(false)
             
                           <div className="startingtofixchanges">{newChangesIn}</div>
                           </div>}
-                {!selectedFunctionToImprove && showNoElements && !viewChangesAna && <div className="shownOTsELECTEDiMPROVE">
-                  <p>select the function to improve</p>
+                {!selectedFunctionToImprove && showNoElements && !viewChangesAna && !viewInfoOfOrg && <div className="shownOTsELECTEDiMPROVE">
+                  <p>select the "improve" or "show Info" to view</p>
                 </div>}
+
+                {viewInfoOfOrg && <div className="MainOrgTainTank">
+                  
+                        {action==="move" && <div className="mainContOfMove"> 
+                          <div className="ActionName">ACTION : "{action}"</div>
+                          <div className="FromCont">MOVE FROM : "{OriginalCodeDir}"</div>
+                          <div className="toContFolder">TO FOLDER : "{directory}"</div>
+                          <div className="toContFile">TO FILE : "{fileName}"</div>
+
+                          </div>} 
+                          {action==="create" && <div className="mainContOfCreate"> 
+                          <div className="ActionName">ACTION : "{action}"</div>
+                          <div className="FromCont">CREATE PATH : "{directory}"</div>
+                          <div className="toContFolder">CREATE FILE : "{fileName}"</div>
+                          <div className="FromCont">MOVE FROM : "{OriginalCodeDir}"</div>
+
+                          </div>}
+                          <button className="TakeACtionttty" onClick={HandleTakeActionOrg}>TAKE ACTION</button>
+                  
+                  </div>}
                 
 
 

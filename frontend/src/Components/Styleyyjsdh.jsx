@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import "../css/historycss.css"
 const Styleyy = () => {
-const color = ["#ff6b6b","#4dabf7","#51cf66","#fcc419","#cc5de8","#20c997"]
+// const color = ["#ff6b6b","#4dabf7","#51cf66","#fcc419","#cc5de8","#20c997"]
+const color = ["white","white"]
 const [currentColor,setcurrentColor] = useState("#20c997")
 
 
@@ -25,13 +26,14 @@ useEffect(() => {
 
   return (
     
-      
+      <div className="mainmainmanijkj">
       <div className="mainSquare">
         
         {Array.from({ length: 400 }).map((_, index) => (<div className="squareOfHover " key={index}><div className="squareOfSlide" style={{ backgroundColor: currentColor }}></div></div>  ))}
-    <div className="showchoose">Add And Choose The Project To Start</div>
+    
       </div>
-      
+      <div className="showchoose">Add And Choose The Project To Start</div>
+      </div>
     
   )
 }

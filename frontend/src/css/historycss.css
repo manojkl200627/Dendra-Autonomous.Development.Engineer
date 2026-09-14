@@ -41,6 +41,7 @@
     display: flex;
     flex-wrap: wrap;
     overflow: hidden;
+    filter: blur(60px);
 }
 
 .squareOfHover {
@@ -54,7 +55,7 @@
 }
 
 .squareOfSlide {
-
+  /* filter: blur(0px); */
     height: 4rem;
     width: 0rem;
     border-radius: 5%;
@@ -65,12 +66,12 @@
 
 .squareOfHover:hover .squareOfSlide {
     width: 4rem;
-
+   
     /* Mouse IN → very fast */
     transition: width 0.001s ease-in;
 }
 .showchoose{
-
+  filter: none;
     display: flex;
     top: 50%;
     position: absolute;

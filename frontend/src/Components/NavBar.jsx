@@ -48,7 +48,7 @@ useEffect(()=>{
           
           setboxPosition("right")
           setActive("profile")
-        }}>Profile</div>
+        }}>Tree</div>
         </NavLink>
       <div className={`boxxy6667 ${boxPosition}`}></div>
       

@@ -4,6 +4,7 @@ import {
     IGNORE_FOLDERS,
     IGNORE_FILES
 } from "../config/analysis.js";
+
 export const scanProject = async (rootPath) => {
 
     const result = {

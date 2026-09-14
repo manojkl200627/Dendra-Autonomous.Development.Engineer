@@ -178,7 +178,8 @@ export default function DashboardDonut() {
         height: "150px",
         position: "relative",
         display: "flex",
-        margin: "5px"
+        margin: "5px",
+        
       }}
     >
 

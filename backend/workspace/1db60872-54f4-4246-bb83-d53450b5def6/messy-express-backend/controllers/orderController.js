@@ -1,20 +1,17 @@
-async function updateOrderStatus(req, res) {
+const Order = require('../models/Order');
+
+async function cancelOrder(req, res) {
   try {
-    const { id } = req.params;
-    const { status } = req.body;
-
     const order = await Order.findByIdAndUpdate(
-      id,
-      { status },
-      { new: true, runValidators: true, lean: true }
+      req.params.orderId,
+      { status: 'cancelled' },
+      { new: true }
     );
-
-    if (!order) {
-      return res.status(404).json({ success: false, message: 'Order not found' });
-    }
-
-    return res.json({ success: true, order });
+    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
+    res.json({ success: true, order });
   } catch (err) {
-    return res.status(500).json({ success: false, message: err.message });
+    res.status(500).json({ success: false, message: err.message });
   }
 }
+
+module.exports = { cancelOrder };

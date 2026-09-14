@@ -22,11 +22,4 @@ const orderSchema = new mongoose.Schema(
 
 const Order = mongoose.model('Order', orderSchema);
 
-// MISPLACED: generic string-validation utility, should live in utils/helpers.js
-function validateEmail(email) {
-  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return re.test(email);
-}
-
 module.exports = Order;
-module.exports.validateEmail = validateEmail;

@@ -36,7 +36,9 @@ export const analyzeProject = async (projectPath) => {
         value:2
     })
     console.log("1. scanProject START");
+    
     const project = await scanProject(projectPath);
+
     console.log("1. scanProject DONE");
     io.emit("extract-tree",{
         value:8

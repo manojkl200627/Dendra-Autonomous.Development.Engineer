@@ -8,9 +8,7 @@ import gifyyy404 from "../assets/gifyyy404.gif"
 import Styleyy from './Styleyyjsdh'
 import LoadBigScreen from './LoadBigScreen'
 import Loadinggg from './Loadinggg'
-import ProjectGraph from './ProjectGraph'
-
-
+import ProjectApp from './ProjectGraph'
 
 const history = () => {
 
@@ -20,7 +18,7 @@ const history = () => {
       
      {/* <LoadBigScreen/> */}
      {/* <Loadinggg/> */}
-     <ProjectGraph/>
+     <ProjectApp/>
       
     </div>
   )

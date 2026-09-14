@@ -25,10 +25,10 @@ export default function LoadBigScreen() {
     // Big, clearly visible balls with distinct brightness/color so they
     // read as separate flowing shapes rather than a flat wash.
     const balls = [
-      { x: 0.25, y: 0.3, r: 0.38, hue: 0, sat: 0, light: 70, speedX: 0.00012, speedY: 0.00016, phase: 0, range: 0.35 },
-      { x: 0.75, y: 0.25, r: 0.34, hue: 210, sat: 15, light: 35, speedX: -0.0001, speedY: 0.00013, phase: 2, range: 0.3 },
-      { x: 0.7, y: 0.75, r: 0.4, hue: 20, sat: 20, light: 45, speedX: 0.00014, speedY: -0.00011, phase: 4, range: 0.32 },
-      { x: 0.2, y: 0.7, r: 0.3, hue: 0, sat: 0, light: 20, speedX: 0.00009, speedY: -0.00015, phase: 1, range: 0.3 },
+      { x: 0.2, y: 0.3, r: 0.38, hue: 0, sat: 0, light: 70, speedX: 0.0012, speedY: 0.00016, phase: 0, range: 0.35 },
+      { x: 0.7, y: 0.25, r: 0.34, hue: 210, sat: 15, light: 35, speedX: -0.001, speedY: 0.00013, phase: 2, range: 0.3 },
+      { x: 0.7, y: 0.75, r: 0.4, hue: 20, sat: 20, light: 45, speedX: 0.0014, speedY: -0.00011, phase: 4, range: 0.32 },
+      { x: 0.2, y: 0.7, r: 0.3, hue: 6, sat: 0, light: 20, speedX: 0.0009, speedY: -0.00015, phase: 1, range: 0.3 },
     ];
 
     const draw = (t) => {
@@ -64,7 +64,7 @@ export default function LoadBigScreen() {
   }, []);
 
   return (
-    <div style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", background: "#050505" ,zIndex:4}}>
+    <div style={{ position: "fixed", inset: 0, width: "100vw", height: "100vh", background: "#05050500" ,zIndex:4}}>
       <canvas
         ref={canvasRef}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}
@@ -86,8 +86,8 @@ export default function LoadBigScreen() {
             gap: 12,
             padding: "12px 20px",
             borderRadius: 999,
-            background: "rgba(255,255,255,0.06)",
-            border: "1px solid rgba(255,255,255,0.12)",
+            background: "rgba(255, 255, 255, 0)",
+            border: "1px solid rgba(255, 255, 255, 0.12)",
             backdropFilter: "blur(8px)",
             color: "rgba(255,255,255,0.75)",
             fontSize: 14,

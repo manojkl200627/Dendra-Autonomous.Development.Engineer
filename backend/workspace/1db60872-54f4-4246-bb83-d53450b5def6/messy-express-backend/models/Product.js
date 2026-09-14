@@ -13,15 +13,4 @@ const productSchema = new mongoose.Schema(
 
 const Product = mongoose.model('Product', productSchema);
 
-// MISPLACED: this is controller-level logic, should live in controllers/productController.js
-async function searchProducts(query) {
-  return Product.find({
-    $or: [
-      { name: { $regex: query, $options: 'i' } },
-      { category: { $regex: query, $options: 'i' } },
-    ],
-  });
-}
-
 module.exports = Product;
-module.exports.searchProducts = searchProducts;

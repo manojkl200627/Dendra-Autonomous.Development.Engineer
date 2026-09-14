@@ -9,6 +9,7 @@ export const AppProvider = ({ children }) => {
     const [lowData,setlowData] = useState(0)
     const [NormalData,setNormalData] = useState(0)
     const [totalContextttt,settotalContextttt] = useState(0)
+    const [selectedId,setSelectedId] = useState("")
 
     return (
         <AppContext.Provider
@@ -17,7 +18,8 @@ export const AppProvider = ({ children }) => {
                 highdata,sethighdata,
                 lowData,setlowData,
                 NormalData,setNormalData,
-                totalContextttt,settotalContextttt
+                totalContextttt,settotalContextttt,
+                selectedId,setSelectedId
             }}
         >
             {children}
