@@ -20,9 +20,9 @@ ioo.emit("load-imp-func",{
         })
 console.log("GEMINI RESPONSE:", response);
 
-console.log("GEMINI TEXT:", response?.text);
+console.log("GEMINI TEXT:", response.text);
 
-return response?.text;
+return response.text;
         
     // return response.text;
 

@@ -11,7 +11,10 @@ export const analyzeFunctions = async (functions) => {
         try {
 
             let text = await askGemini(prompt);
-
+            if (!text || typeof text !== "string") {
+    throw new Error("Gemini returned an empty or invalid response.");
+}
+            console.log(text);
 
             text = text
                 .replace(/```json/g, "")
