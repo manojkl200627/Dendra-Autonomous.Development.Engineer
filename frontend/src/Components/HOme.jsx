@@ -363,7 +363,7 @@ const handleAnalyseButtonClick=async (e)=>{
 
 // setIssueUpdatedData()
 const timestamp = new Date();
-        const ddd = timestamp.toLocaleString("en-IN", {
+const ddd = timestamp.toLocaleString("en-IN", {
   timeZone: "Asia/Kolkata",
   day: "2-digit",
   month: "2-digit",
@@ -373,7 +373,7 @@ const timestamp = new Date();
   second: "2-digit",
   hour12: false
 });
-        localStorage.setItem("timeUpAdd",ddd)
+localStorage.setItem("timeUpAdd",ddd)
 
 console.log("SELECTED ID:", selectedIdFunction);
 
