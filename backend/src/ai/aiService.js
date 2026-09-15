@@ -14,7 +14,7 @@ ioo.emit("load-imp-func",{
         })
     try {
         const response = await getAI().models.generateContent({
-        model: "gemini-3.8-flash",
+        model: "gemini-3.5-flash",
         contents: prompt
     });
 ioo.emit("load-imp-func",{
