@@ -26,7 +26,7 @@ ioo.emit("load-imp-func",{
 
             const status = error.status;
 
-            if (status === 429 || status === 503 || status=== 500 || status === 401 && numberOfTry < 20) {
+            if (status === 429 || status === 503 || status=== 500 || status === 401) {
                 numberOfTry++;
                 console.log("Current API unavailable. Switching...");
 
