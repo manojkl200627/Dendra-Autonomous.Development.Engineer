@@ -28,8 +28,10 @@ if (geminiApis.length === 0) {
 console.log(
     `Gemini API keys loaded: ${geminiApis.length}`
 );
-
-
+console.log("Gemini keys available:", process.env.GEMINI_API1);
+console.log("Gemini key 2:", process.env.GEMINI_API2);
+console.log("Gemini key 3:", process.env.GEMINI_API3);
+console.log("Gemini key 3:", process.env.GEMINI_API4);console.log("Gemini key 3:", process.env.GEMINI_API5);
 const createClient = () => {
 
     const key = geminiApis[currentKeyIndex];

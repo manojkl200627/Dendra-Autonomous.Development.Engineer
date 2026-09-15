@@ -1,6 +1,6 @@
 import { io } from "socket.io-client";
 
-const socket = io("https://dendra-autonomous-development-engineer.onrender.com", {
+const socket = io("dendra-autonomous-development-engin.vercel.app", {
     autoConnect: false
 });
 
