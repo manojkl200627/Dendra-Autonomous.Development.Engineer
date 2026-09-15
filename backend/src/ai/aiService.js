@@ -18,8 +18,13 @@ ioo.emit("load-imp-func",{
 ioo.emit("load-imp-func",{
             value:53
         })
+console.log("GEMINI RESPONSE:", response);
+
+console.log("GEMINI TEXT:", response?.text);
+
+return response?.text;
         
-    return response.text;
+    // return response.text;
 
 
         } catch (error) {
