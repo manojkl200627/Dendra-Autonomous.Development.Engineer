@@ -18,27 +18,32 @@ const geminiApis = [
     process.env.GEMINI_API12,
     process.env.GEMINI_API13,
     process.env.GEMINI_API14,
-    process.env.GEMINI_API15
+    process.env.GEMINI_API15,
+    process.env.GEMINI_API16,
+    process.env.GEMINI_API17,
+    process.env.GEMINI_API18,
+    process.env.GEMINI_API19,
+    process.env.GEMINI_API20,
+    process.env.GEMINI_API21,
+    process.env.GEMINI_API22,
+    process.env.GEMINI_API23,
+    process.env.GEMINI_API24,
+    process.env.GEMINI_API25
 ].filter(Boolean);
 
 if (geminiApis.length === 0) {
     throw new Error("No Gemini API keys found.");
 }
 
-console.log(
-    `Gemini API keys loaded: ${geminiApis.length}`
-);
-console.log("Gemini keys available:", process.env.GEMINI_API1);
-console.log("Gemini key 2:", process.env.GEMINI_API2);
-console.log("Gemini key 3:", process.env.GEMINI_API3);
-console.log("Gemini key 3:", process.env.GEMINI_API4);console.log("Gemini key 3:", process.env.GEMINI_API5);
+console.log(`Gemini API keys loaded: ${geminiApis.length}`);
+
 const createClient = () => {
 
     const key = geminiApis[currentKeyIndex];
 
-    console.log(
-        `Using Gemini API Key ${currentKeyIndex + 1}`
-    );
+    // console.log(
+    //     `Using Gemini API Key ${currentKeyIndex + 1}`
+    // );
 
     return new GoogleGenAI({
         apiKey: key
@@ -56,12 +61,9 @@ export const getAI = () => {
 
 export const switchApiKey = () => {
 
-    currentKeyIndex =
-        (currentKeyIndex + 1) % geminiApis.length;
+    currentKeyIndex = (currentKeyIndex + 1) % geminiApis.length;
 
-    console.log(
-        `Switching to API Key ${currentKeyIndex + 1}`
-    );
+    console.log(`Switching to API Key ${currentKeyIndex + 1}`);
 
     ai = createClient();
 

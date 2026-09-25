@@ -10,6 +10,7 @@ import LoadBigScreen from './LoadBigScreen'
 import socket from './SocketConn'
 import showNotAna from "../assets/anazlyerNot.png"
 import Loadinggg from './Loadinggg'
+import { json } from 'd3'
 
 
 const back_uri1 = import.meta.env.VITE_BACK_URI
@@ -93,17 +94,26 @@ const [sourceFile, setSourceFile] = useState("");
 const [OriginalCodeDir, setOriginalCodeDir] = useState("");
 const [CompleteDSetOrg,setCompleteDSetOrg] = useState([])
 
-  useEffect(()=>{
+const [showTrackEditOrgOrIssue,setshowTrackEditOrgOrIssue] = useState(false)
+const [showSourceOfFile,setshowSourceOfFile]= useState(false)
+const [loadSourceFronBackTohere,setloadSourceFronBackTohere] = useState("⟳")
+const [identifythesourcec,setidentifythesourcec] = useState("")
+const [sourceoffile,setsourceoffile] = useState("")
+const [showTheSourceOffile,setshowTheSourceOffile] = useState(false)
+const [filenamesss0987,setfilenamesss0987] = useState("") 
+const [Pathfilenamesss0987,setPathfilenamesss0987] = useState("")
+useEffect(()=>{
+    
     setLoadSet(0)
     setselectedIssueDetails("")
     setselectedFunctionFileName("")
     setsourceOfSelectedFunctionFile("")
     setstartedAnalyzingToFix(false)
-    setselectedFunctionReason("")
-    setselectedFunctionName("")
-    setselectedIdFunction(0)
-    setSelectedFunctionToImprove(false)
-    setlevelIssueDetails("")
+  setselectedFunctionReason("")
+  setselectedFunctionName("")
+  setselectedIdFunction(0)
+  setSelectedFunctionToImprove(false)
+  setlevelIssueDetails("")
   setshowNoElements(false)
   setNoOfIssue(0)
   setNoOfFile(0)
@@ -154,7 +164,8 @@ console.log("===a"+ JSON.stringify(aaa))
   const bbb = resFetchData.data.FileSource
  
 
-  setfiledataFromBack(bbb)
+  // setfiledataFromBack(bbb)
+  console.log("===================as.dlkjnsdjk==========="+JSON.stringify(bbb));
 
   setNoOfFolder(resFetchData.data.noOfFileAndFolder.folders)
  const ccc = resFetchData.data.functionSource
@@ -267,7 +278,7 @@ useEffect(()=>{
       console.log(resAnalyze)
 
       if(resAnalyze.data.success===true){
-
+        await HandleGetSourceFilesFronBAckToHere()
         setStartAna(true);
         setAnalyzing(true)
         setstartFetchDet(true)
@@ -295,12 +306,16 @@ useEffect(()=>{
 
 
 const HandleClickOFExpandorgAndClos = ()=>{
+  setshowTheSourceOffile(false)
+  setviewInfoOfOrg(false)
+  setviewchangesAna(false)
 setorganaizeBoxShowActive(!organaizeBoxShowActive)
 setissueBoxShowInfoActive(!issueBoxShowInfoActive)
 }
 
 
 const handleImproveButClick = async(e) =>{
+  setshowTheSourceOffile(false)
   setviewInfoOfOrg(false)
   setviewchangesAna(false)
   setSelectedFunctionToImprove(true)
@@ -452,10 +467,11 @@ const handleFetchDataOrg = async()=>{
   if(responseDataQuery.data.success===true){
     const dataTrueyy = responseDataQuery.data.datata
     console.log(dataTrueyy);
-    const datuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true & !ii.applied===true)
-    const datadatuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true & ii.applied===true)
+    const datuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true && !ii.applied===true)
+    const datadatuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true && ii.applied===true)
     setOrganizeListIssues(datuyuyuy)
     setCompleteDSetOrg(datadatuyuyuy)
+    console.log("=========================="+JSON.stringify(datadatuyuyuy));
   }
   const timestamp = new Date();
         const ddd = timestamp.toLocaleString("en-IN", {
@@ -535,7 +551,7 @@ console.log(selected);
 console.log(indexxxy);
 try {
   const resOrg = await axios.post(`${back_uri1}/change/orgg/apply`,{projectId:selected,index:Number(indexxxy)})
-  
+  console.log("mamamamamamamamama============================================"+JSON.stringify(resOrg.data));
 } catch (error) {
   console.log(error);
 }
@@ -543,6 +559,7 @@ try {
   const getCompleted = OrganizeListIssues.find(i => i.index===Number(indexxxy))
   setOrganizeListIssues(gotIndexNoValues)
   setCompleteDSetOrg(prev =>[...prev,getCompleted])
+  console.log("mjsdhfshjfv====="+JSON.stringify(CompleteDSetOrg));
   setviewInfoOfOrg(false)
   const timestamp = new Date();
         const ddd = timestamp.toLocaleString("en-IN", {
@@ -561,24 +578,51 @@ try {
   
 }
 
+
+const HandleGetSourceFilesFronBAckToHere = async ()=>{
+  // if(filedataFromBack?.length !== 0){
+  //   console.log("doing doing sdokasjcakldsjclkjHFCJHDKJVHSVR");
+  //   setloadSourceFronBackTohere("⟳")
+  //   return;
+  // }
+  const res =await axios.post(`${back_uri1}/get/getSourceFiles`,{projectId:selected})
+  setfiledataFromBack(res.data.resultData)
+  console.log("111111111111111111111111111111111111111111111111111111111111111111111111111111111"+JSON.stringify(res));
+  setloadSourceFronBackTohere("⟳")
+}
+
+
+
+const handleclicktosetsourceandshow = (e)=>{
+  setshowTheSourceOffile(true)
+  const valuee = e.currentTarget.dataset.name;
+  console.log(valuee);
+  const ress = filedataFromBack.find((tt)=>tt.name===valuee)
+  console.log(ress);
+  setsourceoffile(ress.source)
+  setPathfilenamesss0987(ress.path)
+  setfilenamesss0987(ress.name)
+}
+
+
   return (
     <div className='mainhomebox'>
       
       <div className="baryyy001">
         <select value={selected} onChange={(e) =>{ setSelected(e.target.value)
           setSelectedId(e.target.value)
-        }}>
-        <option value="">Choose an Project</option>
+        }} className='selecttheproject'>
+        <option value="" className='optionstyle'>Choose an Project</option>
 
-        {listOfProject.map((item, index) => (<option key={index} value={item}>
+        {listOfProject.map((item, index) => (<option key={index} value={item} className='optionstyle'>
             {item}
           </option>
         ))}
       </select>
 
-      <p>You selected : {selected}</p>
-      <p>Project Date : {timeStampp}</p>
-      <p>Last Updated : {updatedTimeStamp && Updatetedtime} </p>
+      {/* <p className='selectedIdShow'>You selected : {selected}</p> */}
+      <p className='uploadedDateShow'>Project Date : {timeStampp}</p>
+      <p className='updatedDateShow'>Last Updated : {updatedTimeStamp && Updatetedtime} </p>
       </div>
 
 
@@ -694,10 +738,56 @@ try {
 
                   <div className={showNoElements ? (organaizeBoxShowActive ? "organaizeBoxShow2" : "organaizeBoxShow") : "organaizeBoxShow SkeletonLoad"}>
                         {!organaizeBoxShowActive && <button className='butcloseonorganize' onClick={HandleClickOFExpandorgAndClos}>click to Track Changes</button>}
+                        
+                        
                         {organaizeBoxShowActive && <div className="jfORgnameChangde">
-                          {orglistedIssue.map((ig)=>(
-                            <div className="hgjfuj" key={ig.functionId}> <p className="na">{ig.name}</p>  <p className="problemSolved">{ig.severity}</p>  <p className="problemSolvedC">{ig.category}</p> <p className="AnalyzeTheChange"> <button className="analyzeingth" onClick={handleimprovershowclick} value={ig.functionId}>view change</button> </p> </div>
+
+                        
+                          
+                          <div className="mamamamamamamme">
+                            {!showTrackEditOrgOrIssue && !showSourceOfFile && orglistedIssue.map((ig)=>(
+                            <div className="hgjfuj" key={ig.functionId}> <p className="na">{ig.name}</p>   <p className="problemSolvedC">{ig.category}</p> <p className="AnalyzeTheChange"> <button className="analyzeingth" onClick={handleimprovershowclick} value={ig.functionId}>view change</button> </p> </div>
                           ))}
+
+                         
+                        {showTrackEditOrgOrIssue && !showSourceOfFile && CompleteDSetOrg.map((igg)=>(
+                            <div key={Math.random()} className='orgNameRowsFitting'> <p>{igg.sourceFile.name}</p> <p>Action Taken is : {igg.result.changes[0].action}</p> <button className='showInfoCreatedOrMoveAction'>UNDO</button> </div>
+                          ))}
+
+
+                          {showSourceOfFile && <div className="sourcecodesFile">  
+                            <div className="reloadthesourceshow" onClick={HandleGetSourceFilesFronBAckToHere}>{loadSourceFronBackTohere}</div>
+                            <div className="madmaxsource">
+                              {filedataFromBack.map((iggi)=>(
+                                <div key={Math.random()} className='sourceFilesContainer' data-name={iggi.name} onClick={handleclicktosetsourceandshow}> {iggi.name} </div>
+                              ))}
+                            </div>
+                              
+                              
+                              </div>}
+
+                          </div>
+                          
+
+                          <div className="butToTransToChange"> <button className={`mameto2233 ${!showTrackEditOrgOrIssue && !showSourceOfFile && "backshowbroooColor"}`} onClick={()=>{
+                          setshowTrackEditOrgOrIssue(false)
+                          setviewchangesAna(false)
+                          setshowSourceOfFile(false)
+                          setshowTheSourceOffile(false)
+                          
+                        }}>Issue Function</button> 
+                        <button className={`mameto2233 ${showTrackEditOrgOrIssue && !showSourceOfFile && "backshowbroooColor"}`} onClick={()=>{
+                          setshowTrackEditOrgOrIssue(true)
+                          setviewchangesAna(false)
+                          setshowSourceOfFile(false)
+                          setshowTheSourceOffile(false)
+                        }}>Issue Architecture</button>
+                        <button className={`mameto2233 ${showSourceOfFile && "backshowbroooColor"}`} onClick={()=>{
+                          setshowSourceOfFile(true)
+                          setshowTrackEditOrgOrIssue(true)
+                          setviewchangesAna(false)
+                        }}>Source Of Files</button></div>
+
                         </div> }
                   </div>
                   
@@ -721,6 +811,8 @@ try {
                           <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick} value={selectedIdFunction}>Click TO Change To Best</button>
                           {startedAnalyzingToFix && <div className="startingtofixchanges">{newChangesIn}</div>}
                           </div>}
+
+
                           {viewChangesAna && <div className="trutoShowThecontent">
                           <p className="IsseurHead">ISSUE DETAILS : <p className='idofthefunction'>ID : {selectedIdFunction}</p> </p>
                           <div className="levelscoco"><p className={levelIssueDetails}>{levelIssueDetails}</p> <p className="issueDetailedCase">{selectedIssueDetails}</p> </div>
@@ -730,8 +822,11 @@ try {
                           <p className="sourseOdselectedCode">{oldCodeChange}</p>
             
                           <div className="startingtofixchanges">{newChangesIn}</div>
+                          <div className="unduchangebut"><button className='unduButton'>UNDO THE CHANGE</button> </div>
                           </div>}
-                {!selectedFunctionToImprove && showNoElements && !viewChangesAna && !viewInfoOfOrg && <div className="shownOTsELECTEDiMPROVE">
+
+
+                {!selectedFunctionToImprove && !showTheSourceOffile && showNoElements && !viewChangesAna && !viewInfoOfOrg && <div className="shownOTsELECTEDiMPROVE">
                   <p>select the "improve" or "show Info" to view</p>
                 </div>}
 
@@ -754,7 +849,24 @@ try {
                           <button className="TakeACtionttty" onClick={HandleTakeActionOrg}>TAKE ACTION</button>
                   
                   </div>}
+
+                            {showTheSourceOffile && <div className="showthesourceofthefile">
+                              
+                              <p className="filenamessss0">
+                                File Name : {filenamesss0987}
+                              </p>
+                              <p className="pathnamessss0">
+                                Path : {Pathfilenamesss0987}
+                              </p>
+                              <p className="sourcenamessss0">
+                                source :
+                              </p>
+                              <div className="sourceHolder">{sourceoffile}</div>
+                              </div>}
                 
+
+                            
+
 
 
                           {!showNoElements && <div className="ToShowSkeletonLoadRDV">

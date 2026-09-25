@@ -93,3 +93,103 @@ export const GetTreeDatasTack = async (req, res) => {
         });
     }
 };
+
+
+
+
+const IGNORE_DIRS = new Set([
+  "node_modules",
+  ".git",
+  "dist",
+  "build",
+  ".next",
+  "coverage",
+  ".cache",
+  "venv",
+  ".venv",
+  "__pycache__",
+  "analysis",
+  "analyze-ai"
+]);
+
+const SOURCE_EXTENSIONS = new Set([
+  ".js",
+  ".jsx",
+  ".ts",
+  ".tsx",
+  ".json",
+  ".css",
+  ".scss",
+  ".html",
+  ".py",
+  ".java",
+  ".go",
+  ".cpp",
+  ".c"
+]);
+
+
+
+export const GetSourceFilesAndSource = async(req,res)=>{
+    const {projectId} = req.body
+    const projectPath = path.join(
+                process.cwd(),
+                "workspace",
+                projectId
+            );
+
+
+function scanProject(dir, results = []) {
+
+  const items = fs.readdirSync(dir, { withFileTypes: true });
+
+  for (const item of items) {
+
+    const fullPath = path.join(dir, item.name);
+
+    // Ignore folders
+    if (item.isDirectory()) {
+
+      if (IGNORE_DIRS.has(item.name)) {
+        continue;
+      }
+
+      scanProject(fullPath, results);
+      continue;
+    }
+
+    // Ignore non-source files
+    const ext = path.extname(item.name).toLowerCase();
+
+    if (!SOURCE_EXTENSIONS.has(ext)) {
+      continue;
+    }
+
+    try {
+
+      const source = fs.readFileSync(fullPath, "utf8");
+
+      results.push({
+        name: item.name,
+        path: path.relative(projectPath, fullPath),
+        extension: ext,
+        source
+      });
+
+    } catch (error) {
+
+      console.log(
+        "Could not read:",
+        fullPath,
+        error.message
+      );
+
+    }
+  }
+
+  return results;
+}
+
+    const files = scanProject(projectPath);
+res.json({success:true,resultData:files})
+}

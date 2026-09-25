@@ -3,7 +3,7 @@ import "../css/historycss.css"
 const Styleyy = () => {
 // const color = ["#ff6b6b","#4dabf7","#51cf66","#fcc419","#cc5de8","#20c997"]
 const color = ["white","white"]
-const [currentColor,setcurrentColor] = useState("#20c997")
+const [currentColor,setcurrentColor] = useState("white")
 
 
 useEffect(() => {

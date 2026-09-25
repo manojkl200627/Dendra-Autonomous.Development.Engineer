@@ -6,8 +6,14 @@
   margin: 10px;
   padding: 10px;
   /* background-color: #fff; */
+  font-size: 13px;
+  /* border-bottom: 2px solid white; */
 }
-
+.updatedDateShow,
+.uploadedDateShow{
+  padding: 0.5rem;
+  border-bottom: 2px solid white;
+}
 /* .mainhomebox {
   height: 100vh;
   background:
@@ -162,6 +168,7 @@
     colorChange 60s step-end infinite;
 
   transition: --main-color 3s ease-in-out;
+  filter: blur(0.02px);
 }
 
 
@@ -243,7 +250,8 @@
 .rightinfoBoxOfhome{
  width: 30rem;
  background-color: #1c1c1c5c;
-border: 1px solid rgba(255, 255, 255, 0.279);
+border: 1px solid rgba(212, 210, 210, 0.389);
+filter : blur(0.05px);
 }
 
 .ShowBoXInfo{
@@ -379,6 +387,7 @@ border: 1px solid rgba(255, 255, 255, 0.279);
   background: none;
   border-radius: 20px;
   border: none;
+
 }
 
 .showListOfIsuueFunc,
@@ -733,25 +742,227 @@ border: 1px solid rgba(255, 255, 255, 0.279);
   justify-content: center;align-items: center;
   flex-direction: column;
 }
-.hgjfuj{
-  display: flex;
-  justify-content: center;align-items: center;
-  flex-direction: row;
-  height: 5rem;
-  background-color: #0fbf3e55;
-  width: 95%;
-  border: 1px solid rgba(255, 255, 255, 0.504);
-  border-radius: 20px;
-  transition: all .3s ease-in-out;
-}
-.hgjfuj:hover{
-  transform: scale(1.01);
-  background-color: #ffffff43;
-}
+
 
 
 .MainOrgTainTank{
   height: 100%;
   width: 100%;
   display: flex;justify-content: center;align-items: center;
+  overflow:scroll;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+
+
+
+.butToTransToChange{
+  width: 100%;
+  display: flex;justify-content: center;align-items: center;
+  height: 4rem;
+}
+.mameto2233{
+  padding: 8px;
+  margin: 10px;
+  border-radius: 40px;
+  border: none;
+  background-color: #05040400;
+  color: white;
+  border: 1px solid white;
+  transition: all .2s ease-in-out;
+}
+.mameto2233:hover{
+  transform: scale(1.07);
+  background-color: white;
+  color : black;
+
+}
+
+
+
+.backshowbroooColor{
+  background-color: white;
+  color : black;
+}
+
+
+.mamamamamamamme{
+  display: flex;justify-content: bottom;align-items: center;
+  /* background-color: #fff; */
+  height: 95%;
+  overflow:scroll;
+  scrollbar-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+}
+.jfORgnameChangde{
+  /* background-color: #cb0505; */
+  height: 98%;
+  display: flex;justify-content: center;align-items: center;
+}
+.orgNameRowsFitting{
+  display: flex;
+  justify-content: center;align-items: center;
+  flex-direction: row;
+  height: 6rem;
+  background-color: #ffffff34;
+  width: 95%;
+  border: 1px solid rgba(255, 255, 255, 0.504);
+  border-radius: 20px;
+  transition: all .2s ease-in-out;
+  margin: 6px;
+  padding: 2rem;
+  
+
+}
+
+.orgNameRowsFitting:hover{
+  transform: scale(1.01);
+  background-color: #ffffff6d;
+}
+
+.hgjfuj{
+  display: flex;
+  justify-content: center;align-items: center;
+  flex-direction: row;
+  height: 6rem;
+  background-color: #ffffff34;
+  width: 95%;
+  border: 1px solid rgba(255, 255, 255, 0.504);
+  border-radius: 20px;
+  transition: all .2s ease-in-out;
+  margin: 6px;
+  padding: 2rem;
+}
+.hgjfuj:hover{
+  transform: scale(1.01);
+  background-color: #ffffff6d;
+}
+.unduchangebut{
+  display: flex;align-items: center;justify-content: center;
+
+}
+.unduButton{
+  padding: 20px;
+  width: 70%;
+  background-color: #600f70;
+  border: none;
+  color: white;
+  border: 1px solid white ;
+  transition: all .2s ease-in-out;
+}
+
+.unduButton:hover{
+  transform: scale(1.05);
+  background-color: #fdfcfcef;
+  color: black;
+}
+
+ .sourcecodesFile{
+  display: flex;
+  justify-content: bottom;
+  align-items: center;
+  height: 100%; 
+  width: 100%;
+  flex-direction: column;
+  
+ }
+
+ 
+.sourceFilesContainer{
+ width: 200px;
+  height: 50px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-direction: row;
+ background-color: #ac640c78;
+ margin: 20px;
+ border: 1px solid white;
+ border-radius: 15px;
+ transition: all .3s ease-in-out;
+}
+
+.sourceFilesContainer:hover{
+
+scale: 1.2;
+
+}
+
+.madmaxsource{
+   display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100%; 
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  /* background-color: #fff; */
+  margin-top: 30px;
+}
+
+
+.reloadthesourceshow{
+  display: flex;
+  position: fixed;
+  justify-content: center;align-items: center;
+  margin: 17px;
+  border: 1px solid white;
+  padding: 3px;
+   transition: all .3s ease-in-out;
+   border-radius: 60%;
+   width: 2rem;
+   height: 2rem;
+}
+
+.reloadthesourceshow:hover{
+  scale: 1.2;
+  background-color: #fff;
+  color: #000000;
+}
+
+.showthesourceofthefile{
+  display: flex;justify-content: center;align-items: start;
+  flex-direction: column;
+}
+.pathnamessss0,
+.filenamessss0{
+  /* background-color: #000000; */
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: 20px;
+  padding: 15px;
+  margin: 10px;
+}
+.sourcenamessss0{
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px;
+}
+.sourceHolder{
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: 10px;
+  margin: 20px;
+  padding: 10px;
+  max-height: 25rem;
+  overflow-x: hidden;
+  background-color: #ffffff31;
+  scrollbar-width:thin;
+}
+
+.selecttheproject{
+  height: 2rem;
+  width: 10rem;
+  background: none;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-bottom: 2px solid white;
+}
+
+.selectedIdShow{
+  width:20rem;
+  overflow-x: hidden;
 }
