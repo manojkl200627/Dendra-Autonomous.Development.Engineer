@@ -10,7 +10,7 @@ const [active, setActive] = useState("home");
  const [classNameOfMain,setclassNameOfMain] = useState("mainboxdiv2")
 
 const [boxPosition,setboxPosition] = useState("left")
-const { Analyzing } = useContext(AppContext);
+const { Analyzing , positionofnav,setpositionofnav} = useContext(AppContext);
 useEffect(()=>{
   if(Analyzing===true){
     setclassNameOfMain("mainboxdiv")
@@ -19,15 +19,12 @@ useEffect(()=>{
   }
 },[Analyzing])
 
-const loc = useLocation()
-const HomePath = loc.pathname ==="/home" 
-const ProfilePath = loc.pathname ==="/profile"
 useEffect(()=>{
-  if(HomePath){
+  if(positionofnav === "home"){
     setboxPosition("left")
     setActive("home")
 
-  }else if(ProfilePath){
+  }else if(positionofnav === "profile"){
     setboxPosition("right")
     setActive("profile")
   }
@@ -36,20 +33,22 @@ useEffect(()=>{
   return (
     
     <div className={classNameOfMain}>
-      <NavLink to="/home"><div className={`navdiv1 ${active === "home" ? "active" : ""}`} onClick={(e)=>{
-          
+      <div className={`navdiv1 ${active === "home" ? "active" : ""}`} onClick={(e)=>{
+        e.preventDefault()
+          setpositionofnav("home")
           setboxPosition("left")
           setActive("home")
           
         }}>DashBoard</div>
-        </NavLink>
+        
         <div className="navdiv12 tooltip-container" onClick={onAddClick}>Add <span className="tooltip-note">Click to add a new Project</span></div>
-        <NavLink to="/profile"><div className={`navdiv1 ${active === "profile" ? "active" : ""}`} onClick={(e)=>{
-          
+        <div className={`navdiv1 ${active === "profile" ? "active" : ""}`} onClick={(e)=>{
+          e.preventDefault()
+          setpositionofnav("profile")
           setboxPosition("right")
           setActive("profile")
         }}>Tree</div>
-        </NavLink>
+       
       <div className={`boxxy6667 ${boxPosition}`}></div>
       
         

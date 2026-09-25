@@ -270,6 +270,7 @@ filter : blur(0.05px);
   margin-top: 10px;
 }
 .storeInfoBoxy{
+  font-size: 13px;
   height: 5rem;
   /* border: 1px solid white; */
   width: 10rem;
@@ -468,7 +469,7 @@ filter : blur(0.05px);
   background-color: rgba(255, 255, 255, 0.3);
   margin: 10px;
   display: flex;
-  justify-content: center;align-items: center;
+  justify-content: start;align-items: center;
   flex-direction: row;
   /* gap:10px;   */
   position: relative;
@@ -749,9 +750,9 @@ filter : blur(0.05px);
   height: 100%;
   width: 100%;
   display: flex;justify-content: center;align-items: center;
-  overflow:scroll;
+  /* overflow:scroll;
   scrollbar-width: none;
-  box-sizing: border-box;
+  box-sizing: border-box; */
 }
 
 
@@ -803,16 +804,17 @@ filter : blur(0.05px);
 }
 .orgNameRowsFitting{
   display: flex;
-  justify-content: center;align-items: center;
+  justify-content: end;align-items: center;
   flex-direction: row;
-  height: 6rem;
+  height: 5rem;
   background-color: #ffffff34;
-  width: 95%;
+  width: 70%;
   border: 1px solid rgba(255, 255, 255, 0.504);
   border-radius: 20px;
   transition: all .2s ease-in-out;
   margin: 6px;
   padding: 2rem;
+  font-size: 12px;
   
 
 }
@@ -822,22 +824,40 @@ filter : blur(0.05px);
   background-color: #ffffff6d;
 }
 
+
+
 .hgjfuj{
   display: flex;
-  justify-content: center;align-items: center;
+  justify-content: end;align-items: center;
   flex-direction: row;
-  height: 6rem;
+  height: 5rem;
   background-color: #ffffff34;
-  width: 95%;
+  width: 80%;
   border: 1px solid rgba(255, 255, 255, 0.504);
   border-radius: 20px;
   transition: all .2s ease-in-out;
   margin: 6px;
   padding: 2rem;
+  font-size: 12px;
 }
+
+
+
 .hgjfuj:hover{
   transform: scale(1.01);
   background-color: #ffffff6d;
+}
+
+
+.namyyyijh{
+  margin: 10px;
+  margin-right: 90px;
+
+  
+}
+.problemSolvedC{
+  margin: 10px;
+  margin-right: 50px;
 }
 .unduchangebut{
   display: flex;align-items: center;justify-content: center;
@@ -879,11 +899,12 @@ filter : blur(0.05px);
   align-items: center;
 
   flex-direction: row;
- background-color: #ac640c78;
+ background-color: #38eec478;
  margin: 20px;
  border: 1px solid white;
  border-radius: 15px;
  transition: all .3s ease-in-out;
+ font-size: 12px;
 }
 
 .sourceFilesContainer:hover{
@@ -902,6 +923,8 @@ scale: 1.2;
   flex-wrap: wrap;
   /* background-color: #fff; */
   margin-top: 30px;
+  overflow-y: scroll;
+  scrollbar-width: thin;
 }
 
 
@@ -916,6 +939,7 @@ scale: 1.2;
    border-radius: 60%;
    width: 2rem;
    height: 2rem;
+   
 }
 
 .reloadthesourceshow:hover{
@@ -957,7 +981,7 @@ scale: 1.2;
   height: 2rem;
   width: 10rem;
   background: none;
-  color: rgb(255, 255, 255);
+  color: rgb(255, 0, 0);
   border: none;
   border-bottom: 2px solid white;
 }
@@ -965,4 +989,70 @@ scale: 1.2;
 .selectedIdShow{
   width:20rem;
   overflow-x: hidden;
+}
+
+.allissuecleared{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* height: 90%; */
+  margin: 15rem;
+}
+.MainOrgTainTank{
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+}
+.mainContOfMove,
+.mainContOfCreate{
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+  margin: 40px;
+}
+.TakeACtionttty{
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  margin-left: 150px;
+}
+
+.donedone{
+  margin-left: 60px;
+  font-size: 20px;
+  color: #ffffff;
+  background-color: #2eda48;
+  padding: 2px;
+  border-radius: 60px;
+}
+.showInfoCreatedOrMoveAction,
+.analyzeingth{
+  padding: 5px;
+  transition: all .3s ease-in-out;
+}
+.showInfoCreatedOrMoveAction:hover,
+.analyzeingth:hover{
+  scale: 1.15;
+
+}
+.orgclass5678,
+.orgclass1234{
+  margin-right: 25px;
+}
+.donedone11{
+  margin-left: 60px;
+  font-size: 20px;
+  color: #ffffff;
+  background-color: #da812e;
+  padding: 2px;
+  border-radius: 60px;
+}
+.nameOffunction,
+.classdisply{
+  margin: 10px;
+}
+.reasonOfFunctionImprove{
+  margin-left: 40px;
 }

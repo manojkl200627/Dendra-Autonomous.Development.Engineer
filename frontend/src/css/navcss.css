@@ -34,6 +34,7 @@
     /* border: 2px solid black; */
     transition: all .3s ease-in-out;
     z-index: 3;
+
 }
 
 .mainboxdiv:hover{

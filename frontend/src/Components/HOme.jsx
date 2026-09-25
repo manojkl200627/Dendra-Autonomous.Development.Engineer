@@ -97,11 +97,12 @@ const [CompleteDSetOrg,setCompleteDSetOrg] = useState([])
 const [showTrackEditOrgOrIssue,setshowTrackEditOrgOrIssue] = useState(false)
 const [showSourceOfFile,setshowSourceOfFile]= useState(false)
 const [loadSourceFronBackTohere,setloadSourceFronBackTohere] = useState("⟳")
-const [identifythesourcec,setidentifythesourcec] = useState("")
 const [sourceoffile,setsourceoffile] = useState("")
 const [showTheSourceOffile,setshowTheSourceOffile] = useState(false)
 const [filenamesss0987,setfilenamesss0987] = useState("") 
 const [Pathfilenamesss0987,setPathfilenamesss0987] = useState("")
+
+const [loadOrg,setloadorg] = useState(false)
 useEffect(()=>{
     
     setLoadSet(0)
@@ -139,14 +140,14 @@ useEffect(()=>{
 
 useEffect(()=>{
 
- console.log("trying to fetch")
+//  console.log("trying to fetch")
   if(startFetchDet===false){
     return;
   }
-  console.log("starting fetch")
+  // console.log("starting fetch")
   const executeItToLoad = async () =>{
     const resFetchData = await axios.post(`${back_uri1}/get/GetInfoAll`,{ProjectId:selected})
-    console.log(resFetchData)
+    // console.log(resFetchData)
 
   // await new Promise(resolve => setTimeout(resolve, 10000));
 
@@ -155,7 +156,7 @@ useEffect(()=>{
   // ,kmjbj,khxbc,kjzxbckjbzx
 
 const aaa = resFetchData.data.functionReviewsIssue
-console.log("===a"+ JSON.stringify(aaa))
+// console.log("===a"+ JSON.stringify(aaa))
   setNoOfIssue(aaa.length)
   setissueDataFromBack(aaa)
 
@@ -165,7 +166,7 @@ console.log("===a"+ JSON.stringify(aaa))
  
 
   // setfiledataFromBack(bbb)
-  console.log("===================as.dlkjnsdjk==========="+JSON.stringify(bbb));
+  // console.log("===================as.dlkjnsdjk==========="+JSON.stringify(bbb));
 
   setNoOfFolder(resFetchData.data.noOfFileAndFolder.folders)
  const ccc = resFetchData.data.functionSource
@@ -222,15 +223,15 @@ setNoOfIssue(newListedIssue.length)
 
 
   sethighdata(highSercure)
-  console.log(highSercure)
+  // console.log(highSercure)
    setlowData(mediamSercure) 
-   console.log(mediamSercure)
+  //  console.log(mediamSercure)
    setNormalData(lowSercure)
-   console.log(lowSercure)
+  //  console.log(lowSercure)
    settotalContextttt(aaa.length)
-   console.log("ks,jdfghdskjaghakjdhgklahglkjahergjkebhgkj"+(highSercure+mediamSercure+lowSercure))
+  //  console.log("ks,jdfghdskjaghakjdhgklahglkjahergjkebhgkj"+(highSercure+mediamSercure+lowSercure))
   setshowDonutChat(true)
-  console.log(listedIssue)
+  // console.log(listedIssue)
   if(organizeIstrue){
     handleFetchDataOrg()
   }
@@ -275,7 +276,7 @@ useEffect(()=>{
 
       // await new Promise(resolve => setTimeout(resolve, 3000));
 
-      console.log(resAnalyze)
+      // console.log(resAnalyze)
 
       if(resAnalyze.data.success===true){
         await HandleGetSourceFilesFronBAckToHere()
@@ -306,6 +307,7 @@ useEffect(()=>{
 
 
 const HandleClickOFExpandorgAndClos = ()=>{
+  setSelectedFunctionToImprove(false)
   setshowTheSourceOffile(false)
   setviewInfoOfOrg(false)
   setviewchangesAna(false)
@@ -320,9 +322,9 @@ const handleImproveButClick = async(e) =>{
   setviewchangesAna(false)
   setSelectedFunctionToImprove(true)
   const ide = Number(e.target.value);
-  console.log(ide)
+  // console.log(ide)
   const fid = issueDataFromBack.find(item => item.functionId === ide);
-  console.log(issueDataFromBack)
+  // console.log(issueDataFromBack)
   setselectedIdFunction(ide)
   setlevelIssueDetails(fid.severity)
   setselectedIssueDetails(fid.category)
@@ -353,7 +355,7 @@ const timestamp = new Date();
 const setIssueUpdatedData = ()=>{
   socket.connect()
   socket.on("issue-re-Listed",(d)=>{
-    console.log(d.value)
+    // console.log(d.value)
   })
   socket.disconnect()
 }
@@ -370,7 +372,7 @@ const handleAnalyseButtonClick=async (e)=>{
 
   })
   const resAnalyzeert567 = await axios.post(`${back_uri1}/new/improve-function`,{projectId:selected,functionId:selectedIdFunction})
-  console.log(resAnalyzeert567)
+  // console.log(resAnalyzeert567)
   socket.disconnect()
   
 
@@ -390,9 +392,9 @@ const ddd = timestamp.toLocaleString("en-IN", {
 });
 localStorage.setItem("timeUpAdd",ddd)
 
-console.log("SELECTED ID:", selectedIdFunction);
+// console.log("SELECTED ID:", selectedIdFunction);
 
-  console.log("CURRENT LIST:", listedIssue);
+  // console.log("CURRENT LIST:", listedIssue);
 
   const result = listedIssue.filter(
       item => String(item.functionId) === String(selectedIdFunction)
@@ -401,16 +403,16 @@ console.log("SELECTED ID:", selectedIdFunction);
   setOrgListedIssue(prev => [...prev, ...result]);
 
   setListedIssue(prev => {
-    console.log(
-      "IDS:",
-      prev.map(item => item.functionId)
-    );
+    // console.log(
+    //   "IDS:",
+    //   prev.map(item => item.functionId)
+    // );
 
     const result = prev.filter(
       item => String(item.functionId) !== String(selectedIdFunction)
     );
 
-    console.log("RESULT:", result);
+    // console.log("RESULT:", result);
 
     return result;
   });
@@ -418,13 +420,14 @@ console.log("SELECTED ID:", selectedIdFunction);
 if(levelIssueDetails === "HIGH"){
   sethighdata(highdata-1)
   setNormalData(NormalData+1)
-  console.log("high:got-1")
+  // console.log("high:got-1")
 }
 else if(levelIssueDetails === "MEDIUM"){
   setlowData(lowData-1)
   setNormalData(NormalData+1)
-  console.log("low:got-1")
+  // console.log("low:got-1")
 }
+setSelectedFunctionToImprove(false)
 setstartedAnalyzingToFix(false)
 }
 
@@ -432,10 +435,10 @@ const handleimprovershowclick = async (e)=>{
   setSelectedFunctionToImprove(false)
   setviewchangesAna(true)
  const resFetchData = await axios.post(`${back_uri1}/get/GetInfoAll`,{ProjectId:selected})
- console.log(resFetchData)
+//  console.log(resFetchData)
  const acbn = resFetchData.data.functionReviewsIssue
  const selected_data = acbn.find(i => i.functionId === Number(e.target.value))
- console.log(selected_data)
+//  console.log(selected_data)
  setselectedIdFunction(selected_data.id)
  setlevelIssueDetails(selected_data.severity)
  setselectedIssueDetails(selected_data.category)
@@ -461,17 +464,17 @@ const handleimprovershowclick = async (e)=>{
 
 
 const handleFetchDataOrg = async()=>{
-  console.log("fetchinggggg");
+  // console.log("fetchinggggg");
   const responseDataQuery = await axios.post(`${back_uri1}/get/getorgINFO`,{ProjectId:selected})
-  console.log(responseDataQuery);
+  // console.log(responseDataQuery);
   if(responseDataQuery.data.success===true){
     const dataTrueyy = responseDataQuery.data.datata
-    console.log(dataTrueyy);
+    // console.log(dataTrueyy);
     const datuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true && !ii.applied===true)
     const datadatuyuyuy = dataTrueyy.filter(ii => ii.result?.success===true && ii.applied===true)
     setOrganizeListIssues(datuyuyuy)
     setCompleteDSetOrg(datadatuyuyuy)
-    console.log("=========================="+JSON.stringify(datadatuyuyuy));
+    // console.log("=========================="+JSON.stringify(datadatuyuyuy));
   }
   const timestamp = new Date();
         const ddd = timestamp.toLocaleString("en-IN", {
@@ -487,35 +490,92 @@ const handleFetchDataOrg = async()=>{
         localStorage.setItem("timeUpAdd",ddd)
 }
 
-const handleStartOrgAnalyze = async ()=>{
-setstartOrgLoad(true)
+// const handleStartOrgAnalyze = async ()=>{
+// setstartOrgLoad(true)
+// setloadorg(false)
+// if(!organizeIstrue){
+//   const responseOfOrg = await axios.post(`${back_uri1}/new/alighn`,{projectId:selected})
+//   // console.log(responseOfOrg);
+//   if(responseOfOrg.success===true){
+//     setorganizeIstrue(true)
+//     await handleFetchDataOrg()
+//   }else if(responseOfOrg.success===false){
+//     console.log("false no archietecture error")
+//   }
+// }
 
-if(!organizeIstrue){
-  const responseOfOrg = await axios.post(`${back_uri1}/new/alighn`,{projectId:selected})
-  console.log(responseOfOrg);
-  if(responseOfOrg.success===true){
-    setorganizeIstrue(true)
-    await handleFetchDataOrg()
-  }
-
-}
-
+// if(OrganizeListIssues.length===0){
+//   setloadorg(true)
+// }
 
   
-setstartOrgLoad(false)
-const timestamp = new Date();
-        const ddd = timestamp.toLocaleString("en-IN", {
-  timeZone: "Asia/Kolkata",
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false
-});
-        localStorage.setItem("timeUpAdd",ddd)
-}
+// setstartOrgLoad(false)
+// const timestamp = new Date();
+//         const ddd = timestamp.toLocaleString("en-IN", {
+//   timeZone: "Asia/Kolkata",
+//   day: "2-digit",
+//   month: "2-digit",
+//   year: "numeric",
+//   hour: "2-digit",
+//   minute: "2-digit",
+//   second: "2-digit",
+//   hour12: false
+// });
+//         localStorage.setItem("timeUpAdd",ddd)
+// }
+
+const handleStartOrgAnalyze = async () => {
+  try {
+    setstartOrgLoad(true);
+    setloadorg(false);
+
+    if (!organizeIstrue) {
+      const responseOfOrg = await axios.post(
+        `${back_uri1}/new/alighn`,
+        { projectId: selected }
+      );
+
+      console.log("Analyze response:", responseOfOrg.data);
+
+      if (responseOfOrg.data.success === true) {
+        setorganizeIstrue(true);
+        await handleFetchDataOrg();
+      } else {
+        console.log("false - no architecture error");
+      }
+    }
+
+
+
+  } catch (error) {
+    console.error("Organization analyze error:", error);
+  } finally {
+    setstartOrgLoad(false);
+
+    const timestamp = new Date();
+
+    const ddd = timestamp.toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    });
+
+    localStorage.setItem("timeUpAdd", ddd);
+  }
+};
+
+useEffect(() => {
+  if (OrganizeListIssues.length === 0) {
+    setloadorg(true);
+  } else {
+    setloadorg(false);
+  }
+}, [OrganizeListIssues]);
 
 
 const handleGetinfoOfOrgInfo = (e)=>{
@@ -524,7 +584,7 @@ const handleGetinfoOfOrgInfo = (e)=>{
   setSelectedFunctionToImprove(false)
 setviewInfoOfOrg(true)
   const gotIndexNoValues = OrganizeListIssues.find(i => i.index===Number(e.target.value))
-  console.log(gotIndexNoValues.index);
+  // console.log(gotIndexNoValues.index);
   setindexxxy(gotIndexNoValues.index)
   setAction(gotIndexNoValues.result.changes[0].action)
   setDirectory(gotIndexNoValues.result.changes[0].directory)
@@ -547,11 +607,11 @@ setviewInfoOfOrg(true)
 
 const HandleTakeActionOrg = async()=>{
   setstartedAnalyzingToFix(true)
-console.log(selected);
-console.log(indexxxy);
+// console.log(selected);
+// console.log(indexxxy);
 try {
   const resOrg = await axios.post(`${back_uri1}/change/orgg/apply`,{projectId:selected,index:Number(indexxxy)})
-  console.log("mamamamamamamamama============================================"+JSON.stringify(resOrg.data));
+  // console.log("mamamamamamamamama============================================"+JSON.stringify(resOrg.data));
 } catch (error) {
   console.log(error);
 }
@@ -559,7 +619,7 @@ try {
   const getCompleted = OrganizeListIssues.find(i => i.index===Number(indexxxy))
   setOrganizeListIssues(gotIndexNoValues)
   setCompleteDSetOrg(prev =>[...prev,getCompleted])
-  console.log("mjsdhfshjfv====="+JSON.stringify(CompleteDSetOrg));
+  // console.log("mjsdhfshjfv====="+JSON.stringify(CompleteDSetOrg));
   setviewInfoOfOrg(false)
   const timestamp = new Date();
         const ddd = timestamp.toLocaleString("en-IN", {
@@ -587,7 +647,7 @@ const HandleGetSourceFilesFronBAckToHere = async ()=>{
   // }
   const res =await axios.post(`${back_uri1}/get/getSourceFiles`,{projectId:selected})
   setfiledataFromBack(res.data.resultData)
-  console.log("111111111111111111111111111111111111111111111111111111111111111111111111111111111"+JSON.stringify(res));
+  // console.log("111111111111111111111111111111111111111111111111111111111111111111111111111111111"+JSON.stringify(res));
   setloadSourceFronBackTohere("⟳")
 }
 
@@ -596,9 +656,9 @@ const HandleGetSourceFilesFronBAckToHere = async ()=>{
 const handleclicktosetsourceandshow = (e)=>{
   setshowTheSourceOffile(true)
   const valuee = e.currentTarget.dataset.name;
-  console.log(valuee);
+  // console.log(valuee);
   const ress = filedataFromBack.find((tt)=>tt.name===valuee)
-  console.log(ress);
+  // console.log(ress);
   setsourceoffile(ress.source)
   setPathfilenamesss0987(ress.path)
   setfilenamesss0987(ress.name)
@@ -613,7 +673,7 @@ const handleclicktosetsourceandshow = (e)=>{
           setSelectedId(e.target.value)
         }} className='selecttheproject'>
         <option value="" className='optionstyle'>Choose an Project</option>
-
+        <option value="PREVIEW_ONE" className='optionstyle'>PREVIEW_ONE</option>
         {listOfProject.map((item, index) => (<option key={index} value={item} className='optionstyle'>
             {item}
           </option>
@@ -653,10 +713,10 @@ const handleclicktosetsourceandshow = (e)=>{
               <div className={showNoElements ? "infoDonut" : "infoDonut SkeletonLoad" }><pre>3.PERFECT: <span className='colorBoxyy' style={{backgroundColor:"#4efe8cad"}}>    </span></pre></div>
               </div>
               
-                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(215, 83, 83, 0.72)"}}>NO. ISSUE {highdata + lowData}</div>
-                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 215, 98, 0.66)"}}>NO. FILE{noOfFile}</div>
-                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 206, 215, 0.64)"}}>NO. FOLDER{noOfFolder}</div>
-                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(238, 113, 240, 0.57)"}}>NO. FUNCTIONS{noOfFunctions}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(215, 83, 83, 0.72)"}}>NO.ISSUE : {highdata + lowData}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 215, 98, 0.66)"}}>NO.FILE : {noOfFile}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 206, 215, 0.64)"}}>NO.FOLDER : {noOfFolder}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(238, 113, 240, 0.57)"}}>NO.FUNCTIONS : {noOfFunctions}</div>
             </div>
 
 
@@ -678,10 +738,10 @@ const handleclicktosetsourceandshow = (e)=>{
                         {showIssuessWithoutOrg && <div className="listOftheFuctionReviewed">
                           <div id="refffup"></div>
                           {listedIssue.length === 0 ? (
-  <p>No issues found</p>
+  <p className='allissuecleared'>All Issues Cleared</p>
 ) : (listedIssue.map((rev)=>(
                             <div className="squareListPro" key={Math.random()} >
-                                <div className="ggggg1"  ><div className="classdisply" >{rev.functionId}</div> <div className="conditionOfissue">{rev.severity}</div><div className="nameOffunction">{rev.name}</div><div className="reasonOfFunctionImprove">{rev.reason}</div> <div className="categoryOfissueToSolve">{rev.category}</div><div className="onTThover"></div></div>
+                                <div className="ggggg1"  ><div className="classdisply" >{rev.functionId}</div> <div className={`${rev.severity} conditionOfissue`}>{rev.severity}</div><div className="nameOffunction">{rev.name}</div><div className="reasonOfFunctionImprove">{rev.reason}</div> <div className="onTThover"></div></div>
                                 <div className="onTThover">
                     <button className='buttoimprovee' onClick={handleImproveButClick} value={rev.functionId}>Improve</button>
                 </div>
@@ -692,9 +752,9 @@ const handleclicktosetsourceandshow = (e)=>{
                         {!showIssuessWithoutOrg && <div className='orgnaaat1List0'> {organizeIstrue && <div className="orgnaaat1List">
                            {/* <button onClick={handleFetchDataOrg}>skdjfhdskj</button>  */}
                           
-                          {OrganizeListIssues.length===0 ? 
+                          {loadOrg ? 
                           
-                          (<p>no Issues In org</p>) : 
+                          (<p className='allissuecleared'>Structure Of Project Clear</p>) : 
                           
                           (OrganizeListIssues.map((iii)=>{
 
@@ -746,12 +806,12 @@ const handleclicktosetsourceandshow = (e)=>{
                           
                           <div className="mamamamamamamme">
                             {!showTrackEditOrgOrIssue && !showSourceOfFile && orglistedIssue.map((ig)=>(
-                            <div className="hgjfuj" key={ig.functionId}> <p className="na">{ig.name}</p>   <p className="problemSolvedC">{ig.category}</p> <p className="AnalyzeTheChange"> <button className="analyzeingth" onClick={handleimprovershowclick} value={ig.functionId}>view change</button> </p> </div>
+                            <div className="hgjfuj" key={ig.functionId}> <span className={`${ig.severity}`}></span> <p className="namyyyijh">Function Name : {ig.name}</p>   <p className="problemSolvedC">{ig.category}</p> <p className="AnalyzeTheChange"> <button className="analyzeingth" onClick={handleimprovershowclick} value={ig.functionId}>view change</button> </p> <span className="donedone">✔</span></div>
                           ))}
 
                          
                         {showTrackEditOrgOrIssue && !showSourceOfFile && CompleteDSetOrg.map((igg)=>(
-                            <div key={Math.random()} className='orgNameRowsFitting'> <p>{igg.sourceFile.name}</p> <p>Action Taken is : {igg.result.changes[0].action}</p> <button className='showInfoCreatedOrMoveAction'>UNDO</button> </div>
+                            <div key={Math.random()} className='orgNameRowsFitting'> <p className='orgclass1234'>{igg.sourceFile.name}</p> <p className='orgclass5678'>Action Taken is : {igg.result.changes[0].action}</p> <button className='showInfoCreatedOrMoveAction'>UNDO</button> <span className="donedone11">✔</span> </div>
                           ))}
 
 
