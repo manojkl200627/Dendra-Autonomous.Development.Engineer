@@ -1,0 +1,217 @@
+{
+  "tree": {
+    "name": "PREVIEW_3",
+    "path": "/",
+    "type": "folder",
+    "children": [
+      {
+        "name": "messy-backend",
+        "path": "messy-backend",
+        "type": "folder",
+        "children": [
+          {
+            "name": ".env.example",
+            "path": "messy-backend\\.env.example",
+            "type": "file",
+            "extension": ".example"
+          },
+          {
+            "name": "README.md",
+            "path": "messy-backend\\README.md",
+            "type": "file",
+            "extension": ".md"
+          },
+          {
+            "name": "config",
+            "path": "messy-backend\\config",
+            "type": "folder",
+            "children": [
+              {
+                "name": "db.js",
+                "path": "messy-backend\\config\\db.js",
+                "type": "file",
+                "extension": ".js"
+              }
+            ]
+          },
+          {
+            "name": "controllers",
+            "path": "messy-backend\\controllers",
+            "type": "folder",
+            "children": [
+              {
+                "name": "analyticsController.js",
+                "path": "messy-backend\\controllers\\analyticsController.js",
+                "type": "file",
+                "extension": ".js"
+              },
+              {
+                "name": "orderController.js",
+                "path": "messy-backend\\controllers\\orderController.js",
+                "type": "file",
+                "extension": ".js"
+              },
+              {
+                "name": "productController.js",
+                "path": "messy-backend\\controllers\\productController.js",
+                "type": "file",
+                "extension": ".js"
+              },
+              {
+                "name": "userController.js",
+                "path": "messy-backend\\controllers\\userController.js",
+                "type": "file",
+                "extension": ".js"
+              }
+            ]
+          },
+          {
+            "name": "models",
+            "path": "messy-backend\\models",
+            "type": "folder",
+            "children": [
+              {
+                "name": "Order.js",
+                "path": "messy-backend\\models\\Order.js",
+                "type": "file",
+                "extension": ".js"
+              },
+              {
+                "name": "Product.js",
+                "path": "messy-backend\\models\\Product.js",
+                "type": "file",
+                "extension": ".js"
+              },
+              {
+                "name": "User.js",
+                "path": "messy-backend\\models\\User.js",
+                "type": "file",
+                "extension": ".js"
+              }
+            ]
+          },
+          {
+            "name": "package.json",
+            "path": "messy-backend\\package.json",
+            "type": "file",
+            "extension": ".json"
+          },
+          {
+            "name": "routes",
+            "path": "messy-backend\\routes",
+            "type": "folder",
+            "children": [
+              {
+                "name": "userRoutes.js",
+                "path": "messy-backend\\routes\\userRoutes.js",
+                "type": "file",
+                "extension": ".js"
+              }
+            ]
+          },
+          {
+            "name": "server.js",
+            "path": "messy-backend\\server.js",
+            "type": "file",
+            "extension": ".js"
+          },
+          {
+            "name": "utils",
+            "path": "messy-backend\\utils",
+            "type": "folder",
+            "children": [
+              {
+                "name": "helpers.js",
+                "path": "messy-backend\\utils\\helpers.js",
+                "type": "file",
+                "extension": ".js"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "files": 14,
+    "folders": 7
+  },
+  "extensions": {
+    ".example": 1,
+    ".md": 1,
+    ".js": 11,
+    ".json": 1
+  },
+  "files": [
+    {
+      "name": ".env.example",
+      "path": "messy-backend\\.env.example",
+      "extension": ".example"
+    },
+    {
+      "name": "README.md",
+      "path": "messy-backend\\README.md",
+      "extension": ".md"
+    },
+    {
+      "name": "db.js",
+      "path": "messy-backend\\config\\db.js",
+      "extension": ".js"
+    },
+    {
+      "name": "analyticsController.js",
+      "path": "messy-backend\\controllers\\analyticsController.js",
+      "extension": ".js"
+    },
+    {
+      "name": "orderController.js",
+      "path": "messy-backend\\controllers\\orderController.js",
+      "extension": ".js"
+    },
+    {
+      "name": "productController.js",
+      "path": "messy-backend\\controllers\\productController.js",
+      "extension": ".js"
+    },
+    {
+      "name": "userController.js",
+      "path": "messy-backend\\controllers\\userController.js",
+      "extension": ".js"
+    },
+    {
+      "name": "Order.js",
+      "path": "messy-backend\\models\\Order.js",
+      "extension": ".js"
+    },
+    {
+      "name": "Product.js",
+      "path": "messy-backend\\models\\Product.js",
+      "extension": ".js"
+    },
+    {
+      "name": "User.js",
+      "path": "messy-backend\\models\\User.js",
+      "extension": ".js"
+    },
+    {
+      "name": "package.json",
+      "path": "messy-backend\\package.json",
+      "extension": ".json"
+    },
+    {
+      "name": "userRoutes.js",
+      "path": "messy-backend\\routes\\userRoutes.js",
+      "extension": ".js"
+    },
+    {
+      "name": "server.js",
+      "path": "messy-backend\\server.js",
+      "extension": ".js"
+    },
+    {
+      "name": "helpers.js",
+      "path": "messy-backend\\utils\\helpers.js",
+      "extension": ".js"
+    }
+  ]
+}
