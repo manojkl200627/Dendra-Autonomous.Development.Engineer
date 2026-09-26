@@ -493,7 +493,7 @@ const handleimprovershowclick = async (e)=>{
   hour12: false
 });
         localStorage.setItem("timeUpAdd",ddd)
-         setShowInfoBoxMobile("rightinfoBoxOfhome22")
+         
 }
 
 
