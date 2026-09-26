@@ -2,7 +2,7 @@
     display: flex;
     position: fixed;
     bottom: -45px;
-    left: 30rem;
+    left: 32%;
     border-radius: 25px;
     display: flex;
     align-items: center;
@@ -15,25 +15,27 @@
     /* border: 2px solid black; */
     transition: all .3s ease-in-out;
     z-index: 3;
+    
 }
 
 .mainboxdiv2{
     display: flex;
     position: fixed;
     bottom: 7px;
-    left: 30rem;
+    left: 32%;
     border-radius: 25px;
     display: flex;
     align-items: center;
     justify-content: center;
     height: 8vh;
-    width: 35vw;
+    width: 35%;
     background-color: #fff;  
     color:#fff;
     /* box-shadow: 0 0 50px 3px #0000008a; */
     /* border: 2px solid black; */
     transition: all .3s ease-in-out;
     z-index: 3;
+    /* font-size: 1rem; */
 
 }
 
@@ -41,6 +43,7 @@
     bottom:7px
 }
 .navdiv1{
+    /* position: relative; */
     text-align: center;
     margin: 20px;
     text-decoration: none;
@@ -48,9 +51,11 @@
     color: black;
     padding: 13px;
     border-radius: 20px;
-    width: 8rem;
-     transition: all .2s ease-in-out;
-     z-index: 3;
+    /* height: 100%; */
+    width: 25%;
+    transition: all .2s ease-in-out;
+    z-index: 3;
+    
 }
 /* .navdiv1:hover,
 .navdiv12:hover{
@@ -80,6 +85,9 @@
      background-color: #26ef70;
      border: 2px solid black;
      z-index: 3;
+     display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .navdiv12:hover{
@@ -90,9 +98,9 @@
 }
 .boxxy6667{
     position: absolute;
-    height: 20px;
-    width: 130px;
-    padding: 25px;
+    height: 90%;
+    width: 30%;
+    /* padding: 25px; */
     /* z-index: -1; */
     background-color: #000000;
     left: 5px;
@@ -104,12 +112,12 @@
 
 .boxxy6667.left{
     
-    transform: translateX(30px);
+    transform: translateX(0%);
 }
 
 .boxxy6667.right{
     
-    transform: translateX(23rem);
+    transform: translateX(225%);
 }
 
 .navdiv1,
@@ -152,4 +160,58 @@ a{
     opacity: 1;
     visibility: visible;
     z-index: 3;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px){
+    .mainboxdiv2{
+    display: flex;
+    position:fixed;
+    bottom: 0px;
+    left: 0%;
+    border-radius: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 8vh;
+    width: 100%;
+    background-color: #ffffff;  
+    color:#fff;
+    /* box-shadow: 0 0 50px 3px #0000008a; */
+    /* border: 2px solid black; */
+    transition: all .3s ease-in-out;
+    z-index: 3;
+    /* font-size: 1rem; */
+
+}
+
+.mainboxdiv{
+    display: flex;
+    position: fixed;
+    bottom: -20px;
+    left: 0%;
+    border-radius: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 8vh;
+    width: 100%;
+    background-color: #ffffff;  
+    color:#fff;
+    /* box-shadow: 0 0 50px 3px #0000008a; */
+    /* border: 2px solid black; */
+    transition: all .3s ease-in-out;
+    z-index: 3;
+    
+}
 }

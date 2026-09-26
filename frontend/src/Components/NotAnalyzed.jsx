@@ -43,7 +43,7 @@ setstartButProcess(false)
         setshowStep1Progress(true)
         socket.connect()
         socket.on("extract-tree",(data)=>{
-          console.log("Tree progress:", data.value);
+        //   console.log("Tree progress:", data.value);
           setValueToBe(data.value)
         })
 
@@ -62,11 +62,11 @@ setstartButProcess(false)
         setOnitStep2("On It....")
         setshowStep2Progress(true)
         socket.on("reviewCon",(data)=>{
-        console.log("Function-progress:", data.value);
+        // console.log("Function-progress:", data.value);
         setValueToBe(data.value)
         })
         socket.on("batchReview",(data)=>{
-          console.log("Batch-progress:", data.batch);
+        //   console.log("Batch-progress:", data.batch);
           setBatchLook(data.batch)
         })
 

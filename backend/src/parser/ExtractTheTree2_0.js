@@ -40,11 +40,6 @@ export const scanProject20 = async (rootPath) => {
                 : "file"
         };
 
-
-        // =========================
-        // FOLDER
-        // =========================
-
         if (stat.isDirectory()) {
 
             result.stats.folders++;
@@ -87,11 +82,6 @@ export const scanProject20 = async (rootPath) => {
 
         }
 
-
-        // =========================
-        // FILE
-        // =========================
-
         else {
 
             result.stats.files++;
@@ -122,10 +112,6 @@ export const scanProject20 = async (rootPath) => {
         return node;
     }
 
-
-    // =========================
-    // START SCANNING
-    // =========================
 
     result.tree = await scan(rootPath);
 

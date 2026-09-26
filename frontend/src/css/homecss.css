@@ -264,9 +264,15 @@ filter : blur(0.05px);
   width: 12rem;
   /* border-right: 3px solid white; */
 }
+.ShowBoXInfo22{
+visibility: hidden;
+/* content: none; */
+position: fixed;
+
+}
 .donnono{
   position: absolute;
-  top: 3.8rem;
+  top: 3.8%;
   margin-top: 10px;
 }
 .storeInfoBoxy{
@@ -333,7 +339,7 @@ filter : blur(0.05px);
   height: 150px;
   /* background-color: #fff; */
   width: 150px;
-  left: 2rem;
+  left: 2%;
   border-radius: 60%;
 }
 
@@ -623,6 +629,8 @@ filter : blur(0.05px);
 
 .ggggg1 {
     position: relative;
+    height: 100%;
+    width: 100%;
 }
 
 /* overlay is hidden */
@@ -1055,4 +1063,13 @@ scale: 1.2;
 }
 .reasonOfFunctionImprove{
   margin-left: 40px;
+}
+
+.rightinfoBoxOfhome22{
+  visibility: hidden;
+  position: absolute;
+}
+.ShowInfoBoxMobile22{
+  visibility: hidden;
+  position: absolute;
 }

@@ -1,0 +1,119 @@
+.warningOverlay {
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    z-index: 9999;
+}
+
+
+.warningBox {
+    width: 500px;
+    max-width: 90vw;
+
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+
+    color: black;
+
+    text-align: center;
+
+    animation: warningAppear 0.4s ease;
+}
+
+
+.warningTitle {
+    font-size: 24px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+    color: #c77a00;
+}
+
+
+.warningMessage {
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+}
+
+
+.warningCloseBtn {
+    width: 120px;
+
+    padding: 11px 20px;
+
+    border: 2px solid black;
+
+    border-radius: 12px;
+
+    background: #d84dff;
+
+    color: black;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.warningCloseBtn:hover {
+    transform: scale(1.06);
+
+    background: #c936f5;
+}
+
+
+@keyframes warningAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .warningBox {
+        width: 90vw;
+
+        padding: 20px;
+    }
+
+    .warningTitle {
+        font-size: 20px;
+    }
+
+    .warningMessage {
+        font-size: 14px;
+    }
+
+}
+
+

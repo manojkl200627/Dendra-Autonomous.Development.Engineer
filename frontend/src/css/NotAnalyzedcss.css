@@ -1,3 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .NotAnaMainBoxxyy{
     height: 27rem;
     width: 55rem;
@@ -496,4 +516,349 @@ progress::-moz-progress-bar {
 @keyframes bubble-scale-movement {
   0%   { transform: scale(1.4); }
   100% { transform: scale(0.9); }
+}
+
+
+
+@media (max-width: 600px) {
+
+  .NotAnaMainBoxxyy {
+    position: fixed;
+    width: 90vw;
+    max-width: 40rem;
+    height: 20rem;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+  .submarr {
+    margin-left: 20px;
+    margin-top: 20px;
+  }
+
+  .sea .circle-wrapper {
+    width: 250px;
+    height: 250px;
+  }
+
+  .sea .submarine-wrapper {
+    transform: scale(0.85);
+    transform-origin: center;
+  }
+
+  .leftboxmain786 {
+    width: calc(100% - 300px);
+    right: 10px;
+  }
+
+  .analyzecodenamemain {
+    font-size: 22px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .NotAnaMainBoxxyy {
+    position: fixed;
+
+    width: 94vw;
+    height: auto;
+    min-height: 90vh;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 15px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 20px 0;
+    box-sizing: border-box;
+  }
+
+
+
+  .submarr {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 0;
+  }
+
+  .sea {
+    margin: 0;
+  }
+
+  .sea .circle-wrapper {
+    width: 220px;
+    height: 220px;
+
+    padding: 0;
+
+    margin: 0 auto;
+
+    border-width: 5px;
+  }
+
+  .sea .submarine-wrapper {
+    width: 220px;
+    height: 220px;
+
+    padding: 0;
+
+    transform: scale(0.72);
+    transform-origin: center;
+  }
+
+
+
+  .leftboxmain786 {
+    position: relative;
+
+    right: auto;
+
+    width: 100%;
+    height: auto;
+
+    min-height: 300px;
+
+    padding: 10px 20px 30px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    justify-content: flex-start;
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+
+  .analyzecodenamemain {
+    position: relative;
+
+    top: auto;
+
+    margin: 10px 0 20px;
+
+    text-align: center;
+
+    font-size: 21px;
+
+    width: 100%;
+  }
+
+
+
+  .step1ofanalyzing,
+  .step2ofanalyzing {
+
+    width: 100%;
+
+    margin: 8px 0;
+
+    font-size: 16px;
+
+    max-height: none;
+
+    overflow: visible;
+
+    box-sizing: border-box;
+  }
+
+
+  .hjk {
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 12px;
+  }
+
+
+  .step1ofstepcir {
+    margin-left: 0;
+
+    min-width: 28px;
+    height: 28px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background-color: #ddd;
+
+    font-size: 14px;
+  }
+
+
+  .step1innfoo,
+  .step2innfoo {
+
+    flex: 1;
+
+    padding: 8px 10px;
+
+    border-radius: 6px;
+
+    box-sizing: border-box;
+
+    font-size: 15px;
+  }
+
+
+
+  .loadingstep1progress,
+  .loadingstep2progress {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 12px 0 5px;
+
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+
+  .step1ofinfostep,
+  .step2ofinfostep {
+
+    width: 100%;
+
+    margin: 0;
+
+    font-size: 14px;
+  }
+
+
+  .step1projressingload,
+  .step2projressingload {
+
+    flex: 1;
+
+    min-width: 120px;
+
+    margin-left: 0;
+    margin-right: 0;
+
+    height: 14px;
+  }
+
+
+
+  .clicktoanalyze {
+
+    position: relative;
+
+    left: auto;
+    bottom: auto;
+
+    width: 80%;
+
+    max-width: 17rem;
+
+    margin: 25px auto 0;
+
+    padding: 13px;
+
+    font-size: 15px;
+
+    display: block;
+  }
+
+}
+
+
+
+@media (max-width: 400px) {
+
+  .NotAnaMainBoxxyy {
+
+    width: 96vw;
+
+    min-height: 92vh;
+
+    padding-top: 15px;
+  }
+
+
+  .sea .circle-wrapper {
+
+    width: 180px;
+    height: 180px;
+  }
+
+
+  .sea .submarine-wrapper {
+
+    transform: scale(0.58);
+
+    transform-origin: center;
+  }
+
+
+  .leftboxmain786 {
+
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+
+  .analyzecodenamemain {
+
+    font-size: 18px;
+
+    margin-top: 5px;
+    margin-bottom: 15px;
+  }
+
+
+  .step1ofanalyzing,
+  .step2ofanalyzing {
+
+    font-size: 14px;
+  }
+
+
+  .step1innfoo,
+  .step2innfoo {
+
+    font-size: 13px;
+
+    padding: 7px;
+  }
+
+
+  .clicktoanalyze {
+
+    width: 90%;
+
+    font-size: 14px;
+  }
+
 }

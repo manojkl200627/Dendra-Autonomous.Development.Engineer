@@ -33,13 +33,14 @@ useEffect(()=>{
   return (
     
     <div className={classNameOfMain}>
+
       <div className={`navdiv1 ${active === "home" ? "active" : ""}`} onClick={(e)=>{
         e.preventDefault()
           setpositionofnav("home")
           setboxPosition("left")
           setActive("home")
           
-        }}>DashBoard</div>
+        }}>Dash</div>
         
         <div className="navdiv12 tooltip-container" onClick={onAddClick}>Add <span className="tooltip-note">Click to add a new Project</span></div>
         <div className={`navdiv1 ${active === "profile" ? "active" : ""}`} onClick={(e)=>{

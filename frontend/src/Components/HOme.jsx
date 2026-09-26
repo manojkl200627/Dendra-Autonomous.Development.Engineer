@@ -11,7 +11,9 @@ import socket from './SocketConn'
 import showNotAna from "../assets/anazlyerNot.png"
 import Loadinggg from './Loadinggg'
 import { json } from 'd3'
-
+import "../css/MediaForHomeMob.css"
+import NoteShow from './NoteShow'
+import WarningMessage from './WarningMessage'
 
 const back_uri1 = import.meta.env.VITE_BACK_URI
 const HOme = () => {
@@ -103,6 +105,16 @@ const [filenamesss0987,setfilenamesss0987] = useState("")
 const [Pathfilenamesss0987,setPathfilenamesss0987] = useState("")
 
 const [loadOrg,setloadorg] = useState(false)
+
+
+
+
+
+const [ShowInfoBoxMobile,setShowInfoBoxMobile] = useState("rightinfoBoxOfhome22")
+const [showTheNote,setShowTheNote] = useState(false)
+const [noteMess,setNoteMess] = useState("")
+
+
 useEffect(()=>{
     
     setLoadSet(0)
@@ -131,6 +143,12 @@ useEffect(()=>{
    setNormalData(0)
    setissueBoxShowInfoActive(false)
    setorganaizeBoxShowActive(false)
+   setoldCodeChange("")
+   setNewCgangeIn("")
+   setsourceOfSelectedFunctionFile("")
+   setListedIssue("")
+   setNoteMess("")
+   setShowTheNote(false)
    
 },[selected])
 
@@ -350,6 +368,8 @@ const timestamp = new Date();
 });
         localStorage.setItem("timeUpAdd",ddd)
 
+    setShowInfoBoxMobile("ShowInfoBoxMobile22")
+
 }
 
 const setIssueUpdatedData = ()=>{
@@ -362,6 +382,18 @@ const setIssueUpdatedData = ()=>{
 
 const handleAnalyseButtonClick=async (e)=>{
   // console.log(selectedIdFunction)
+
+
+if(selected === "PREVIEW_2" ||
+    selected === "PREVIEW_ONE" ||
+    selected === "PREVIEW_3"){
+  console.log("NOT ALLOWED THE MODIFY");
+  setNoteMess("Sorry Not Allowed To Modify!")
+  setShowTheNote(true)
+  return
+}
+
+
   setstartedAnalyzingToFix(true)
 
 
@@ -429,9 +461,11 @@ else if(levelIssueDetails === "MEDIUM"){
 }
 setSelectedFunctionToImprove(false)
 setstartedAnalyzingToFix(false)
+handleAnalyseButtonClick22()
 }
 
 const handleimprovershowclick = async (e)=>{
+  setShowInfoBoxMobile("ShowInfoBoxMobile22")
   setSelectedFunctionToImprove(false)
   setviewchangesAna(true)
  const resFetchData = await axios.post(`${back_uri1}/get/GetInfoAll`,{ProjectId:selected})
@@ -459,6 +493,7 @@ const handleimprovershowclick = async (e)=>{
   hour12: false
 });
         localStorage.setItem("timeUpAdd",ddd)
+         setShowInfoBoxMobile("rightinfoBoxOfhome22")
 }
 
 
@@ -525,6 +560,13 @@ const handleFetchDataOrg = async()=>{
 // }
 
 const handleStartOrgAnalyze = async () => {
+  if(  selected === "PREVIEW_ONE" ||
+    selected === "PREVIEW_3"){
+    setNoteMess("Sorry Not Allowed To Modify!")
+  console.log("NOT ALLOWED THE MODIFY");
+  setShowTheNote(true)
+  return
+}
   try {
     setstartOrgLoad(true);
     setloadorg(false);
@@ -535,13 +577,13 @@ const handleStartOrgAnalyze = async () => {
         { projectId: selected }
       );
 
-      console.log("Analyze response:", responseOfOrg.data);
+      // console.log("Analyze response:", responseOfOrg.data);
 
       if (responseOfOrg.data.success === true) {
         setorganizeIstrue(true);
         await handleFetchDataOrg();
       } else {
-        console.log("false - no architecture error");
+        // console.log("false - no architecture error");
       }
     }
 
@@ -567,6 +609,7 @@ const handleStartOrgAnalyze = async () => {
 
     localStorage.setItem("timeUpAdd", ddd);
   }
+   setShowInfoBoxMobile("rightinfoBoxOfhome22")
 };
 
 useEffect(() => {
@@ -579,7 +622,7 @@ useEffect(() => {
 
 
 const handleGetinfoOfOrgInfo = (e)=>{
-
+setShowInfoBoxMobile("ShowInfoBoxMobile22")
   // console.log(OrganizeListIssues);
   setSelectedFunctionToImprove(false)
 setviewInfoOfOrg(true)
@@ -606,6 +649,14 @@ setviewInfoOfOrg(true)
 }
 
 const HandleTakeActionOrg = async()=>{
+
+  if(  selected === "PREVIEW_ONE" ||
+    selected === "PREVIEW_3"){
+    setNoteMess("Sorry Not Allowed To Modify!")
+  console.log("NOT ALLOWED THE MODIFY");
+  setShowTheNote(true)
+  return
+}
   setstartedAnalyzingToFix(true)
 // console.log(selected);
 // console.log(indexxxy);
@@ -635,6 +686,8 @@ try {
         localStorage.setItem("timeUpAdd",ddd)
 
         setstartedAnalyzingToFix(false)
+
+        setShowInfoBoxMobile("rightinfoBoxOfhome22")
   
 }
 
@@ -654,6 +707,7 @@ const HandleGetSourceFilesFronBAckToHere = async ()=>{
 
 
 const handleclicktosetsourceandshow = (e)=>{
+  setShowInfoBoxMobile("ShowInfoBoxMobile22")
   setshowTheSourceOffile(true)
   const valuee = e.currentTarget.dataset.name;
   // console.log(valuee);
@@ -665,19 +719,27 @@ const handleclicktosetsourceandshow = (e)=>{
 }
 
 
+const handleAnalyseButtonClick22 = ()=>{
+  setShowInfoBoxMobile("rightinfoBoxOfhome22")
+}
+
+
   return (
     <div className='mainhomebox'>
-      
+      {showTheNote && <WarningMessage message={noteMess}  onClose={()=>setShowTheNote(false)} />}
       <div className="baryyy001">
         <select value={selected} onChange={(e) =>{ setSelected(e.target.value)
           setSelectedId(e.target.value)
         }} className='selecttheproject'>
         <option value="" className='optionstyle'>Choose an Project</option>
-        <option value="PREVIEW_ONE" className='optionstyle'>PREVIEW_ONE</option>
         {listOfProject.map((item, index) => (<option key={index} value={item} className='optionstyle'>
             {item}
           </option>
         ))}
+        <option value="PREVIEW_ONE" className='optionstyle'>PREVIEW_ONE</option>
+        <option value="PREVIEW_2" className='optionstyle'>PREVIEW_2</option>
+        <option value="PREVIEW_3" className='optionstyle'>PREVIEW_3</option>
+        
       </select>
 
       {/* <p className='selectedIdShow'>You selected : {selected}</p> */}
@@ -688,7 +750,7 @@ const handleclicktosetsourceandshow = (e)=>{
 
 
 
-    {analizedTheThingGo ? <div className="bodymaoyy65738"><Styleyy/></div>
+    {analizedTheThingGo ? <div className="bodymaoyy65738"><Styleyy/>    </div>
       
       :
       
@@ -703,6 +765,22 @@ const handleclicktosetsourceandshow = (e)=>{
 
 
             <div className="ShowBoXInfo">
+              <div className={showNoElements ? "donnono" : "donnono SkeletonLoad" }>
+                {showDonutChat && <DashboardDonut/>} 
+              </div>
+              <div className={showNoElements ? "infoDonut2" : "infoDonut2 SkeletonLoad" }>NEED IMPROVEMENT</div>
+              <div className={showNoElements ? "kjhd876" : "kjhd876 SkeletonLoad" }>
+              <div className={showNoElements ? "  " : "infoDonut SkeletonLoad" }><pre>1.   HIGH: <span className='colorBoxyy' style={{backgroundColor:"#fe00009a"}}>    </span></pre></div>
+              <div className={showNoElements ? "infoDonut" : "infoDonut SkeletonLoad" }><pre>2.    LOW: <span className='colorBoxyy' style={{backgroundColor:"#ffc35bcc"}}>    </span></pre></div>
+              <div className={showNoElements ? "infoDonut" : "infoDonut SkeletonLoad" }><pre>3.PERFECT: <span className='colorBoxyy' style={{backgroundColor:"#4efe8cad"}}>    </span></pre></div>
+              </div>
+              
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(215, 83, 83, 0.72)"}}>NO.ISSUE : {highdata + lowData}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 215, 98, 0.66)"}}>NO.FILE : {noOfFile}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(83, 206, 215, 0.64)"}}>NO.FOLDER : {noOfFolder}</div>
+                <div className={showNoElements ? "storeInfoBoxy" : "storeInfoBoxy SkeletonLoad" } style={{backgroundColor:"rgba(238, 113, 240, 0.57)"}}>NO.FUNCTIONS : {noOfFunctions}</div>
+            </div>
+            <div className="ShowBoXInfo22">
               <div className={showNoElements ? "donnono" : "donnono SkeletonLoad" }>
                 {showDonutChat && <DashboardDonut/>}
               </div>
@@ -937,6 +1015,101 @@ const handleclicktosetsourceandshow = (e)=>{
                                 <div className={showNoElements ? "showload2" : "showload2 SkeletonLoad" }></div>
                           </div>}
             </div>
+
+
+
+
+
+                            <div className={ShowInfoBoxMobile}>
+              {selectedFunctionToImprove && <div className="trutoShowThecontent">
+                          <p className="IsseurHead">ISSUE DETAILS : <p className='idofthefunction'>ID : {selectedIdFunction}</p> </p>
+                          <div className="levelscoco"><p className={levelIssueDetails}>{levelIssueDetails}</p> <p className="issueDetailedCase">{selectedIssueDetails}</p> </div>
+                          <div className="namesFUngh6"><p className="functionNameshg78">function Name : {selectedFunctionName}</p><p className="finlenamerty765">File Name : {selectedFunctionFileName}</p></div>
+                          <div className="didReasos" style={{"font-size":"9px","margin-left":"10px"}}>Reason : <p className="resontDetailed">{selectedFunctionReason}</p></div>
+                          <p className="suggestedFix" style={{"font-size":"12px","margin-left":"10px"}}>Code Fix :</p>
+                          <p className="sourseOdselectedCode">{sourceOfSelectedFunctionFile}</p>
+                          <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick} value={selectedIdFunction}>Click TO Change To Best</button>
+                          <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick22} value={selectedIdFunction}>Click TO Close</button>
+                          {startedAnalyzingToFix && <div className="startingtofixchanges">{newChangesIn}</div>}
+                          </div>}
+
+
+                          {viewChangesAna && <div className="trutoShowThecontent">
+                          <p className="IsseurHead">ISSUE DETAILS : <p className='idofthefunction'>ID : {selectedIdFunction}</p> </p>
+                          <div className="levelscoco"><p className={levelIssueDetails}>{levelIssueDetails}</p> <p className="issueDetailedCase">{selectedIssueDetails}</p> </div>
+                          <div className="namesFUngh6"><p className="functionNameshg78">function Name : {selectedFunctionName}</p><p className="finlenamerty765">File Name : {selectedFunctionFileName}</p></div>
+                          <div className="didReasos" style={{"font-size":"9px","margin-left":"10px"}}>Reason : <p className="resontDetailed">{selectedFunctionReason}</p></div>
+                          <p className="suggestedFix" style={{"font-size":"12px","margin-left":"10px"}}>Code Fixed :</p>
+                          <p className="sourseOdselectedCode">{oldCodeChange}</p>
+            
+                          <div className="startingtofixchanges">{newChangesIn}</div>
+                          <div className="unduchangebut"><button className='unduButton' onClick={handleAnalyseButtonClick22}>UNDO THE CHANGE</button> </div>
+                          
+                          </div>}
+
+
+                {!selectedFunctionToImprove && !showTheSourceOffile && showNoElements && !viewChangesAna && !viewInfoOfOrg && <div className="shownOTsELECTEDiMPROVE">
+                  <p>select the "improve" or "show Info" to view</p>
+                </div>}
+
+                {viewInfoOfOrg && <div className="MainOrgTainTank">
+                  
+                        {action==="move" && <div className="mainContOfMove"> 
+                          <div className="ActionName">ACTION : "{action}"</div>
+                          <div className="FromCont">MOVE FROM : "{OriginalCodeDir}"</div>
+                          <div className="toContFolder">TO FOLDER : "{directory}"</div>
+                          <div className="toContFile">TO FILE : "{fileName}"</div>
+
+                          </div>} 
+                          {action==="create" && <div className="mainContOfCreate"> 
+                          <div className="ActionName">ACTION : "{action}"</div>
+                          <div className="FromCont">CREATE PATH : "{directory}"</div>
+                          <div className="toContFolder">CREATE FILE : "{fileName}"</div>
+                          <div className="FromCont">MOVE FROM : "{OriginalCodeDir}"</div>
+
+                          </div>}
+                          <button className="TakeACtionttty" onClick={HandleTakeActionOrg}>TAKE ACTION</button>
+                          <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick22} value={selectedIdFunction}>Click TO Close</button>
+                  
+                  </div>}
+
+                            {showTheSourceOffile && <div className="showthesourceofthefile">
+                              <button className="StartChangeAnalyze" onClick={handleAnalyseButtonClick22} value={selectedIdFunction}>Click TO Close</button>
+                              <p className="filenamessss0">
+                                File Name : {filenamesss0987}
+                              </p>
+                              <p className="pathnamessss0">
+                                Path : {Pathfilenamesss0987}
+                              </p>
+                              <p className="sourcenamessss0">
+                                source :
+                              </p>
+                              <div className="sourceHolder">{sourceoffile}</div>
+                              
+                          
+                              </div>}
+                
+
+                            
+
+
+
+                          {!showNoElements && <div className="ToShowSkeletonLoadRDV">
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload1" : "showload1 SkeletonLoad" }></div>
+                                <div className={showNoElements ? "showload2" : "showload2 SkeletonLoad" }></div>
+                          </div>}
+            </div>
+
+
+
+
+
+
+
+
             
             
             </div>}

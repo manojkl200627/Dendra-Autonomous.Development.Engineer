@@ -41,7 +41,7 @@ const UploadBox = ({onCloseClick}) => {
     formData.append("project", file);
     try {
     const res = await axios.post(`${back_uri}/new/upload`, formData);
-    console.log(res)
+    // console.log(res)
     if(res.data.success === true){
           // if(tokenz){
           //   try {
@@ -58,7 +58,7 @@ const UploadBox = ({onCloseClick}) => {
           // }
           
           localStorage.setItem("projectId",res.data.projectId)
-            console.log(res)
+            // console.log(res)
             const date = new Date();
             const ddd = date.toLocaleString("en-IN", {
   timeZone: "Asia/Kolkata",
@@ -88,7 +88,7 @@ const UploadBox = ({onCloseClick}) => {
 
     setUploading(false);
 
-    console.log("Uploaded:", file);
+    // console.log("Uploaded:", file);
   };
 
   return (

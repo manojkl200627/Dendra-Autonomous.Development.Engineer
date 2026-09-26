@@ -120,3 +120,83 @@ box-shadow: 0 0 50px 3px #0000008a;
 .nameupload{
     margin: 10px;
 }
+
+
+
+@media (max-width: 600px) {
+
+    .mainuploadbox1 {
+        position: fixed;
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        width: 90vw;
+        max-width: 500px;
+
+        min-height: 280px;
+        height: auto;
+
+        padding: 20px;
+
+        box-sizing: border-box;
+
+        border-radius: 15px;
+    }
+
+    .mainuploadbox1.dragging {
+        transform: translate(-50%, -50%) scale(1.02);
+    }
+
+    .nameupload {
+        font-size: 20px;
+        margin: 8px;
+        text-align: center;
+    }
+
+    .uploadarea {
+        width: 90%;
+        height: 130px;
+
+        box-sizing: border-box;
+
+        border-radius: 12px;
+    }
+
+    .uploadarea span {
+        font-size: 14px;
+    }
+
+    .fileinfo {
+        width: 90%;
+        word-break: break-word;
+        font-size: 14px;
+    }
+
+    .uploadbtn {
+        margin-top: 15px;
+
+        padding: 9px 25px;
+
+        font-size: 15px;
+    }
+
+    .closebut {
+        margin: 15px;
+
+        padding: 12px;
+
+        width: 5.5rem;
+
+        font-size: 14px;
+    }
+
+    .loader {
+        width: 30px;
+        height: 30px;
+
+        border-width: 3px;
+    }
+}

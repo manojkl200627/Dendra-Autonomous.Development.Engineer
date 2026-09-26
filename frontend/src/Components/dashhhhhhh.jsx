@@ -4,7 +4,7 @@ import {
   Cell,
   ResponsiveContainer
 } from "recharts";
-
+import "../css/MediaForHomeMob.css"
 import { AppContext } from "../assets/AppContexts";
 import { useContext } from "react";
 

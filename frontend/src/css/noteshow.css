@@ -1,0 +1,232 @@
+.main8425ksdj{
+    height: 65%;
+    width: 50%;
+    position: fixed;
+    background-color: #fff;
+    left: 25%;
+    top: 20%;
+    display: flex;align-items:center;justify-content: center;
+    flex-direction: column;
+    color :black;
+    visibility: hidden;
+
+    opacity: 0;
+
+    animation: showNote 0s 1s forwards;
+}
+
+
+@keyframes showNote {
+
+    from {
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    to {
+        visibility: visible;
+        opacity: 1;
+    }
+
+}
+
+
+.closethenoteshow{
+    border: none;
+    background-color: blueviolet;
+    color: white;
+    width: 50%;
+    padding: 30px;
+    margin: 10px;
+}
+
+@media (max-width:600px){
+    .main8425ksdj{
+    height: 75%;
+    width: 90%;
+    position: fixed;
+    background-color: #fff;
+    left: 5%;
+    top: 10%;
+    display: flex;align-items:center ;justify-content: center;
+    flex-direction: column;
+    z-index: 3;
+}
+.closethenoteshow{
+    border: none;
+    background-color: blueviolet;
+    color: white;
+    width: 50%;
+    padding: 30px;
+    margin: 10px;
+}
+}
+
+
+.main8425ksdj {
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 520px;
+    max-width: 90vw;
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+
+    border: 2px solid #777;
+
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+
+.projectNote {
+    width: 100%;
+
+    color: #222;
+
+    font-family: Arial, sans-serif;
+
+    line-height: 1.5;
+}
+
+
+.projectNote h3 {
+    margin: 0 0 18px 0;
+
+    text-align: center;
+
+    font-size: 23px;
+
+    color: #c77a00;
+}
+
+
+.projectNote p {
+    margin: 12px 0;
+
+    font-size: 15px;
+}
+
+
+.projectNote strong {
+    font-weight: 700;
+    color: #111;
+}
+
+
+.closethenoteshow {
+    margin-top: 20px;
+
+    width: 120px;
+
+    padding: 11px 20px;
+
+    border: 2px solid #222;
+
+    border-radius: 12px;
+
+    background: #d84dff;
+
+    color: #000;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+.closethenoteshow:hover {
+    transform: scale(1.06);
+
+    background: #c936f5;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+@media (max-width: 600px) {
+
+    .main8425ksdj {
+        width: 92vw;
+
+        max-width: 92vw;
+
+        padding: 20px;
+
+        border-radius: 15px;
+    }
+
+
+    .projectNote h3 {
+        font-size: 20px;
+
+        margin-bottom: 15px;
+    }
+
+
+    .projectNote p {
+        font-size: 14px;
+
+        line-height: 1.45;
+
+        margin: 10px 0;
+    }
+
+
+    .closethenoteshow {
+        width: 110px;
+
+        padding: 10px;
+
+        font-size: 14px;
+
+        margin-top: 15px;
+    }
+}
+
+
+.contactLinks {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+}
+
+.contactItem {
+    padding: 10px 18px;
+
+    border: 1px solid #555;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+    font-weight: 600;
+}
+
+.contactItem:hover {
+    transform: translateY(-2px);
+    background-color: #2df892;
+    border: 2px solid black;
+}
