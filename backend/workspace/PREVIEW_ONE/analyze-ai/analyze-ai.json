@@ -1,0 +1,420 @@
+[
+  {
+    "index": 0,
+    "sourceFile": {
+      "name": "db.js",
+      "path": "messy-express-backend\\config\\db.js",
+      "extension": ".js",
+      "content": "const jwt = require('jsonwebtoken');\nconst bcrypt = require('bcryptjs');\n\n// TODO: the actual mongoose.connect() call ended up in middleware/auth.js by mistake.\n// This file was supposed to own the DB connection but instead has auth helpers.\n\nfunction generateToken(user) {\n  return jwt.sign(\n    { id: user._id, email: user.email, role: user.role },\n    process.env.JWT_SECRET,\n    { expiresIn: '7d' }\n  );\n}\n\nasync function hashPassword(plainPassword) {\n  const salt = await bcrypt.genSalt(10);\n  return bcrypt.hash(plainPassword, salt);\n}\n\nasync function comparePassword(plainPassword, hashedPassword) {\n  return bcrypt.compare(plainPassword, hashedPassword);\n}\n\nmodule.exports = { generateToken, hashPassword, comparePassword };\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "move",
+          "sourceFile": "messy-express-backend\\config\\db.js",
+          "directory": "messy-express-backend/utils",
+          "fileName": "auth.js",
+          "newCode": "const jwt = require('jsonwebtoken');\nconst bcrypt = require('bcryptjs');\n\nfunction generateToken(user) {\n  return jwt.sign(\n    { id: user._id, email: user.email, role: user.role },\n    process.env.JWT_SECRET,\n    { expiresIn: '7d' }\n  );\n}\n\nasync function hashPassword(plainPassword) {\n  const salt = await bcrypt.genSalt(10);\n  return bcrypt.hash(plainPassword, salt);\n}\n\nasync function comparePassword(plainPassword, hashedPassword) {\n  return bcrypt.compare(plainPassword, hashedPassword);\n}\n\nmodule.exports = { generateToken, hashPassword, comparePassword };\n",
+          "updatedOriginalCode": "const mongoose = require('mongoose');\n\nasync function connectDB() {\n  try {\n    await mongoose.connect(process.env.MONGO_URI, {\n      useNewUrlParser: true,\n      useUnifiedTopology: true,\n    });\n    console.log('MongoDB Connected...');\n  } catch (err) {\n    console.error(err.message);\n    process.exit(1);\n  }\n}\n\nmodule.exports = connectDB;\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:05:28.100Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "move",
+          "path": "messy-express-backend\\utils\\auth.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend\\config\\db.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": []
+    }
+  },
+  {
+    "index": 1,
+    "sourceFile": {
+      "name": "orderController.js",
+      "path": "messy-express-backend\\controllers\\orderController.js",
+      "extension": ".js",
+      "content": "const Order = require('../models/Order');\n\n// NOTE: createOrder actually lives in models/User.js and cancelOrder lives in\n// controllers/productController.js — both should really be in this file.\n\nasync function getOrders(req, res) {\n  try {\n    const orders = await Order.find({ user: req.user.id }).populate('items.productId');\n    res.json({ success: true, orders });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getOrderById(req, res) {\n  try {\n    const order = await Order.findById(req.params.id).populate('items.productId');\n    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });\n    res.json({ success: true, order });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateOrderStatus(req, res) {\n  try {\n    const { status } = req.body;\n    const order = await Order.findByIdAndUpdate(req.params.id, { status }, { new: true });\n    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });\n    res.json({ success: true, order });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = { getOrders, getOrderById, updateOrderStatus };\n"
+    },
+    "result": {
+      "success": false
+    }
+  },
+  {
+    "index": 2,
+    "sourceFile": {
+      "name": "productController.js",
+      "path": "messy-express-backend\\controllers\\productController.js",
+      "extension": ".js",
+      "content": "const Product = require('../models/Product');\nconst Order = require('../models/Order'); // only needed for the misplaced function below\n\nasync function createProduct(req, res) {\n  try {\n    const product = await Product.create(req.body);\n    res.status(201).json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getProducts(req, res) {\n  try {\n    const products = await Product.find();\n    res.json({ success: true, products });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateProduct(req, res) {\n  try {\n    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });\n    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });\n    res.json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function deleteProduct(req, res) {\n  try {\n    await Product.findByIdAndDelete(req.params.id);\n    res.json({ success: true, message: 'Product deleted' });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\n// MISPLACED: order logic, should live in controllers/orderController.js\nasync function cancelOrder(req, res) {\n  try {\n    const order = await Order.findByIdAndUpdate(\n      req.params.orderId,\n      { status: 'cancelled' },\n      { new: true }\n    );\n    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });\n    res.json({ success: true, order });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = { createProduct, getProducts, updateProduct, deleteProduct, cancelOrder };\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": "messy-express-backend/controllers/productController.js",
+          "directory": "messy-express-backend/controllers",
+          "fileName": "orderController.js",
+          "newCode": "const Order = require('../models/Order');\n\nasync function cancelOrder(req, res) {\n  try {\n    const order = await Order.findByIdAndUpdate(\n      req.params.orderId,\n      { status: 'cancelled' },\n      { new: true }\n    );\n    if (!order) return res.status(404).json({ success: false, message: 'Order not found' });\n    res.json({ success: true, order });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = { cancelOrder };\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "modify",
+          "sourceFile": "messy-express-backend/controllers/productController.js",
+          "directory": "messy-express-backend/controllers",
+          "fileName": "productController.js",
+          "newCode": "const Product = require('../models/Product');\n\nasync function createProduct(req, res) {\n  try {\n    const product = await Product.create(req.body);\n    res.status(201).json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getProducts(req, res) {\n  try {\n    const products = await Product.find();\n    res.json({ success: true, products });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateProduct(req, res) {\n  try {\n    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });\n    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });\n    res.json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function deleteProduct(req, res) {\n  try {\n    await Product.findByIdAndDelete(req.params.id);\n    res.json({ success: true, message: 'Product deleted' });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = { createProduct, getProducts, updateProduct, deleteProduct };\n",
+          "updatedOriginalCode": "const Product = require('../models/Product');\n\nasync function createProduct(req, res) {\n  try {\n    const product = await Product.create(req.body);\n    res.status(201).json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getProducts(req, res) {\n  try {\n    const products = await Product.find();\n    res.json({ success: true, products });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateProduct(req, res) {\n  try {\n    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });\n    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });\n    res.json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function deleteProduct(req, res) {\n  try {\n    await Product.findByIdAndDelete(req.params.id);\n    res.json({ success: true, message: 'Product deleted' });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = { createProduct, getProducts, updateProduct, deleteProduct };\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-25T07:03:03.564Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\controllers\\orderController.js"
+        },
+        {
+          "action": "create",
+          "path": "messy-express-backend\\controllers\\productController.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend/controllers/productController.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": [
+        {
+          "path": "messy-express-backend/controllers/productController.js",
+          "reason": "updatedOriginalCode is null - no change needed"
+        }
+      ]
+    }
+  },
+  {
+    "index": 3,
+    "sourceFile": {
+      "name": "userController.js",
+      "path": "messy-express-backend\\controllers\\userController.js",
+      "extension": ".js",
+      "content": "const User = require('../models/User');\nconst Product = require('../models/Product'); // only needed for the misplaced function below\nconst { generateToken, hashPassword, comparePassword } = require('../config/db');\n\nasync function registerUser(req, res) {\n  try {\n    const { name, email, password } = req.body;\n    const existing = await User.findOne({ email });\n    if (existing) return res.status(400).json({ success: false, message: 'Email already registered' });\n\n    const hashed = await hashPassword(password);\n    const user = await User.create({ name, email, password: hashed });\n    const token = generateToken(user);\n    res.status(201).json({ success: true, token, user: { id: user._id, name: user.name, email: user.email } });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function loginUser(req, res) {\n  try {\n    const { email, password } = req.body;\n    const user = await User.findOne({ email });\n    if (!user) return res.status(404).json({ success: false, message: 'User not found' });\n\n    const match = await comparePassword(password, user.password);\n    if (!match) return res.status(401).json({ success: false, message: 'Invalid credentials' });\n\n    const token = generateToken(user);\n    res.json({ success: true, token });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getUserProfile(req, res) {\n  try {\n    const user = await User.findById(req.user.id).select('-password');\n    if (!user) return res.status(404).json({ success: false, message: 'User not found' });\n    res.json({ success: true, user });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateUserProfile(req, res) {\n  try {\n    const updates = (({ name, email }) => ({ name, email }))(req.body);\n    const user = await User.findByIdAndUpdate(req.user.id, updates, { new: true }).select('-password');\n    res.json({ success: true, user });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function deleteUser(req, res) {\n  try {\n    await User.findByIdAndDelete(req.params.id);\n    res.json({ success: true, message: 'User deleted' });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getAllUsers(req, res) {\n  try {\n    const users = await User.find().select('-password');\n    res.json({ success: true, users });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\n// MISPLACED: product logic, should live in controllers/productController.js\nasync function getProductById(req, res) {\n  try {\n    const product = await Product.findById(req.params.productId);\n    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });\n    res.json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = {\n  registerUser,\n  loginUser,\n  getUserProfile,\n  updateUserProfile,\n  deleteUser,\n  getAllUsers,\n  getProductById,\n};\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": "",
+          "directory": "messy-express-backend/controllers",
+          "fileName": "productController.js",
+          "newCode": "const Product = require('../models/Product');\n\nasync function getProductById(req, res) {\n  try {\n    const product = await Product.findById(req.params.productId);\n    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });\n    res.json({ success: true, product });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = {\n  getProductById,\n};\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "modify",
+          "sourceFile": "messy-express-backend\\controllers\\userController.js",
+          "directory": "messy-express-backend/controllers",
+          "fileName": "userController.js",
+          "newCode": "const User = require('../models/User');\nconst { generateToken, hashPassword, comparePassword } = require('../config/db');\n\nasync function registerUser(req, res) {\n  try {\n    const { name, email, password } = req.body;\n    const existing = await User.findOne({ email });\n    if (existing) return res.status(400).json({ success: false, message: 'Email already registered' });\n\n    const hashed = await hashPassword(password);\n    const user = await User.create({ name, email, password: hashed });\n    const token = generateToken(user);\n    res.status(201).json({ success: true, token, user: { id: user._id, name: user.name, email: user.email } });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function loginUser(req, res) {\n  try {\n    const { email, password } = req.body;\n    const user = await User.findOne({ email });\n    if (!user) return res.status(404).json({ success: false, message: 'User not found' });\n\n    const match = await comparePassword(password, user.password);\n    if (!match) return res.status(401).json({ success: false, message: 'Invalid credentials' });\n\n    const token = generateToken(user);\n    res.json({ success: true, token });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getUserProfile(req, res) {\n  try {\n    const user = await User.findById(req.user.id).select('-password');\n    if (!user) return res.status(404).json({ success: false, message: 'User not found' });\n    res.json({ success: true, user });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateUserProfile(req, res) {\n  try {\n    const updates = (({ name, email }) => ({ name, email }))(req.body);\n    const user = await User.findByIdAndUpdate(req.user.id, updates, { new: true }).select('-password');\n    res.json({ success: true, user });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function deleteUser(req, res) {\n  try {\n    await User.findByIdAndDelete(req.params.id);\n    res.json({ success: true, message: 'User deleted' });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getAllUsers(req, res) {\n  try {\n    const users = await User.find().select('-password');\n    res.json({ success: true, users });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = {\n  registerUser,\n  loginUser,\n  getUserProfile,\n  updateUserProfile,\n  deleteUser,\n  getAllUsers,\n};\n",
+          "updatedOriginalCode": "const User = require('../models/User');\nconst { generateToken, hashPassword, comparePassword } = require('../config/db');\n\nasync function registerUser(req, res) {\n  try {\n    const { name, email, password } = req.body;\n    const existing = await User.findOne({ email });\n    if (existing) return res.status(400).json({ success: false, message: 'Email already registered' });\n\n    const hashed = await hashPassword(password);\n    const user = await User.create({ name, email, password: hashed });\n    const token = generateToken(user);\n    res.status(201).json({ success: true, token, user: { id: user._id, name: user.name, email: user.email } });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function loginUser(req, res) {\n  try {\n    const { email, password } = req.body;\n    const user = await User.findOne({ email });\n    if (!user) return res.status(404).json({ success: false, message: 'User not found' });\n\n    const match = await comparePassword(password, user.password);\n    if (!match) return res.status(401).json({ success: false, message: 'Invalid credentials' });\n\n    const token = generateToken(user);\n    res.json({ success: true, token });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getUserProfile(req, res) {\n  try {\n    const user = await User.findById(req.user.id).select('-password');\n    if (!user) return res.status(404).json({ success: false, message: 'User not found' });\n    res.json({ success: true, user });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function updateUserProfile(req, res) {\n  try {\n    const updates = (({ name, email }) => ({ name, email }))(req.body);\n    const user = await User.findByIdAndUpdate(req.user.id, updates, { new: true }).select('-password');\n    res.json({ success: true, user });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function deleteUser(req, res) {\n  try {\n    await User.findByIdAndDelete(req.params.id);\n    res.json({ success: true, message: 'User deleted' });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nasync function getAllUsers(req, res) {\n  try {\n    const users = await User.find().select('-password');\n    res.json({ success: true, users });\n  } catch (err) {\n    res.status(500).json({ success: false, message: err.message });\n  }\n}\n\nmodule.exports = {\n  registerUser,\n  loginUser,\n  getUserProfile,\n  updateUserProfile,\n  deleteUser,\n  getAllUsers,\n};\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:09:05.667Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\controllers\\productController.js"
+        },
+        {
+          "action": "create",
+          "path": "messy-express-backend\\controllers\\userController.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend\\controllers\\userController.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": []
+    }
+  },
+  {
+    "index": 4,
+    "sourceFile": {
+      "name": "auth.js",
+      "path": "messy-express-backend\\middleware\\auth.js",
+      "extension": ".js",
+      "content": "const jwt = require('jsonwebtoken');\nconst mongoose = require('mongoose');\n\n// NOTE: this really belongs in config/db.js, not here\nasync function connectDB() {\n  try {\n    const conn = await mongoose.connect(process.env.MONGO_URI);\n    console.log(`MongoDB connected: ${conn.connection.host}`);\n  } catch (err) {\n    console.error(`MongoDB connection error: ${err.message}`);\n    process.exit(1);\n  }\n}\n\nfunction verifyToken(req, res, next) {\n  const authHeader = req.headers.authorization;\n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ success: false, message: 'No token provided' });\n  }\n  const token = authHeader.split(' ')[1];\n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded;\n    next();\n  } catch (err) {\n    return res.status(401).json({ success: false, message: 'Invalid or expired token' });\n  }\n}\n\nfunction isAdmin(req, res, next) {\n  if (!req.user || req.user.role !== 'admin') {\n    return res.status(403).json({ success: false, message: 'Admin access required' });\n  }\n  next();\n}\n\nmodule.exports = { connectDB, verifyToken, isAdmin };\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": "messy-express-backend\\middleware\\auth.js",
+          "directory": "messy-express-backend\\config",
+          "fileName": "db.js",
+          "newCode": "const mongoose = require('mongoose');\n\nasync function connectDB() {\n  try {\n    const conn = await mongoose.connect(process.env.MONGO_URI);\n    console.log(`MongoDB connected: ${conn.connection.host}`);\n  } catch (err) {\n    console.error(`MongoDB connection error: ${err.message}`);\n    process.exit(1);\n  }\n}\n\nmodule.exports = connectDB;\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "modify",
+          "sourceFile": "messy-express-backend\\middleware\\auth.js",
+          "directory": "messy-express-backend\\middleware",
+          "fileName": "auth.js",
+          "newCode": "const jwt = require('jsonwebtoken');\n\nfunction verifyToken(req, res, next) {\n  const authHeader = req.headers.authorization;\n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ success: false, message: 'No token provided' });\n  }\n  const token = authHeader.split(' ')[1];\n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded;\n    next();\n  } catch (err) {\n    return res.status(401).json({ success: false, message: 'Invalid or expired token' });\n  }\n}\n\nfunction isAdmin(req, res, next) {\n  if (!req.user || req.user.role !== 'admin') {\n    return res.status(403).json({ success: false, message: 'Admin access required' });\n  }\n  next();\n}\n\nmodule.exports = { verifyToken, isAdmin };\n",
+          "updatedOriginalCode": "const jwt = require('jsonwebtoken');\n\nfunction verifyToken(req, res, next) {\n  const authHeader = req.headers.authorization;\n  if (!authHeader || !authHeader.startsWith('Bearer ')) {\n    return res.status(401).json({ success: false, message: 'No token provided' });\n  }\n  const token = authHeader.split(' ')[1];\n  try {\n    const decoded = jwt.verify(token, process.env.JWT_SECRET);\n    req.user = decoded;\n    next();\n  } catch (err) {\n    return res.status(401).json({ success: false, message: 'Invalid or expired token' });\n  }\n}\n\nfunction isAdmin(req, res, next) {\n  if (!req.user || req.user.role !== 'admin') {\n    return res.status(403).json({ success: false, message: 'Admin access required' });\n  }\n  next();\n}\n\nmodule.exports = { verifyToken, isAdmin };\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:04:02.490Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\config\\db.js"
+        },
+        {
+          "action": "create",
+          "path": "messy-express-backend\\middleware\\auth.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend\\middleware\\auth.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": [
+        {
+          "path": "messy-express-backend\\middleware\\auth.js",
+          "reason": "updatedOriginalCode is null - no change needed"
+        }
+      ]
+    }
+  },
+  {
+    "index": 5,
+    "sourceFile": {
+      "name": "Order.js",
+      "path": "messy-express-backend\\models\\Order.js",
+      "extension": ".js",
+      "content": "const mongoose = require('mongoose');\n\nconst orderSchema = new mongoose.Schema(\n  {\n    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },\n    items: [\n      {\n        productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },\n        qty: Number,\n        price: Number,\n      },\n    ],\n    totalAmount: { type: Number, required: true },\n    status: {\n      type: String,\n      enum: ['pending', 'shipped', 'delivered', 'cancelled'],\n      default: 'pending',\n    },\n  },\n  { timestamps: true }\n);\n\nconst Order = mongoose.model('Order', orderSchema);\n\n// MISPLACED: generic string-validation utility, should live in utils/helpers.js\nfunction validateEmail(email) {\n  const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return re.test(email);\n}\n\nmodule.exports = Order;\nmodule.exports.validateEmail = validateEmail;\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": "messy-express-backend/models/Order.js",
+          "directory": "messy-express-backend/utils",
+          "fileName": "helpers.js",
+          "newCode": "function validateEmail(email) {\n  const re = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n  return re.test(email);\n}\n\nmodule.exports = {\n  validateEmail,\n};\n",
+          "updatedOriginalCode": "const mongoose = require('mongoose');\n\nconst orderSchema = new mongoose.Schema(\n  {\n    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },\n    items: [\n      {\n        productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },\n        qty: Number,\n        price: Number,\n      },\n    ],\n    totalAmount: { type: Number, required: true },\n    status: {\n      type: String,\n      enum: ['pending', 'shipped', 'delivered', 'cancelled'],\n      default: 'pending',\n    },\n  },\n  { timestamps: true }\n);\n\nconst Order = mongoose.model('Order', orderSchema);\n\nmodule.exports = Order;\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:05:45.960Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\utils\\helpers.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend/models/Order.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": []
+    }
+  },
+  {
+    "index": 6,
+    "sourceFile": {
+      "name": "Product.js",
+      "path": "messy-express-backend\\models\\Product.js",
+      "extension": ".js",
+      "content": "const mongoose = require('mongoose');\n\nconst productSchema = new mongoose.Schema(\n  {\n    name: { type: String, required: true },\n    description: { type: String },\n    price: { type: Number, required: true },\n    stock: { type: Number, default: 0 },\n    category: { type: String },\n  },\n  { timestamps: true }\n);\n\nconst Product = mongoose.model('Product', productSchema);\n\n// MISPLACED: this is controller-level logic, should live in controllers/productController.js\nasync function searchProducts(query) {\n  return Product.find({\n    $or: [\n      { name: { $regex: query, $options: 'i' } },\n      { category: { $regex: query, $options: 'i' } },\n    ],\n  });\n}\n\nmodule.exports = Product;\nmodule.exports.searchProducts = searchProducts;\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": null,
+          "directory": "messy-express-backend/controllers",
+          "fileName": "productController.js",
+          "newCode": "const Product = require('../models/Product');\n\nasync function searchProducts(query) {\n  return Product.find({\n    $or: [\n      { name: { $regex: query, $options: 'i' } },\n      { category: { $regex: query, $options: 'i' } },\n    ],\n  });\n}\n\nmodule.exports = {\n  searchProducts,\n};\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "modify",
+          "sourceFile": "messy-express-backend/models/Product.js",
+          "directory": "messy-express-backend/models",
+          "fileName": "Product.js",
+          "newCode": "const mongoose = require('mongoose');\n\nconst productSchema = new mongoose.Schema(\n  {\n    name: { type: String, required: true },\n    description: { type: String },\n    price: { type: Number, required: true },\n    stock: { type: Number, default: 0 },\n    category: { type: String },\n  },\n  { timestamps: true }\n);\n\nconst Product = mongoose.model('Product', productSchema);\n\nmodule.exports = Product;\n",
+          "updatedOriginalCode": "const mongoose = require('mongoose');\n\nconst productSchema = new mongoose.Schema(\n  {\n    name: { type: String, required: true },\n    description: { type: String },\n    price: { type: Number, required: true },\n    stock: { type: Number, default: 0 },\n    category: { type: String },\n  },\n  { timestamps: true }\n);\n\nconst Product = mongoose.model('Product', productSchema);\n\nmodule.exports = Product;\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:08:45.496Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\controllers\\productController.js"
+        },
+        {
+          "action": "create",
+          "path": "messy-express-backend\\models\\Product.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend/models/Product.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": []
+    }
+  },
+  {
+    "index": 7,
+    "sourceFile": {
+      "name": "User.js",
+      "path": "messy-express-backend\\models\\User.js",
+      "extension": ".js",
+      "content": "const mongoose = require('mongoose');\nconst nodemailer = require('nodemailer');\nconst Order = require('./Order');\n\nconst userSchema = new mongoose.Schema(\n  {\n    name: { type: String, required: true },\n    email: { type: String, required: true, unique: true },\n    password: { type: String, required: true },\n    role: { type: String, enum: ['user', 'admin'], default: 'user' },\n  },\n  { timestamps: true }\n);\n\n// MISPLACED: generic email utility, should live in utils/helpers.js\nasync function sendEmail(to, subject, text) {\n  const transporter = nodemailer.createTransport({\n    service: 'gmail',\n    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },\n  });\n  return transporter.sendMail({ from: process.env.EMAIL_USER, to, subject, text });\n}\n\n// MISPLACED: order business logic, should live in controllers/orderController.js\nasync function createOrder(userId, items) {\n  const totalAmount = items.reduce((sum, item) => sum + item.price * item.qty, 0);\n  const order = new Order({ user: userId, items, totalAmount, status: 'pending' });\n  return order.save();\n}\n\nconst User = mongoose.model('User', userSchema);\n\nmodule.exports = User;\nmodule.exports.sendEmail = sendEmail;\nmodule.exports.createOrder = createOrder;\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": "",
+          "directory": "messy-express-backend\\utils",
+          "fileName": "helpers.js",
+          "newCode": "const nodemailer = require('nodemailer');\n\nasync function sendEmail(to, subject, text) {\n  const transporter = nodemailer.createTransport({\n    service: 'gmail',\n    auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },\n  });\n  return transporter.sendMail({ from: process.env.EMAIL_USER, to, subject, text });\n}\n\nmodule.exports = { sendEmail };\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "create",
+          "sourceFile": "",
+          "directory": "messy-express-backend\\controllers",
+          "fileName": "orderController.js",
+          "newCode": "const Order = require('../models/Order');\n\nasync function createOrder(userId, items) {\n  const totalAmount = items.reduce((sum, item) => sum + item.price * item.qty, 0);\n  const order = new Order({ user: userId, items, totalAmount, status: 'pending' });\n  return order.save();\n}\n\nmodule.exports = { createOrder };\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "modify",
+          "sourceFile": "messy-express-backend\\models\\User.js",
+          "directory": "messy-express-backend\\models",
+          "fileName": "User.js",
+          "newCode": "const mongoose = require('mongoose');\n\nconst userSchema = new mongoose.Schema(\n  {\n    name: { type: String, required: true },\n    email: { type: String, required: true, unique: true },\n    password: { type: String, required: true },\n    role: { type: String, enum: ['user', 'admin'], default: 'user' },\n  },\n  { timestamps: true }\n);\n\nconst User = mongoose.model('User', userSchema);\n\nmodule.exports = User;\n",
+          "updatedOriginalCode": "const mongoose = require('mongoose');\n\nconst userSchema = new mongoose.Schema(\n  {\n    name: { type: String, required: true },\n    email: { type: String, required: true, unique: true },\n    password: { type: String, required: true },\n    role: { type: String, enum: ['user', 'admin'], default: 'user' },\n  },\n  { timestamps: true }\n);\n\nconst User = mongoose.model('User', userSchema);\n\nmodule.exports = User;\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:06:08.536Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\utils\\helpers.js"
+        },
+        {
+          "action": "create",
+          "path": "messy-express-backend\\controllers\\orderController.js"
+        },
+        {
+          "action": "create",
+          "path": "messy-express-backend\\models\\User.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend\\models\\User.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": []
+    }
+  },
+  {
+    "index": 8,
+    "sourceFile": {
+      "name": "server.js",
+      "path": "messy-express-backend\\server.js",
+      "extension": ".js",
+      "content": "require('dotenv').config();\nconst express = require('express');\n\n// NOTE: connectDB lives in middleware/auth.js instead of config/db.js\nconst { connectDB } = require('./middleware/auth');\n// NOTE: sendEmail lives in models/User.js instead of utils/helpers.js\nconst { sendEmail } = require('./models/User');\nconst { errorHandler, logger } = require('./utils/helpers');\n\nconst userRoutes = require('./routes/userRoutes');\nconst productRoutes = require('./routes/productRoutes');\nconst orderRoutes = require('./routes/orderRoutes');\n\nconst app = express();\napp.use(express.json());\n\nconnectDB().then(() => {\n  logger('DB', 'Connection established');\n  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {\n    sendEmail(process.env.EMAIL_USER, 'Server started', 'The backend just booted up.').catch(() => {\n      // best-effort startup notification, ignore failures\n    });\n  }\n});\n\n// MESSY: an inline route handler sitting directly in server.js instead of a routes file\napp.get('/health', (req, res) => {\n  res.json({ success: true, message: 'Server is healthy', uptime: process.uptime() });\n});\n\napp.use('/api/users', userRoutes);\napp.use('/api/products', productRoutes);\napp.use('/api/orders', orderRoutes);\n\napp.use(errorHandler);\n\nconst PORT = process.env.PORT || 5000;\napp.listen(PORT, () => console.log(`Server running on port ${PORT}`));\n"
+    },
+    "result": {
+      "success": true,
+      "changes": [
+        {
+          "action": "create",
+          "sourceFile": null,
+          "directory": "messy-express-backend/routes",
+          "fileName": "healthRoutes.js",
+          "newCode": "const express = require('express');\nconst router = express.Router();\n\nrouter.get('/', (req, res) => {\n  res.json({ success: true, message: 'Server is healthy', uptime: process.uptime() });\n});\n\nmodule.exports = router;\n",
+          "updatedOriginalCode": null
+        },
+        {
+          "action": "modify",
+          "sourceFile": "messy-express-backend/server.js",
+          "directory": "messy-express-backend",
+          "fileName": "server.js",
+          "newCode": null,
+          "updatedOriginalCode": "require('dotenv').config();\nconst express = require('express');\n\n// NOTE: connectDB lives in middleware/auth.js instead of config/db.js\nconst { connectDB } = require('./middleware/auth');\n// NOTE: sendEmail lives in models/User.js instead of utils/helpers.js\nconst { sendEmail } = require('./models/User');\nconst { errorHandler, logger } = require('./utils/helpers');\n\nconst userRoutes = require('./routes/userRoutes');\nconst productRoutes = require('./routes/productRoutes');\nconst orderRoutes = require('./routes/orderRoutes');\nconst healthRoutes = require('./routes/healthRoutes');\n\nconst app = express();\napp.use(express.json());\n\nconnectDB().then(() => {\n  logger('DB', 'Connection established');\n  if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {\n    sendEmail(process.env.EMAIL_USER, 'Server started', 'The backend just booted up.').catch(() => {\n      // best-effort startup notification, ignore failures\n    });\n  }\n});\n\napp.use('/health', healthRoutes);\n\napp.use('/api/users', userRoutes);\napp.use('/api/products', productRoutes);\napp.use('/api/orders', orderRoutes);\n\napp.use(errorHandler);\n\nconst PORT = process.env.PORT || 5000;\napp.listen(PORT, () => console.log(`Server running on port ${PORT}`));\n"
+        }
+      ]
+    },
+    "applied": true,
+    "appliedAt": "2026-09-24T16:04:00.268Z",
+    "appliedResult": {
+      "filesWritten": [
+        {
+          "action": "create",
+          "path": "messy-express-backend\\routes\\healthRoutes.js"
+        },
+        {
+          "action": "modify",
+          "path": "messy-express-backend/server.js"
+        }
+      ],
+      "filesSkipped": [],
+      "filesUnchanged": []
+    }
+  },
+  {
+    "index": 9,
+    "sourceFile": {
+      "name": "helpers.js",
+      "path": "messy-express-backend\\utils\\helpers.js",
+      "extension": ".js",
+      "content": "// NOTE: validateEmail ended up in models/Order.js and sendEmail ended up in\n// models/User.js. Both belong here instead.\n\nfunction formatResponse(success, data = null, message = '') {\n  return { success, data, message };\n}\n\nfunction logger(label, payload) {\n  console.log(`[${new Date().toISOString()}] ${label}:`, payload);\n}\n\nfunction errorHandler(err, req, res, next) {\n  console.error(err.stack);\n  res.status(err.status || 500).json({ success: false, message: err.message || 'Server error' });\n}\n\nmodule.exports = { formatResponse, logger, errorHandler };\n"
+    },
+    "result": {
+      "success": false
+    }
+  }
+]
