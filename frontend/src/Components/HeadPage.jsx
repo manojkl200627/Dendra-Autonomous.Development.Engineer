@@ -35,7 +35,7 @@ const nav = useNavigate()
 ];
 
 const [display, setDisplay] = useState("");
-const [showdendra,setDendra] = useState("Get Start With Dendra.")
+const [showdendra,setDendra] = useState("Get Start With ProtoType")
 const [tt,stt] = useState(false)
 useEffect( ()=>{
   let cancelled = false;
