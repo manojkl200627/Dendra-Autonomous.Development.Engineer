@@ -18,15 +18,15 @@ export const getAnalysis = async (req,res)=>{
                 analysis2 = true;
             }
     }else{
-        res.json({success:false,message:"yet to be upload or extract"})
+        return res.json({success:false,message:"yet to be upload or extract"})
     }
 
             if(analysis1 && analysis2){
-                res.json({success:true,analysis1:true,analysis2:true,message:"True for both"})
+                return res.json({success:true,analysis1:true,analysis2:true,message:"True for both"})
             }else if(analysis1 && !analysis2){
-                res.json({success:true,analysis1:true,analysis2:false,message:"!True for both"})
+                return res.json({success:true,analysis1:true,analysis2:false,message:"!True for both"})
             }else{
-                res.json({success:false,message:"yet to be upload or extract"})
+                return res.json({success:false,message:"yet to be upload or extract"})
             }
 
 
