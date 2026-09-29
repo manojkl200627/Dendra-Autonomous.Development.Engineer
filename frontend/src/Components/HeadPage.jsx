@@ -478,7 +478,7 @@ const HandleClickOfdivert = (e)=>{
             </p>
         </div>
 
-        <div className="flowArrow">→</div>
+        {/* <div className="flowArrow">→</div>
 
 
         <div className="flowStep">
@@ -487,7 +487,7 @@ const HandleClickOfdivert = (e)=>{
             <div className="flowIcon"></div>
 
             <h3>Ganavi . s . Gowda</h3>
-        </div>
+        </div> */}
 
     </div>
 
