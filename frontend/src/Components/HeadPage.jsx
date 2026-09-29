@@ -455,7 +455,7 @@ const HandleClickOfdivert = (e)=>{
         </div>
 
 
-
+<div className="flowArrow">→</div>
 
 
         <div className="flowStep">
