@@ -121,7 +121,7 @@ const HandleClickOfdivert = (e)=>{
 
         <div className="feaCOntent">
 
-            {/* 01 */}
+          
             <div className="featureCard boxyy1">
                 <div className="featureNumber">01</div>
 
@@ -143,7 +143,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 02 */}
+            
             <div className="featureCard boxyy12">
                 <div className="featureNumber">02</div>
 
@@ -164,7 +164,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 03 */}
+            
             <div className="featureCard boxyy13">
                 <div className="featureNumber">03</div>
 
@@ -185,7 +185,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 04 */}
+            
             <div className="featureCard boxyy14">
                 <div className="featureNumber">04</div>
 
@@ -225,7 +225,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 06 */}
+        
             <div className="featureCard boxyy1">
                 <div className="featureNumber">06</div>
 
@@ -246,7 +246,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 07 */}
+            
             <div className="featureCard boxyy12">
                 <div className="featureNumber">07</div>
 
@@ -267,7 +267,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 08 */}
+            
             <div className="featureCard boxyy13">
                 <div className="featureNumber">08</div>
 
@@ -287,7 +287,7 @@ const HandleClickOfdivert = (e)=>{
             </div>
 
 
-            {/* 09 */}
+            
             <div className="featureCard boxyy14">
                 <div className="featureNumber">09</div>
 
@@ -453,6 +453,22 @@ const HandleClickOfdivert = (e)=>{
                 and references are updated automatically.
             </p>
         </div>
+
+
+
+
+
+        <div className="flowStep">
+            <div className="flowNumber">08</div>
+
+            <div className="flowIcon"></div>
+
+            <h3>Ganavi . s . Gowda</h3>
+        </div>
+
+
+
+
 
 
         <div className="flowArrow">→</div>
