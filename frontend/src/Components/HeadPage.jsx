@@ -455,16 +455,7 @@ const HandleClickOfdivert = (e)=>{
         </div>
 
 
-<div className="flowArrow">→</div>
 
-
-        <div className="flowStep">
-            <div className="flowNumber">08</div>
-
-            <div className="flowIcon"></div>
-
-            <h3>Ganavi . s . Gowda</h3>
-        </div>
 
 
 
@@ -485,6 +476,17 @@ const HandleClickOfdivert = (e)=>{
                 Dendra performs a final consistency check
                 to ensure the refactoring is valid.
             </p>
+        </div>
+
+        <div className="flowArrow">→</div>
+
+
+        <div className="flowStep">
+            <div className="flowNumber">08</div>
+
+            <div className="flowIcon"></div>
+
+            <h3>Ganavi . s . Gowda</h3>
         </div>
 
     </div>
