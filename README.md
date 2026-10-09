@@ -73,25 +73,6 @@ Fixes CLS · INP · LCP through layout preservation, thread unblocking, lazy-loa
 
 ## How It Works
 
-<div align="center">
-
-```mermaid
-graph LR
-    A[✍️ WRITE] --> B[💾 SAVE]
-    B --> C[🔍 ANALYZE]
-    C --> D[🚨 DETECT]
-    D --> E[💡 RECOMMEND]
-    E -.every save.-> A
-
-    style A fill:#00D9FF,stroke:#333,color:#000
-    style B fill:#00D9FF,stroke:#333,color:#000
-    style C fill:#8A2BE2,stroke:#333,color:#fff
-    style D fill:#8A2BE2,stroke:#333,color:#fff
-    style E fill:#39FF14,stroke:#333,color:#000
-```
-
-</div>
-
 Every save triggers the full pipeline — from raw code to verified, optimized output — without ever breaking developer flow.
 
 ### The Four-Stage Engine
@@ -118,10 +99,10 @@ Every save triggers the full pipeline — from raw code to verified, optimized o
 
 | Layer | Technology | Role |
 |---|---|---|
-| 🗄️ **Database** | MongoDB | Flexible schema storage for project metadata and analysis history |
-| ⚙️ **Backend** | Express & Node.js | High-performance backend engine powering real-time file analysis pipelines |
-| 🖥️ **Frontend** | React | Responsive developer dashboard for reviewing and approving Dendra's recommendations |
-| 🧠 **Intelligence** | AI Analysis Layer | LLM-powered engine that understands code context, detects patterns, and generates precise refactoring proposals |
+| **Database** | MongoDB | Flexible schema storage for project metadata and analysis history |
+| **Backend** | Express & Node.js | High-performance backend engine powering real-time file analysis pipelines |
+| **Frontend** | React | Responsive developer dashboard for reviewing and approving Dendra's recommendations |
+| **Intelligence** | AI Analysis Layer | LLM-powered engine that understands code context, detects patterns, and generates precise refactoring proposals |
 
 <br/>
 
@@ -133,7 +114,7 @@ Every save triggers the full pipeline — from raw code to verified, optimized o
 
 ```bash
 # Clone the repository
-git clone https://github.com/manojkl200627/dendra.git
+git clone https://github.com/manojkl200627/Dendra-Autonomous.Development.Engineer.git
 cd dendra
 
 # Install dependencies
