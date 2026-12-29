@@ -26,9 +26,9 @@ export default function DashboardDonut() {
   ];
 
   const COLORS = [
-    "#39ff6a",
-    "#ffb000",
-    "#ff5f56"
+    "#4efe8cad",
+    "#ffc35bcc",
+    "#fe00009a"
   ];
 
   return (
