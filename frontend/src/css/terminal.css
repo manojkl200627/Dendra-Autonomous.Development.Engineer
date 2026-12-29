@@ -1,0 +1,58 @@
+/* Terminal theme. Loaded last; delete the import in main.jsx to undo. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=VT323&display=swap');
+:root{--bg:#050a06;--pane:#09130c;--fg:#b6f7c1;--hi:#39ff6a;--dim:#6fae7c;--line:#1f5c32;--warn:#ffb000;--err:#ff5f56}
+html body{background:var(--bg);color:var(--fg);margin:0}
+html body *{font-family:'JetBrains Mono',monospace!important;cursor:auto;border-radius:0!important;box-shadow:none!important;text-shadow:none}
+html body :is(a,button,label,.navdiv1,.navdiv12,.showwwwrty,.clicktoanalyze,.closebut){cursor:pointer}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;background:repeating-linear-gradient(transparent 0 2px,#0003 2px 3px)}
+::selection{background:var(--hi);color:#000}
+*{scrollbar-color:var(--line) var(--bg)}
+html body :is(h1,h2,h3,.orggg,.bettt,.featureshead,.showchoose,.warningTitle,.nameupload){font-family:'VT323',monospace!important;color:var(--hi)!important;text-shadow:0 0 8px #39ff6a66;letter-spacing:.02em}
+html body button{background:var(--bg)!important;color:var(--hi)!important;border:1px solid var(--hi)!important}
+html body button:hover:not(:disabled){background:var(--hi)!important;color:#000!important}
+html body button::before{content:"[ "}html body button::after{content:" ]"}
+html body :is(input,textarea,select){background:#000!important;color:var(--hi)!important;border:1px solid var(--line)!important;caret-color:var(--hi)}
+html body :focus-visible{outline:2px dashed var(--warn);outline-offset:2px}
+
+/* landing: left-aligned shell layout */
+html body .HeaderOfthepage{justify-content:space-between;height:auto;margin:0;padding:10px 4vw;box-sizing:border-box;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+html body .listOffeatures{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin:0;padding:0}
+html body .kdm{color:var(--fg)!important}html body .kdm::before{content:"./";color:var(--dim)}
+html body .head2{justify-content:flex-start;text-align:left;padding-left:6vw;background:none!important}
+html body .box001{align-items:flex-start;text-align:left}
+html body .orggg::before{content:"> "}
+html body .bettt::after{content:"█";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+html body .showwwwrty{display:inline-block;color:var(--hi)!important;border:1px solid var(--hi);background:none!important;padding:10px 18px}
+html body .showwwwrty::before{content:"$ "}
+html body .featuresBox .feaCOntent{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:18px;width:min(1100px,92vw)}
+html body .featureCard{width:auto;margin:0;padding:22px;align-items:flex-start;text-align:left;transform:none;scale:1;opacity:1;filter:none;animation:none;background:var(--pane)!important;border:1px solid var(--line)!important;border-top:3px solid var(--hi)!important}
+html body .featureCard:hover{border-color:var(--hi)!important;scale:1}
+html body .featureCard *,html body .flowStep *{color:var(--fg)!important}
+html body :is(.flowStep,.featureTag){background:var(--pane)!important;border:1px solid var(--line)!important}
+
+/* bottom dock becomes a full-width status bar */
+html body :is(.mainboxdiv,.mainboxdiv2){left:0;bottom:0;width:100%;height:48px;justify-content:flex-start;gap:8px;padding:0 10px;box-sizing:border-box;background:var(--pane)!important;border-top:1px solid var(--hi)}
+html body .boxxy6667{display:none}
+html body :is(.navdiv1,.navdiv12){margin:0;padding:6px 16px;width:auto;scale:1;color:var(--fg)!important;background:none!important;border:1px solid var(--line)!important}
+html body .navdiv1.active{background:var(--hi)!important;color:#000!important}
+html body .navdiv12{margin-left:auto;border-color:var(--warn)!important;color:var(--warn)!important}
+html body .navdiv12::before{content:"+ "}
+html body .tooltip-note{left:auto;right:0;transform:none;white-space:nowrap}
+
+/* workspace panes */
+html body :is(.leftinfoBoxOfhome,.rightinfoBoxOfhome,.sourceHolder,.ShowBoXInfo){background:var(--pane)!important;border:1px solid var(--line)!important;filter:none}
+html body .sourceHolder{margin:10px 0;width:100%;box-sizing:border-box}
+@media(min-width:900px){
+ html body .bodyMainBoxyy567{gap:10px;padding:0 10px;box-sizing:border-box}
+ html body .leftinfoBoxOfhome{flex:1 1 0;width:auto;min-width:0;height:calc(100vh - 70px);margin:8px 0}
+ html body .rightinfoBoxOfhome{flex:0 0 clamp(320px,32vw,480px);width:auto;height:calc(100vh - 70px);margin:8px 0;padding:10px;box-sizing:border-box;overflow:auto}
+}
+
+/* dialogs, upload, notes */
+html body :is(.mainuploadbox1,.warningBox,.projectNote,.uploadarea){background:var(--pane)!important;border:1px solid var(--hi)!important;color:var(--fg)!important}
+html body .uploadarea{border-style:dashed!important}
+html body :is(.mainuploadbox1,.warningBox,.projectNote) :is(p,span,label,a,li){color:var(--fg)!important}
+html body .warningTitle::before{content:"! ";color:var(--warn)}
+html body .mainSquare .squareOfSlide{background:var(--hi)!important}
+@media(prefers-reduced-motion:reduce){html body .bettt::after{animation:none}}
