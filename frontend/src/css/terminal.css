@@ -612,3 +612,144 @@
 .den .dt-scan {
   border-top: 2px solid var(--mint);
 }
+
+
+
+
+/* DENDRA — LIGHT THEME */
+
+body {
+  background: #f6f5f1;
+}
+
+.den {
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --line: #e3e1da;
+  --muted: #707070;
+  --wash: #fff4dc;
+  --mint: #a86400;
+
+  background: #f6f5f1 !important;
+  color: #202020;
+  color-scheme: light;
+  scrollbar-color: #c8c8c8 #f6f5f1;
+}
+
+.den[data-tint="mint"] {
+  --mint: #087f5b;
+  --wash: #e8f7ee;
+}
+
+.den[data-tint="amber"] {
+  --mint: #a86400;
+  --wash: #fff4dc;
+}
+
+.den[data-tint="ice"] {
+  --mint: #1769aa;
+  --wash: #eaf3ff;
+}
+
+/* Navigation */
+
+.den .dt-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e3e1da;
+}
+
+.den .dt-logo {
+  color: #171717;
+}
+
+/* Panels */
+
+.den :is(.dt-start, .dt-scan, .dt-grid > *, dialog) {
+  background: #ffffff !important;
+  border: 1px solid #e3e1da;
+  border-radius: 12px;
+  color: #202020;
+  box-shadow: 0 3px 12px #00000005;
+}
+
+/* Buttons */
+
+.den :is(button, select, input, a):not(.dt-primary, .dt-logo) {
+  background: #ffffff;
+  color: #333333;
+  border-color: #deded9;
+}
+
+.den .dt-primary {
+  background: #ffca70;
+  color: #251900;
+  border: 1px solid #f2b94e;
+  font-weight: 600;
+}
+
+.den .dt-primary:hover {
+  background: #ffbd47 !important;
+  color: #171717 !important;
+}
+
+.den button[aria-pressed="true"],
+.den .dt-row:hover {
+  background: var(--wash) !important;
+  color: var(--mint) !important;
+  border-color: var(--mint) !important;
+}
+
+/* Typography */
+
+.den h1,
+.den h2,
+.den b,
+.den .dt-stats b,
+.den .dt-head select {
+  color: #191919;
+}
+
+.den p,
+.den .dt-row em {
+  color: #666666;
+}
+
+.den input::placeholder {
+  color: #999999;
+}
+
+/* Code inspector */
+
+.den .dt-detail pre {
+  background: #f7f7f5;
+  border: 1px solid #e5e5e0;
+  color: #242424;
+}
+
+.den pre span::before {
+  color: #929292;
+}
+
+/* Severity */
+
+.den [data-level="HIGH"] {
+  color: #dc2626;
+}
+
+.den [data-level="MEDIUM"] {
+  color: #b45309;
+}
+
+/* Mobile */
+
+.den .dt-detail > .dt-line:first-child {
+  background: #ffffff;
+}
+
+/* Upload */
+
+.den .dt-drop {
+  background: var(--wash);
+  color: var(--mint);
+  border: 1px dashed var(--mint);
+}
