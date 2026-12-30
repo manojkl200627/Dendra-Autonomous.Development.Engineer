@@ -16,7 +16,7 @@ Review JavaScript projects, inspect AI findings, and apply focused changes from 
 
 </div>
 
-![Dendra workspace in Amber with options to upload a ZIP or resume a project](./docs/images/workspace.png)
+![Dendra workspace in Amber with options to upload a ZIP or resume a project](../ZipToTry/homedendra.png)
 
 ## Try a code review
 
@@ -38,7 +38,7 @@ To try an edit, download the [sample Express project](./ZipToTry/messy-express-b
 
 In this example, Dendra found two paths for submitting a chat message. The keyboard listener repeats logic from the submission handler. A shared handler would give both paths the same validation and error handling.
 
-![Dashboard showing nine functions, one medium-severity finding, and a suggestion to share chat submission logic](./docs/images/dashboard.png)
+![Dashboard showing nine functions, one medium-severity finding, and a suggestion to share chat submission logic](./ZipToTry/dashdendra.png)
 
 | View | What you can do |
 | --- | --- |
@@ -52,7 +52,7 @@ In this example, Dendra found two paths for submitting a chat message. The keybo
 <tr>
 <td width="44%" valign="top">
 <strong>Import a project</strong><br><br>
-<img src="./ZipToTry/uploaddendra.png" alt="Upload dialog with a ZIP drop zone and file picker" width="100%">
+<img src="./ZipToTry/uploaderdendra.png" alt="Upload dialog with a ZIP drop zone and file picker" width="100%">
 </td>
 <td width="56%" valign="top">
 <strong>Review previous changes</strong><br><br>
