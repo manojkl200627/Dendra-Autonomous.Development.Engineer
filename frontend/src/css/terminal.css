@@ -569,3 +569,46 @@
     padding: 10px 0;
   }
 }
+
+
+.den {
+  --bg: #101010;
+  --panel: #191919;
+  --line: #303030;
+  --muted: #969696;
+  --wash: #242424;
+
+  background: #101010 !important;
+  color: #e8e8e8;
+}
+
+.den .dt-nav {
+  background: #141414;
+  border-bottom: 1px solid #303030;
+}
+
+.den :is(.dt-start, .dt-scan, .dt-grid > *, dialog) {
+  background: #191919 !important;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.den :is(button, select, input, a):not(.dt-primary, .dt-logo) {
+  background: #202020;
+  border-color: #333333;
+}
+
+.den .dt-row:hover {
+  background: #262626;
+}
+
+.den .dt-detail pre {
+  background: #101010;
+  border: 1px solid #292929;
+}
+
+.den .dt-start,
+.den .dt-scan {
+  border-top: 2px solid var(--mint);
+}
