@@ -1,145 +1,110 @@
-import { useState } from "react";
-import "../css/uploadcss.css"
-import axios from 'axios'
-import { useNavigate } from "react-router-dom";
-import HOme from "./HOme";
-const back_uri = import.meta.env.VITE_BACK_URI
+import { useState, useRef, useEffect } from "react";
+import axios from "axios";
+import "../css/uploadcss.css";
+import { FileArchive } from "lucide-react";
 
-// const userId = "6a90776f9cf0fcf04feb2867"
-const UploadBox = ({onCloseClick}) => {
-  // const tokenz = localStorage.getItem("token")
-  const [file, setFile] = useState(null);
-  const [dragging, setDragging] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [showCloseBut, setShowCloseBut] = useState(true);
-  const navi = useNavigate()
-  const handleFile = (selectedFile) => {
-    if (!selectedFile) return;
-
-    if (!selectedFile.name.toLowerCase().endsWith(".zip")) {
-      alert("Only ZIP files are allowed!");
-      return;
-    }
-
-    setFile(selectedFile);
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setDragging(false);
-
-    const droppedFile = e.dataTransfer.files[0];
-    handleFile(droppedFile);
-  };
-
-  const handleUpload = async () => {
-    if (!file) return;
-    setShowCloseBut(false)
-    setUploading(true);
-    // console.log(tokenz)
-    const formData = new FormData();
-    formData.append("project", file);
+export default function UploadBox({ onCloseClick, onUploaded }) {
+  const dialog = useRef(null),
+    input = useRef(null);
+  const [file, choose] = useState(null),
+    [error, fail] = useState(""),
+    [progress, report] = useState(null),
+    [drag, hover] = useState(false);
+  const busy = progress !== null;
+  useEffect(() => {
+    dialog.current.showModal();
+  }, []);
+  function pick(f) {
+    if (!f || busy) return;
+    const ok = /\.zip$/i.test(f.name) && f.size > 0;
+    choose(ok ? f : null);
+    fail(ok ? "" : "Choose a non-empty ZIP archive.");
+  }
+  async function send() {
+    const body = new FormData();
+    body.append("project", file);
+    report(0);
+    fail("");
     try {
-    const res = await axios.post(`${back_uri}/new/upload`, formData);
-    // console.log(res)
-    if(res.data.success === true){
-          // if(tokenz){
-          //   try {
-          //     const res1 = await axios.post(`${back_uri}/user/newProjectID`, {projectID:res.data.projectId,userId:userId});
-          //     console.log(res1)
-          //     console.log(res)
-          //   } catch (error) {
-          //     console.log(error)
-          //   }
-          // }
-          // else{
-          //   localStorage.setItem("projectId",res.data.projectId)
-          //   console.log(res)
-          // }
-          
-          localStorage.setItem("projectId",res.data.projectId)
-            // console.log(res)
-            const date = new Date();
-            const ddd = date.toLocaleString("en-IN", {
-  timeZone: "Asia/Kolkata",
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false
-});
-            localStorage.setItem("timeAdd",ddd)
-      
-      
-      onCloseClick()
-      window.location.reload();
-      // navi("/dash")
-      
+      const { data } = await axios.post(
+        import.meta.env.VITE_BACK_URI + "/new/upload",
+        body,
+        {
+          onUploadProgress: (e) => report(Math.round((e.progress || 0) * 100)),
+        },
+      );
+      if (!data.success || !data.projectId) throw Error();
+      localStorage.setItem("projectId", data.projectId);
+      localStorage.setItem("timeAdd", new Date().toLocaleString("en-IN"));
+      localStorage.removeItem("timeUpAdd");
+      onUploaded(data.projectId);
+      onCloseClick();
+    } catch {
+      fail("Upload failed. Check your connection and retry.");
+      report(null);
     }
-    } catch (error) {
-      console.log(error)
-    }
-    
-
-
-    // await new Promise(resolve => setTimeout(resolve, 2000));
-
-    setUploading(false);
-
-    // console.log("Uploaded:", file);
-  };
-
+  }
   return (
-    <div
-      className={`mainuploadbox1 ${dragging ? "dragging" : ""}`}
-      onDragOver={(e) => {
+    <dialog
+      ref={dialog}
+      aria-label="Import project"
+      onCancel={(e) => {
         e.preventDefault();
-        setDragging(true);
+        if (!busy) onCloseClick();
       }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={handleDrop}
     >
-      <p className="nameupload">Upload ZIP File</p>
-
-      <label className="uploadarea">
-        <input
-          type="file"
-          accept=".zip"
-          onChange={(e) => handleFile(e.target.files[0])}
-          hidden
-        />
-
-        {uploading ? (
-          <div className="uploadloading">
-            <div className="loader"></div>
-            <p>Uploading...</p>
-          </div>
-        ) : file ? (
-          <div className="fileinfo">
-            <p>📦 {file.name}</p>
-            <p>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
-          </div>
-        ) : (
-          <div>
-            <p>Drag & Drop your ZIP file</p>
-            <span>or click to browse</span>
-          </div>
-        )}
-      </label>
-
-      {file && !uploading && (
-        <button
-          className="uploadbtn"
-          onClick={handleUpload}
-        >
-          Upload
-        </button>
+      <small>01 / IMPORT</small>
+      <h2>Upload project</h2>
+      <input
+        hidden
+        ref={input}
+        type="file"
+        accept=".zip"
+        onChange={(e) => pick(e.target.files[0])}
+      />
+      <button
+        className="dt-drop"
+        disabled={busy}
+        aria-pressed={drag}
+        onClick={() => input.current.click()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          hover(true);
+        }}
+        onDragLeave={() => hover(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          hover(false);
+          pick(e.dataTransfer.files[0]);
+        }}
+      >
+        <FileArchive />
+        {file ? file.name : "Drop a ZIP here or browse"}
+        <span>
+          {file
+            ? (file.size / 1048576).toFixed(2) + " MB"
+            : "Source project · .zip"}
+        </span>
+      </button>
+      {busy && (
+        <>
+          <progress max="100" value={progress} />
+          <p role="status">
+            {progress === 100
+              ? "Extracting project…"
+              : "Uploading " + progress + "%"}
+          </p>
+        </>
       )}
-      {showCloseBut && <button className="closebut" onClick={onCloseClick}>Close</button>}
-    </div>
+      {error && <p role="alert">{error}</p>}
+      <div className="dt-line">
+        <button disabled={busy} onClick={onCloseClick}>
+          Cancel
+        </button>
+        <button disabled={!file || busy} className="dt-primary" onClick={send}>
+          Upload ZIP ↑
+        </button>
+      </div>
+    </dialog>
   );
-};
-
-export default UploadBox;
+}

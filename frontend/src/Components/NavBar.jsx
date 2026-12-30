@@ -1,63 +1,48 @@
-import React, { useState } from 'react'
-import {NavLink, useLocation} from 'react-router-dom'
-import "../css/navcss.css"
-import { useContext } from 'react'
-import { AppContext } from '../assets/AppContexts'
-import { useEffect } from 'react'
-const NavBar = ({onAddClick}) => {
-
-const [active, setActive] = useState("home");
- const [classNameOfMain,setclassNameOfMain] = useState("mainboxdiv2")
-
-const [boxPosition,setboxPosition] = useState("left")
-const { Analyzing , positionofnav,setpositionofnav} = useContext(AppContext);
-useEffect(()=>{
-  if(Analyzing===true){
-    setclassNameOfMain("mainboxdiv")
-  }else{
-    setclassNameOfMain("mainboxdiv2")
-  }
-},[Analyzing])
-
-useEffect(()=>{
-  if(positionofnav === "home"){
-    setboxPosition("left")
-    setActive("home")
-
-  }else if(positionofnav === "profile"){
-    setboxPosition("right")
-    setActive("profile")
-  }
-})
-
+import { useContext } from "react";
+import { AppContext } from "../assets/AppContexts";
+import "../css/navcss.css";
+import { TerminalSquare, Network, LayoutDashboard, Plus } from "lucide-react";
+export default function NavBar({ open, busy, accent, tint }) {
+  const { positionofnav, setpositionofnav, selectedId, Analyzing } =
+    useContext(AppContext);
   return (
-    
-    <div className={classNameOfMain}>
-
-      <div className={`navdiv1 ${active === "home" ? "active" : ""}`} onClick={(e)=>{
-        e.preventDefault()
-          setpositionofnav("home")
-          setboxPosition("left")
-          setActive("home")
-          
-        }}>Dash</div>
-        
-        <div className="navdiv12 tooltip-container" onClick={onAddClick}>Add <span className="tooltip-note">Click to add a new Project</span></div>
-        <div className={`navdiv1 ${active === "profile" ? "active" : ""}`} onClick={(e)=>{
-          e.preventDefault()
-          setpositionofnav("profile")
-          setboxPosition("right")
-          setActive("profile")
-        }}>Tree</div>
-       
-      <div className={`boxxy6667 ${boxPosition}`}></div>
-      
-        
-      
-        
-
-    </div>
-  )
+    <nav className="dt-nav">
+      <a href="/" className="dt-logo">
+        <TerminalSquare />
+        Dendra
+      </a>
+      <button
+        disabled={busy}
+        aria-pressed={positionofnav === "home"}
+        onClick={() => setpositionofnav("home")}
+      >
+        <LayoutDashboard /> Dashboard
+      </button>
+      <button
+        disabled={busy || !selectedId || !Analyzing}
+        aria-pressed={positionofnav === "profile"}
+        title="Toggle project tree (T)"
+        onClick={() => setpositionofnav("profile")}
+      >
+        <Network /> Tree
+      </button>
+      <select
+        aria-label="Terminal accent"
+        value={accent}
+        onChange={(e) => tint(e.target.value)}
+      >
+        <option value="mint">Mint</option>
+        <option value="amber">Amber</option>
+        <option value="ice">Ice</option>
+      </select>
+      <button
+        className="dt-primary"
+        disabled={busy}
+        onClick={open}
+        title="Upload ZIP (U)"
+      >
+        <Plus /> New project
+      </button>
+    </nav>
+  );
 }
-
-export default NavBar;

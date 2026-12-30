@@ -82,16 +82,16 @@ const CustomNode = ({ data }) => {
 
         margin: isMobile
           ? "10px"
-          : "20px",
+          : "9px",
 
         background:
           type === "folder"
-            ? "#3495d57b"
-            : "#d5b32a74",
+            ? "var(--wash)"
+            : "var(--panel)",
 
-        border: "3px solid #fafafe",
+        border: "2px solid var(--mint)",
 
-        borderRadius: "20px",
+        borderRadius: "9px",
 
         fontSize: isMobile
           ? "10px"
@@ -290,7 +290,7 @@ const getLayoutedElements = (
         animated: true,
 
         style: {
-          stroke: "#ffffff",
+          stroke: "var(--mint)",
           strokeWidth: 2
         }
 
@@ -400,9 +400,11 @@ function FlowContent() {
   });
 
 
+  const [failed,setFailed]=useState(false)
   useEffect(() => {
 
     const getTree = async () => {
+      setFailed(false)
 
       try {
 
@@ -436,7 +438,7 @@ function FlowContent() {
 
         if (!tree) {
 
-          console.error(
+          setFailed(true);console.error(
             "Tree not found in API response"
           );
 
@@ -459,7 +461,7 @@ function FlowContent() {
 
       } catch (error) {
 
-        console.error(
+        setFailed(true);console.error(
           "Error getting tree:",
           error
         );
@@ -674,6 +676,7 @@ function FlowContent() {
       }
     >
 
+      {failed && <p role="alert">Could not load the tree. Reopen Tree to retry.</p>}
       <ReactFlow
 
         nodes={nodes}
