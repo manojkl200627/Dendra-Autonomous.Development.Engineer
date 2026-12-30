@@ -52,11 +52,11 @@ In this example, Dendra found two paths for submitting a chat message. The keybo
 <tr>
 <td width="44%" valign="top">
 <strong>Import a project</strong><br><br>
-<img src="./docs/images/upload.png" alt="Upload dialog with a ZIP drop zone and file picker" width="100%">
+<img src="./ZipToTry/uploaddendra.png" alt="Upload dialog with a ZIP drop zone and file picker" width="100%">
 </td>
 <td width="56%" valign="top">
 <strong>Review previous changes</strong><br><br>
-<img src="./docs/images/history.png" alt="Changes tab listing generateResponse and PrintChat with their original review findings" width="100%">
+<img src="./ZipToTry/dashdendra2.png" alt="Changes tab listing generateResponse and PrintChat with their original review findings" width="100%">
 </td>
 </tr>
 </table>
@@ -65,7 +65,7 @@ In this example, Dendra found two paths for submitting a chat message. The keybo
 
 Switch to **Tree** to see the folder hierarchy. Pan, zoom, or drag nodes to follow a branch. **Reset Layout** restores the original arrangement.
 
-![Mini-AI-Chat folder branching into HTML, CSS, JavaScript, and media files](./docs/images/tree.png)
+![Mini-AI-Chat folder branching into HTML, CSS, JavaScript, and media files](./ZipToTry/treedendra.png)
 
 <details>
 <summary><strong>Keyboard shortcuts and themes</strong></summary>
