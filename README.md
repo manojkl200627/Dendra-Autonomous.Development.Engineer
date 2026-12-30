@@ -17,7 +17,7 @@ Review JavaScript projects, inspect AI findings, and apply focused changes from 
 
 </div>
 
-![Dendra workspace in Amber with options to upload a ZIP or resume a project](../ZipToTry/homedendra.png)
+![Dendra workspace in Amber with options to upload a ZIP or resume a project](./ZipToTry/homedendra.png)
 
 ## Try a code review
 
